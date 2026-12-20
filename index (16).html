@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D9488">
+<title>MessMate</title>
+<style>
+:root{--p:#0D9488;--pd:#0B7A70;--bg:#F4F7F7;--c:#fff;--t:#14302E;--m:#5B706E;--b:#DCE6E5;--tint:#E3F4F1;--r:#DC2626;--w:#D97706}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1A19;--c:#172524;--t:#E6F1EF;--m:#92A8A5;--b:#263836;--tint:#1B3431}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:70px}
+small{display:block;font-size:11px;font-weight:400;opacity:.8}
+.hd{background:var(--p);color:#fff;padding:18px 16px}
+.hd h1{margin:0;font-size:20px}
+.pad{padding:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+input,select{width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:var(--c);color:var(--t);font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--m)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 14px;background:var(--p);color:#fff;font-weight:600;width:100%}
+button.s{background:var(--tint);color:var(--pd);width:auto;padding:8px 12px;font-size:13px}
+button.o{background:transparent;color:var(--p);border:1px solid var(--p)}
+button.d{background:transparent;color:var(--r);border:1px solid var(--r);width:auto;padding:8px 12px;font-size:13px}
+button:disabled{opacity:.6}
+.tabs{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;background:var(--c);border-top:1px solid var(--b)}
+.tabs button{background:none;color:var(--m);border-radius:0;font-size:13px;padding:10px 4px}
+.tabs button.on{color:var(--p)}
+.err{color:var(--r);font-size:13px;min-height:18px;margin-bottom:8px}
+.bd{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--pd)}
+.bd.w{background:#FEF3C7;color:#92400E}.bd.r{background:#FEE2E2;color:#991B1B}
+.big{font-size:26px;font-weight:700;letter-spacing:1px;color:var(--p)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--tint);border-radius:10px;padding:10px}.k b{display:block;font-size:18px}.k span{font-size:12px;color:var(--m)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mut{color:var(--m);font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot,writeBatch,serverTimestamp,query,where,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app0=initializeApp({
+  apiKey:"AIzaSyAf2x5K8ZZInxMwTEo7VEVJX0Y6iffNbH8",
+  authDomain:"mess-app-3cf18.firebaseapp.com",
+  projectId:"mess-app-3cf18",
+  storageBucket:"mess-app-3cf18.firebasestorage.app",
+  messagingSenderId:"1033652861934",
+  appId:"1:1033652861934:web:8363f3520e6a152ad42cff"
+});
+const auth=getAuth(app0);
+const db=initializeFirestore(app0,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+
+const $=s=>document.querySelector(s), A=$('#app');
+const S={pick:null,view:'boot',mode:'login',tab:'home',lang:localStorage.lang||'both',me:null,ms:[],cur:null,mess:null,members:[]};
+const L=(e,b)=>S.lang==='en'?e:`${e}<small>${b}</small>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mail=p=>p+'@mess.app';
+const okPhone=p=>/^01[3-9]\d{8}$/.test(p);
+const val=id=>($('#'+id)?.value||'').trim();
+const msg=t=>{const e=$('#err');if(e)e.textContent=t};
+const my=()=>S.ms.find(x=>x.id===S.cur);
+const isMgr=()=>{const m=my();return m&&m.role==='manager'&&m.status==='approved'};
+let unsubs=[],unMs=null,lastSt=null;
+
+function errText(e){
+  const c=e.code||'';
+  if(c.includes('email-already-in-use'))return 'This mobile number is already registered. / এই নম্বর আগেই নিবন্ধিত।';
+  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Wrong mobile number or password. / মোবাইল নম্বর বা পাসওয়ার্ড ভুল।';
+  if(c.includes('network'))return 'No internet connection. / ইন্টারনেট সংযোগ নেই।';
+  if(c.includes('permission'))return 'Not allowed. / অনুমতি নেই।';
+  if(c.includes('too-many'))return 'Too many attempts. Try later. / অনেকবার চেষ্টা হয়েছে, পরে চেষ্টা করুন।';
+  return 'Something went wrong. Try again. / কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।';
+}
+
+onAuthStateChanged(auth,async u=>{
+  unMs&&unMs();unsubs.forEach(f=>f());unsubs=[];
+  if(!u){S.me=null;S.ms=[];S.view='auth';render();return}
+  try{const s=await getDoc(doc(db,'users',u.uid));S.me={uid:u.uid,...(s.data()||{})}}catch(e){S.me={uid:u.uid}}
+  S.view='home';render();
+  unMs=onSnapshot(collection(db,'users',u.uid,'memberships'),s=>{
+    S.ms=s.docs.map(d=>({id:d.id,...d.data()}));
+    const m=my();const st=m?m.status+m.role:null;
+    if(S.view==='mess'&&st!==lastSt){lastSt=st;subMess()}
+    if(S.view==='home'||S.view==='mess')render();
+  });
+});
+
+function subMess(){
+  unsubs.forEach(f=>f());unsubs=[];S.mess=null;S.members=[];
+  const m=my();if(!m||m.status!=='approved')return;
+  unsubs.push(onSnapshot(doc(db,'messes',S.cur),s=>{S.mess=s.data();if(S.view==='mess')render()}));
+  unsubs.push(onSnapshot(collection(db,'messes',S.cur,'members'),s=>{S.members=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==='mess')render()}));
+}
+
+const hd=(t,sub='')=>`<div class="hd"><h1>${t}</h1>${sub?`<div style="font-size:13px;opacity:.9">${sub}</div>`:''}</div>`;
+const back=`<button class="o" data-a="go" data-v="home" style="margin-top:6px">${L('Back','ফিরে যান')}</button>`;
+
+function vAuth(){
+  const reg=S.mode==='reg';
+  return `${hd('MessMate',L('Smart mess accounts','মেসের হিসাব, সহজ ভাবে'))}
+  <div class="pad"><div class="card">
+  <div class="row" style="margin-bottom:10px"><button class="${reg?'o':''}" data-a="mode" data-v="login">${L('Login','লগইন')}</button><button class="${reg?'':'o'}" data-a="mode" data-v="reg">${L('Register','নিবন্ধন')}</button></div>
+  ${reg?`<label>${L('Full name','পুরো নাম')}</label><input id="name" autocomplete="name">`:''}
+  <label>${L('Mobile number','মোবাইল নম্বর')}</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="username">
+  <label>${L('Password','পাসওয়ার্ড')}</label><input id="pw" type="password" autocomplete="${reg?'new-password':'current-password'}" placeholder="${reg?'Min 6 characters':''}">
+  <div class="err" id="err"></div>
+  <button data-a="auth">${reg?L('Create account','অ্যাকাউন্ট খুলুন'):L('Login','লগইন')}</button>
+  </div>
+  <p class="mut">${L('You stay logged in on this phone.','এই ফোনে একবার লগইন করলে বারবার পাসওয়ার্ড লাগবে না।')}</p></div>`;
+}
+
+function vHome(){
+  const st={approved:'',pending:`<span class="bd w">${'Pending'}</span>`,suspended:'<span class="bd r">Suspended</span>'};
+  return `${hd(L('My Messes','আমার মেসগুলো'),esc(S.me?.name||''))}
+  <div class="pad">
+  ${S.ms.length?S.ms.map(m=>`<div class="card row" data-a="open" data-v="${m.id}" style="cursor:pointer"><div><b>${esc(m.messName)}</b><div class="mut">${m.role==='manager'?'Manager':'Member'}</div></div>${st[m.status]||''}</div>`).join(''):`<div class="card mut">${L('You are not in any mess yet.','আপনি এখনও কোনো মেসে নেই।')}</div>`}
+  <div class="g"><button data-a="go" data-v="create">${L('Create Mess','মেস তৈরি করুন')}</button><button class="o" data-a="go" data-v="join">${L('Join Mess','মেসে যোগ দিন')}</button></div>
+  <button class="d" data-a="logout" style="margin-top:16px">${L('Logout','লগআউট')}</button></div>`;
+}
+
+function vCreate(){
+  return `${hd(L('Create Mess','মেস তৈরি করুন'))}<div class="pad"><div class="card">
+  <label>${L('Mess name','মেসের নাম')}</label><input id="mn" maxlength="40">
+  <div class="err" id="err"></div><button data-a="create">${L('Create','তৈরি করুন')}</button></div>${back}</div>`;
+}
+function vJoin(){
+  return `${hd(L('Join Mess','মেসে যোগ দিন'))}<div class="pad"><div class="card">
+  <label>${L('Mess name or code','মেসের নাম অথবা কোড')}</label><input id="mc" autocomplete="off" placeholder="Type name or MESS-XXXX">
+  <div id="sg"></div>
+  <div class="err" id="err"></div><button data-a="join">${L('Send join request','যোগ দেওয়ার অনুরোধ পাঠান')}</button></div>${back}</div>`;
+}
+
+function vMess(){
+  const m=my();if(!m){S.view='home';return vHome()}
+  if(m.status!=='approved'){
+    return `${hd(esc(m.messName))}<div class="pad"><div class="card" style="text-align:center"><div style="font-size:34px">⏳</div>
+    <b>${m.status==='pending'?L('Waiting for manager approval','ম্যানেজারের অনুমোদনের অপেক্ষায়'):L('Access suspended','আপনার অ্যাক্সেস বন্ধ আছে')}</b>
+    <p class="mut">${m.status==='pending'?L('You can see the mess after approval.','অনুমোদনের পর মেসের তথ্য দেখতে পারবেন।'):L('Contact your manager.','ম্যানেজারের সাথে যোগাযোগ করুন।')}</p></div>${back}</div>`;
+  }
+  const mg=isMgr(),code=S.mess?.code||'';
+  const appr=S.members.filter(x=>x.status==='approved'),pend=S.members.filter(x=>x.status==='pending');
+  let body='';
+  if(S.tab==='home'){
+    body=`<div class="g"><div class="k"><span>${L('Members','সদস্য')}</span><b>${appr.length}</b></div><div class="k"><span>${L('Meal Rate','মিল রেট')}</span><b>—</b></div><div class="k"><span>${L('Total Meals','মোট মিল')}</span><b>—</b></div><div class="k"><span>${L('Balance','ব্যালেন্স')}</span><b>—</b></div></div>
+    <p class="mut">${L('Meals, Bazar and Deposit come in the next update.','মিল, বাজার ও জমার হিসাব পরের ধাপে আসছে।')}</p>
+    ${mg&&pend.length?`<div class="card" style="background:#FEF3C7;color:#78350F">🔔 ${pend.length} ${L('pending approval','অনুমোদনের অপেক্ষায়')}</div>`:''}`;
+  }else if(S.tab==='members'){
+    const main=S.mess?.createdBy;
+    body=(mg&&pend.length?`<h3 style="margin:4px 0 8px">${L('Pending requests','অপেক্ষমাণ অনুরোধ')}</h3>`+pend.map(x=>`<div class="card"><b>${esc(x.name)}</b><div class="mut">${esc(x.phone)}</div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">${L('Approve','অনুমোদন')}</button><button class="d" data-a="rej" data-v="${x.id}">${L('Reject','বাতিল')}</button></div></div>`).join(''):'')+
+    `<h3 style="margin:4px 0 8px">${L('Members','সদস্য')} (${appr.length})</h3>`+
+    S.members.filter(x=>x.status!=='pending').map(x=>`<div class="card"><div class="row"><div><b>${esc(x.name)}</b>${mg?`<div class="mut">${esc(x.phone)}</div>`:''}</div><span class="bd ${x.status==='suspended'?'r':''}">${x.id===main?'Main Manager':x.role==='manager'?'Manager':x.status==='suspended'?'Suspended':'Member'}</span></div>
+    ${mg&&x.id!==main?`<div class="sw"><button class="s" data-a="role" data-v="${x.id}">${x.role==='manager'?L('Make member','সদস্য করুন'):L('Make manager','ম্যানেজার করুন')}</button><button class="s" data-a="susp" data-v="${x.id}">${x.status==='suspended'?L('Activate','চালু করুন'):L('Suspend','বন্ধ করুন')}</button><button class="d" data-a="rm" data-v="${x.id}">${L('Remove','সরান')}</button></div>`:''}</div>`).join('');
+  }else{
+    body=`${mg?`<div class="card"><label>${L('Mess Code — share with members','মেস কোড — সদস্যদের দিন')}</label><div class="big">${esc(code)}</div><div class="sw"><button class="s" data-a="copy">${L('Copy','কপি')}</button><button class="s" data-a="wa">WhatsApp</button></div></div>`:''}
+    ${mg?`<div class="card"><label style="display:flex;gap:8px;align-items:center;color:var(--t)"><input type="checkbox" id="sr" data-a="srch" ${S.mess?.searchable!==false?'checked':''} style="width:auto;margin:0"><span>${L('Let people find this mess by name','নাম লিখে মেস খুঁজে পাওয়ার সুবিধা')}<small>${L('Turn off to allow joining by code only.','বন্ধ করলে শুধু কোড দিয়ে যোগ দেওয়া যাবে।')}</small></span></label></div>`:''}
+    <div class="card"><label>${L('Language','ভাষা')}</label><select id="lg" data-a="lang"><option value="both" ${S.lang==='both'?'selected':''}>English + বাংলা</option><option value="en" ${S.lang==='en'?'selected':''}>English</option></select></div>
+    <button class="d" data-a="logout" style="width:100%">${L('Logout','লগআউট')}</button>`;
+  }
+  const tb=(k,l)=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`;
+  return `${hd(esc(m.messName),mg?'Manager':'Member')}<div class="pad">${body}${S.tab==='home'?back:''}</div>
+  <div class="tabs">${tb('home',L('Home','হোম'))}${tb('members',L('Members','সদস্য'))}${tb('settings',L('Settings','সেটিংস'))}</div>`;
+}
+
+function render(){
+  const v={boot:()=>'<div class="pad mut">Loading…</div>',auth:vAuth,home:vHome,create:vCreate,join:vJoin,mess:vMess}[S.view];
+  A.innerHTML=v();
+}
+
+const genCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='MESS-';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
+const busy=(b,on)=>{if(b)b.disabled=on};
+
+const acts={
+  mode:d=>{S.mode=d.v;render()},
+  go:d=>{S.view=d.v;S.pick=null;render()},
+  pick:d=>{S.pick={messId:d.id,name:d.n,mgr:d.g};$('#mc').value=d.n;$('#sg').innerHTML=`<div class="card" style="background:var(--tint)"><b>✓ ${esc(d.n)}</b><div class="mut">Manager: ${esc(d.g)}</div></div>`;msg('')},
+  tab:d=>{S.tab=d.v;render()},
+  lang:()=>{S.lang=$('#lg').value;localStorage.lang=S.lang;render()},
+  logout:()=>signOut(auth),
+  open:d=>{S.cur=d.v;S.view='mess';S.tab='home';lastSt=null;const m=my();lastSt=m.status+m.role;subMess();render()},
+  async auth(d,b){
+    const phone=val('phone'),pw=$('#pw').value,reg=S.mode==='reg',name=val('name');
+    if(!okPhone(phone))return msg('Enter a valid 11-digit mobile number. / সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।');
+    if(pw.length<6)return msg('Password must be at least 6 characters. / পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+    if(reg&&name.length<2)return msg('Enter your name. / আপনার নাম লিখুন।');
+    busy(b,true);msg('');
+    try{
+      if(reg){const c=await createUserWithEmailAndPassword(auth,mail(phone),pw);await setDoc(doc(db,'users',c.user.uid),{name,phone,createdAt:serverTimestamp()})}
+      else await signInWithEmailAndPassword(auth,mail(phone),pw);
+    }catch(e){msg(errText(e));busy(b,false)}
+  },
+  async create(d,b){
+    const n=val('mn');if(n.length<2)return msg('Enter a mess name. / মেসের নাম লিখুন।');
+    busy(b,true);msg('');const u=S.me.uid;
+    for(let i=0;i<6;i++){
+      const id=doc(collection(db,'messes')).id,code=genCode(),bt=writeBatch(db);
+      bt.set(doc(db,'messes',id),{name:n,code,searchable:true,createdBy:u,createdAt:serverTimestamp()});
+      bt.set(doc(db,'directory',id),{name:n,nameLower:n.toLowerCase(),mgr:S.me.name});
+      bt.set(doc(db,'codes',code),{messId:id,name:n,createdBy:u});
+      bt.set(doc(db,'messes',id,'members',u),{uid:u,name:S.me.name,phone:S.me.phone,role:'manager',status:'approved',joinedAt:serverTimestamp()});
+      bt.set(doc(db,'users',u,'memberships',id),{messName:n,role:'manager',status:'approved'});
+      try{await bt.commit();S.cur=id;S.view='mess';S.tab='settings';lastSt='approvedmanager';subMess();render();return}
+      catch(e){if(i===5||!String(e.code).includes('permission')){msg(errText(e));busy(b,false);return}}
+    }
+  },
+  async join(d,b){
+    const code=val('mc').toUpperCase();
+    if(!S.pick&&!/^MESS-[A-Z0-9]{4}$/.test(code))return msg('Pick your mess from the list, or enter the code. / তালিকা থেকে মেস বেছে নিন, অথবা কোড দিন।');
+    busy(b,true);msg('');
+    try{
+      let messId,name;
+      if(S.pick){messId=S.pick.messId;name=S.pick.name}
+      else{
+        const s=await getDoc(doc(db,'codes',code));
+        if(!s.exists()){msg('No mess found with this code. / এই কোডে কোনো মেস পাওয়া যায়নি।');busy(b,false);return}
+        ({messId,name}=s.data());
+      }
+      const u=S.me.uid;
+      if(S.ms.some(x=>x.id===messId)){msg('You already joined this mess. / আপনি এই মেসে আগেই যুক্ত।');busy(b,false);return}
+      const bt=writeBatch(db);
+      bt.set(doc(db,'messes',messId,'members',u),{uid:u,name:S.me.name,phone:S.me.phone,role:'member',status:'pending',joinedAt:serverTimestamp()});
+      bt.set(doc(db,'users',u,'memberships',messId),{messName:name,role:'member',status:'pending'});
+      await bt.commit();S.cur=messId;S.view='mess';lastSt='pendingmember';render();
+    }catch(e){msg(errText(e));busy(b,false)}
+  },
+  async appr(d){await setStatus(d.v,{status:'approved'})},
+  async susp(d){const x=S.members.find(y=>y.id===d.v);await setStatus(d.v,{status:x.status==='suspended'?'approved':'suspended'})},
+  async role(d){const x=S.members.find(y=>y.id===d.v);await setStatus(d.v,{role:x.role==='manager'?'member':'manager'})},
+  async rej(d){await removeMember(d.v)},
+  async rm(d){if(confirm('Remove this member? / এই সদস্যকে সরাবেন?'))await removeMember(d.v)},
+  async srch(){
+    const on=$('#sr').checked,bt=writeBatch(db),n=S.mess.name;
+    bt.set(doc(db,'messes',S.cur),{searchable:on},{merge:true});
+    if(on)bt.set(doc(db,'directory',S.cur),{name:n,nameLower:n.toLowerCase(),mgr:S.me.name});else bt.delete(doc(db,'directory',S.cur));
+    try{await bt.commit()}catch(e){alert(errText(e));$('#sr').checked=!on}
+  },
+  async copy(){try{await navigator.clipboard.writeText(S.mess.code);alert('Copied / কপি হয়েছে')}catch(e){prompt('Code',S.mess.code)}},
+  wa(){const t=`Join "${S.mess.name}" on MessMate.\nMess Code: ${S.mess.code}\n${location.href.split('#')[0]}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+};
+async function setStatus(uid,patch){
+  const x=S.members.find(y=>y.id===uid),m=my();
+  try{
+    const bt=writeBatch(db);
+    bt.set(doc(db,'messes',S.cur,'members',uid),patch,{merge:true});
+    bt.set(doc(db,'users',uid,'memberships',S.cur),{messName:m.messName,role:patch.role||x.role,status:patch.status||x.status},{merge:true});
+    await bt.commit();
+  }catch(e){alert(errText(e))}
+}
+async function removeMember(uid){
+  try{const bt=writeBatch(db);bt.delete(doc(db,'messes',S.cur,'members',uid));bt.delete(doc(db,'users',uid,'memberships',S.cur));await bt.commit()}catch(e){alert(errText(e))}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;acts[b.dataset.a]?.(b.dataset,b)});
+document.addEventListener('change',e=>{const a=e.target.dataset.a;if(a==='lang')acts.lang();if(a==='srch')acts.srch()});
+let tm;
+document.addEventListener('input',e=>{
+  if(e.target.id!=='mc')return;
+  S.pick=null;clearTimeout(tm);
+  const q=e.target.value.trim().toLowerCase(),sg=$('#sg');
+  if(q.length<2||q.startsWith('mess-')){sg.innerHTML='';return}
+  tm=setTimeout(async()=>{
+    try{
+      const s=await getDocs(query(collection(db,'directory'),where('nameLower','>=',q),where('nameLower','<=',q+'\uf8ff'),limit(5)));
+      if($('#mc')?.value.trim().toLowerCase()!==q)return;
+      sg.innerHTML=s.empty?`<p class="mut">No mess found with this name. Try the code. / এই নামে মেস পাওয়া যায়নি, কোড দিয়ে চেষ্টা করুন।</p>`:s.docs.map(d=>{const x=d.data();return `<div class="card" data-a="pick" data-id="${d.id}" data-n="${esc(x.name)}" data-g="${esc(x.mgr)}" style="cursor:pointer;margin-bottom:8px"><b>${esc(x.name)}</b><div class="mut">Manager: ${esc(x.mgr)}</div></div>`}).join('');
+    }catch(err){}
+  },300);
+});
+render();
+</script>
+</body>
+</html>
