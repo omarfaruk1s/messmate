@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#0A1118">
 <title>MessMate</title>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
 <style>
-:root{--p:#0E9F8E;--pd:#0A7468;--a:#FF7A3D;--bg:#F3F5F8;--c:#fff;--t:#10242A;--m:#6B7C85;--b:#E3E9EE;--tint:#E0F4F1;--r:#E11D48;--ok:#0F9D6B;--amb:#FFF1DC;--ambt:#7A3E00;--sh:0 1px 2px rgba(16,36,42,.05),0 10px 26px -14px rgba(16,36,42,.28)}
-@media(prefers-color-scheme:dark){:root{--bg:#0A1214;--c:#121D20;--t:#E8F1F2;--m:#8BA0A6;--b:#223237;--tint:#15302D;--amb:#35280F;--ambt:#FCD9A0;--sh:0 10px 26px -14px rgba(0,0,0,.7)}}
+:root{color-scheme:dark;--p:#14B8A6;--pd:#5EEAD4;--a:#E2B04A;--bg:#0A1118;--c:#111C26;--t:#E7EEF3;--m:#8A9BA8;--b:#1F2F3C;--tint:rgba(20,184,166,.14);--r:#FB7185;--ok:#34D399;--amb:rgba(226,176,74,.14);--ambt:#F3D58A;--sh:0 10px 26px -14px rgba(0,0,0,.8)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif}
 #app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:110px}
 small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:1px}
-.hd{background:linear-gradient(150deg,#053F3B 0%,#0A7468 45%,#14B8A6 100%);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 64px;border-radius:0 0 32px 32px;display:flex;align-items:center;gap:12px}
+.hd{background:linear-gradient(150deg,#06141C 0%,#0B3B44 50%,#0F766E 100%);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 64px;border-radius:0 0 32px 32px;display:flex;align-items:center;gap:12px}
 .hd.tall{padding-bottom:92px}
 .hd h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .hd .sub{font-size:13px;opacity:.85}
@@ -28,13 +27,13 @@ small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:1px}
 input,select{width:100%;padding:13px 14px;border:1.5px solid var(--b);border-radius:14px;background:var(--bg);color:var(--t);font:inherit;margin:5px 0 12px;outline:0;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 4px rgba(14,159,142,.15);background:var(--c)}
 label{font-size:12.5px;color:var(--m);font-weight:600}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 16px;background:var(--p);color:#fff;font-weight:600;width:100%;transition:transform .1s,opacity .15s;box-shadow:0 6px 14px -8px rgba(14,159,142,.9)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 16px;background:var(--p);color:#03231F;font-weight:600;width:100%;transition:transform .1s,opacity .15s;box-shadow:0 6px 14px -8px rgba(14,159,142,.9)}
 button:active{transform:scale(.97)}
 button.s{background:var(--tint);color:var(--pd);width:auto;padding:8px 14px;font-size:13px;box-shadow:none}
 button.o{background:transparent;color:var(--p);border:1.5px solid var(--p);box-shadow:none}
 button.d{background:transparent;color:var(--r);border:1.5px solid var(--r);box-shadow:none}
 button.d.s{width:auto;padding:8px 14px;font-size:13px}
-button.a{background:var(--a);box-shadow:0 6px 14px -8px rgba(255,122,61,.9)}
+button.a{background:var(--a);color:#1a1405;box-shadow:0 6px 14px -8px rgba(226,176,74,.8)}
 button:disabled{opacity:.6}
 .seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:14px}
 .seg button{background:none;color:var(--m);box-shadow:none;padding:10px}
@@ -42,31 +41,32 @@ button:disabled{opacity:.6}
 .tabs{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;background:var(--c);border-radius:26px;padding:6px;box-shadow:0 14px 34px -10px rgba(5,40,36,.45)}
 .tabs button{background:none;color:var(--m);box-shadow:none;border-radius:18px;font-size:11.5px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button.on{color:var(--pd);background:var(--tint)}
-.tabs button.cn{width:58px;height:58px;border-radius:50%;margin:-28px auto 0;background:var(--a);color:#fff;justify-content:center;box-shadow:0 10px 20px -6px rgba(255,122,61,.8);border:4px solid var(--bg)}
-.tabs button.cn.on{background:#E85F20}
+.tabs button.cn{width:58px;height:58px;border-radius:50%;margin:-28px auto 0;background:var(--a);color:#1a1405;justify-content:center;box-shadow:0 10px 20px -6px rgba(226,176,74,.6);border:4px solid var(--bg)}
+.tabs button.cn.on{background:#F0C25E}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .err{color:var(--r);font-size:13px;min-height:18px;margin-bottom:8px}
 .bd{font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--pd);white-space:nowrap}
-.bd.w{background:var(--amb);color:var(--ambt)}.bd.r{background:#FFE4E8;color:#9F1239}
+.bd.w{background:var(--amb);color:var(--ambt)}.bd.r{background:rgba(251,113,133,.16);color:#FDA4AF}
 .ticket{border:2px dashed var(--p);border-radius:18px;padding:12px;text-align:center;background:var(--tint);margin:6px 0 10px}
 .big{font-size:28px;font-weight:800;letter-spacing:.12em;color:var(--pd)}
 .sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sw button{flex:1}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bal{padding:18px}.bal span{font-size:12.5px;color:var(--m);font-weight:600}
-.bal b{display:block;font-size:34px;letter-spacing:-.02em;line-height:1.15;margin:2px 0}
+.bal{padding:14px 16px}.bal span{font-size:12.5px;color:var(--m);font-weight:600}
+.bal b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.15;margin:2px 0}
 .pos{color:var(--ok)}.neg{color:var(--r)}
-.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--b)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--b)}
 .st b{font-size:16px;display:block;letter-spacing:0;margin:0;color:var(--t)}.st span{font-size:11.5px;font-weight:500}
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 14px}
 .q{background:none;box-shadow:none;color:var(--t);padding:6px 0;font-size:12px;font-weight:600}
-.q .ib{width:54px;height:54px;margin:0 auto 6px;border-radius:19px;display:grid;place-items:center;box-shadow:var(--sh)}
+.q .ib{width:44px;height:44px;margin:0 auto 4px;border-radius:15px;display:grid;place-items:center;box-shadow:var(--sh)}
 .q small{font-weight:400;color:var(--m)}
 .ch{width:auto;flex:1;padding:10px 4px;background:var(--bg);color:var(--m);border:1.5px solid var(--b);box-shadow:none;font-size:13px}
-.ch.on{background:var(--p);color:#fff;border-color:var(--p)}.ch:disabled{opacity:.7}
+.ch.on{background:var(--p);color:#03231F;border-color:var(--p)}.ch:disabled{opacity:.7}
 .chs{display:flex;gap:8px;margin-top:10px;align-items:stretch}
 .gs{display:flex;align-items:center;gap:6px;flex:none;background:var(--bg);border-radius:14px;padding:0 6px}
 .gs b{min-width:16px;text-align:center}.gs button{width:30px;padding:6px 0;font-size:16px}
 .mut{color:var(--m);font-size:13px}
+.nt{padding:10px 14px;background:var(--amb);color:var(--ambt);font-size:13px}
 h3{margin:14px 2px 8px;font-size:15px}
 .tr{display:grid;grid-template-columns:1.6fr .7fr .9fr 1fr;gap:6px;font-size:13px;padding:8px 0;border-top:1px solid var(--b);align-items:center}.tr.h{border:0;font-size:11.5px;color:var(--m);font-weight:600}
 .tg{appearance:none;-webkit-appearance:none;width:46px!important;height:28px;padding:0!important;border:0!important;border-radius:99px;background:var(--b);position:relative;margin:0!important;flex:none;transition:background .2s;box-shadow:none!important}
@@ -116,7 +116,7 @@ const db=initializeFirestore(app0,{localCache:persistentLocalCache({tabManager:p
 const $=s=>document.querySelector(s), A=$('#app');
 const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmt=n=>(n<0?'-':'')+'৳'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
-const S={rp:null,gs:[],meals:[],bz:[],dp:[],mon:'bazar',mk:td().slice(0,7),date:td(),pick:null,view:'boot',mode:'login',tab:'home',wait:null,me:null,ms:[],cur:null,mess:null,members:[],auto:false,dlg:null};
+const S={rp:null,rq:[],nt:[],gs:[],meals:[],bz:[],dp:[],mon:'bazar',mk:td().slice(0,7),date:td(),pick:null,view:'boot',mode:'login',tab:'home',wait:null,me:null,ms:[],cur:null,mess:null,members:[],auto:false,dlg:null};
 const L=(e,b)=>`${e}<small>${b}</small>`;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ini=s=>esc((String(s||'?').trim()[0]||'?').toUpperCase());
@@ -170,12 +170,14 @@ onAuthStateChanged(auth,async u=>{
 });
 
 function subMess(){
-  unsubs.forEach(f=>f());unsubs=[];S.mess=null;S.members=[];S.meals=[];S.gs=[];S.bz=[];S.dp=[];S.mk=td().slice(0,7);S.date=td();
+  unsubs.forEach(f=>f());unsubs=[];S.mess=null;S.members=[];S.meals=[];S.rq=[];S.nt=[];S.gs=[];S.bz=[];S.dp=[];S.mk=td().slice(0,7);S.date=td();
   const m=my();if(!m||m.status!=='approved')return;
   const on=(r,k)=>unsubs.push(onSnapshot(r,s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==='mess')render()}));
   const mo=n=>query(collection(db,'messes',S.cur,n),where('date','>=',S.mk+'-01'),where('date','<=',S.mk+'-31'));
   unsubs.push(onSnapshot(doc(db,'messes',S.cur),s=>{S.mess=s.data();if(S.view==='mess')render()}));
   on(collection(db,'messes',S.cur,'members'),'members');on(mo('meals'),'meals');on(mo('bazar'),'bz');on(mo('deposits'),'dp');on(mo('guests'),'gs');
+  on(m.role==='manager'?query(collection(db,'messes',S.cur,'reqs'),where('status','==','pending')):query(collection(db,'messes',S.cur,'reqs'),where('uid','==',S.me.uid)),'rq');
+  on(query(collection(db,'messes',S.cur,'notices'),where('until','>=',td())),'nt');
 }
 
 const hd=(t,sub='',av='',tall=0)=>`<div class="hd${tall?' tall':''}">${av?`<div class="lg">${av}</div>`:''}<div><h1>${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
@@ -225,39 +227,46 @@ function vMess(){
     <button class="o" data-a="go" data-v="home">${L('My Messes','আমার মেসগুলো')}</button></div>`;
   }
   const mg=isMgr(),code=S.mess?.code||'',c=calc(),u=S.me.uid,appr=c.ap;
-  const pend=S.members.filter(x=>x.status==='pending'),pg=S.gs.filter(x=>x.status==='pending');
+  const pend=S.members.filter(x=>x.status==='pending'),pg=S.gs.filter(x=>x.status==='pending'&&x.byRole!=='manager');
   let body='';
   if(S.tab==='home'){
     const mb=c.bal(u),q=(t,mo,i,bg,fg,l)=>`<button class="q" data-a="qa" data-t="${t}" data-m="${mo}"><div class="ib" style="background:${bg};color:${fg}">${ic(i)}</div>${l}</button>`;
-    body=`<div class="card bal"><span>${L('Your balance this month','এই মাসে আপনার ব্যালেন্স')}</span><b class="${mb<0?'neg':'pos'}">${fmt(Math.abs(mb))}</b><span>${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</span>
+    const mine=S.rq.filter(x=>x.uid===u&&x.byRole==='manager'),pp=S.rq.filter(x=>x.type==='pay'),gm=S.gs.filter(x=>x.status==='pending'&&x.byRole==='manager'&&x.uid===u);
+    const al=(t,n,l)=>`<div class="card tap nt" data-a="qa" data-t="${t[0]}" data-m="${t[1]||''}"><b>${n} ${l}</b></div>`;
+    body=`<div class="card bal"><span>${L('Your balance this month','এই মাসে আপনার ব্যালেন্স')}</span><b class="${mb<0?'neg':'pos'}">${fmt(Math.round(Math.abs(mb)*100)/100)}</b><span>${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</span>
     <div class="st"><div><b>${fmt(Math.round(c.rate*100)/100)}</b><span>${L('Meal Rate','মিল রেট')}</span></div><div><b>${Math.round(c.me(u)*100)/100}</b><span>${L('Your Meals','আপনার মিল')}</span></div><div><b>${fmt(c.bz)}</b><span>${L('Total Bazar','মোট বাজার')}</span></div></div></div>
-    <div class="qa">${q('meals','','meal','rgba(255,122,61,.15)','#E0571A',L('Meals','মিল'))}${q('money','bazar','cart','rgba(14,159,142,.15)','#0A7468',L('Bazar','বাজার'))}${q('money','dp','bal','rgba(59,130,246,.15)','#2563EB',L('Deposit','জমা'))}${q('members','','users','rgba(139,92,246,.15)','#7C3AED',L('Members','সদস্য'))}</div>
-    ${mg&&pend.length?`<div class="card tap" data-a="tab" data-v="members" style="background:var(--amb);color:var(--ambt)"><b>🔔 ${pend.length} ${L('pending approval','অনুমোদনের অপেক্ষায়')}</b></div>`:''}
-    ${mg&&pg.length?`<div class="card tap" data-a="tab" data-v="meals" style="background:var(--amb);color:var(--ambt)"><b>🍽️ ${pg.length} ${L('guest meal request','অতিথি মিলের অনুরোধ')}</b></div>`:''}
-    <h3>${L("Today's meals",'আজকের মিল')}</h3>${mealRow(S.members.find(y=>y.id===u)||{id:u,name:S.me.name},td())}
-    <button class="o" data-a="rep" data-u="${u}" style="margin-bottom:12px">📄 ${L('My report (PDF)','আমার রিপোর্ট (PDF)')}</button>
-    ${mg?`<div class="card"><label>${L('Mess Code · share with members','মেস কোড · সদস্যদের দিন')}</label><div class="ticket"><div class="big">${esc(code)}</div></div><div class="sw"><button class="s" data-a="copy">${L('Copy','কপি')}</button><button class="s" data-a="wa">WhatsApp</button></div></div>`:''}`;
+    <div class="qa">${q('meals','','meal','rgba(226,176,74,.16)','#E2B04A',L('Meals','মিল'))}${q('money','bazar','cart','rgba(20,184,166,.16)','#2DD4BF',L('Bazar','বাজার'))}${q('money','dp','bal','rgba(96,165,250,.16)','#60A5FA',L('Deposit','জমা'))}${q('members','','users','rgba(167,139,250,.16)','#A78BFA',L('Members','সদস্য'))}</div>
+    ${S.nt.map(x=>`<div class="card nt">📢 ${esc(x.text)}</div>`).join('')}
+    ${mine.map(r=>`<div class="card"><b>${L('Manager request','ম্যানেজারের অনুরোধ')}</b><div class="mut">${reqText(r)}</div><div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rdec" data-v="${r.id}">${L('Reject','বাতিল')}</button></div></div>`).join('')}
+    ${gm.length?al(['meals'],'🍽️',L('guest meal added for you, please check','আপনার নামে অতিথি মিল যোগ হয়েছে, দেখুন')):''}
+    ${mg&&pend.length?al(['members'],'🔔 '+pend.length,L('member request','সদস্যের অনুরোধ')):''}
+    ${mg&&pg.length?al(['meals'],'🍽️ '+pg.length,L('guest meal request','অতিথি মিলের অনুরোধ')):''}
+    ${mg&&pp.length?al(['money','dp'],'💰 '+pp.length,L('payment request','টাকা জমার অনুরোধ')):''}
+    <button class="s" data-a="rep" data-u="${u}">📄 ${L('My report (PDF)','আমার রিপোর্ট (PDF)')}</button>`;
   }else if(S.tab==='meals'){
     body=`<div class="card"><label>${L('Date','তারিখ')}</label><input type="date" id="dt" value="${S.date}" min="${S.mk}-01" max="${S.mk}-31" style="margin-bottom:0"></div>
-    <p class="mut" style="margin:0 4px 8px">Green = meal on. Tap to change before the deadline / সবুজ = মিল চালু, সময়ের আগে চাপ দিয়ে বদলান</p>`+appr.map(x=>mealRow(x,S.date)).join('')+
-    `<h3>${L('This month','এই মাস')}</h3><div class="card"><div class="tr h"><span>${L('Member','সদস্য')}</span><span>${L('Meals','মিল')}</span><span>${L('Deposit','জমা')}</span><span>${L('Balance','ব্যালেন্স')}</span></div>${appr.map(x=>{const b=c.bal(x.id);return `<div class="tr"><span>${esc(x.name)}</span><span>${Math.round(c.me(x.id)*100)/100}</span><span>${fmt(c.depBy[x.id]||0)}</span><b class="${b<0?'neg':'pos'}">${fmt(Math.round(b*100)/100)}</b></div>`}).join('')}</div>${guestUI(appr,mg,u)}${mg?`<div class="card"><label>${L('Report for','কার রিপোর্ট')}</label><select id="rpu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="o" data-a="rep">📄 ${L('Download PDF','PDF নামান')}</button></div>`:''}`;
+    <p class="mut" style="margin:0 4px 8px">Green = meal on. Tap to change before the deadline / সবুজ = মিল চালু, সময়ের আগে চাপ দিয়ে বদলান</p>`+(mg?appr:appr.filter(y=>y.id===u)).map(x=>mealRow(x,S.date)).join('')+
+    `<h3>${L('This month','এই মাস')}</h3><div class="card"><div class="tr h"><span>${L('Member','সদস্য')}</span><span>${L('Meals','মিল')}</span><span>${L('Deposit','জমা')}</span><span>${L('Balance','ব্যালেন্স')}</span></div>${(mg?appr:appr.filter(y=>y.id===u)).map(x=>{const b=c.bal(x.id);return `<div class="tr"><span>${esc(x.name)}</span><span>${Math.round(c.me(x.id)*100)/100}</span><span>${fmt(c.depBy[x.id]||0)}</span><b class="${b<0?'neg':'pos'}">${fmt(Math.round(b*100)/100)}</b></div>`}).join('')}</div>${guestUI(appr,mg,u)}${mg?`<div class="card"><label>${L('Report for','কার রিপোর্ট')}</label><select id="rpu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="o" data-a="rep">📄 ${L('Download PDF','PDF নামান')}</button></div>`:''}`;
   }else if(S.tab==='money'){
     const k=S.mon,list=(k==='dp'?S.dp:S.bz).slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)),tot=list.reduce((s,x)=>s+x.amt,0);
+    const pr=S.rq.filter(x=>x.type==='pay'),payBlock=k!=='dp'?'':mg?pr.map(x=>`<div class="card"><b>${fmt(x.amt)}</b> · ${esc(x.name)}<div class="mut">${esc(x.method||'')} ${esc(x.note||'')} · ${x.date.slice(8)}/${x.date.slice(5,7)}</div><div class="sw"><button class="s" data-a="rdec" data-v="${x.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rdec" data-v="${x.id}">${L('Reject','বাতিল')}</button></div></div>`).join(''):`<div class="card"><b>${L('I paid money','আমি টাকা দিয়েছি')}</b><label style="display:block;margin-top:8px">${L('Amount','টাকা')}</label><input id="pa" inputmode="decimal" placeholder="0"><label>${L('Method','মাধ্যম')}</label><select id="pm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select><label>${L('Paid to / note','কাকে দিয়েছেন / নোট')}</label><input id="pn" maxlength="60"><div class="err" id="err"></div><button data-a="payreq">${L('Send to manager','ম্যানেজারকে জানান')}</button>${pr.length?`<div class="mut" style="margin-top:8px">⏳ ${pr.length} ${L('waiting for approval','অনুমোদনের অপেক্ষায়')}</div>`:''}</div>`;
     body=`<div class="seg"><button class="${k==='bazar'?'on':''}" data-a="mon" data-v="bazar">${L('Bazar','বাজার')}</button><button class="${k==='dp'?'on':''}" data-a="mon" data-v="dp">${L('Deposit','জমা')}</button></div>
     <div class="card"><span class="mut">${k==='dp'?L('Total deposit','মোট জমা'):L('Total bazar','মোট বাজার খরচ')}</span><div style="font-size:26px;font-weight:700">${fmt(tot)}</div></div>
+    ${payBlock}
     ${mg?`<div class="card"><label>${L('Amount','টাকা')}</label><input id="ma" inputmode="decimal" placeholder="0"><label>${k==='dp'?L('Member','সদস্য'):L('Bought by','কে কিনেছে')}</label><select id="mu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>${k==='dp'?`<label>${L('Method','মাধ্যম')}</label><select id="mm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>`:''}<label>${L('Note','নোট')}</label><input id="mo" maxlength="60" placeholder="${k==='dp'?'Optional':'e.g. Rice, fish'}"><label>${L('Date','তারিখ')}</label><input type="date" id="md" value="${td()}" min="${S.mk}-01" max="${S.mk}-31"><div class="err" id="err"></div><button class="a" data-a="addm">${L('Add','যোগ করুন')}</button></div>`:''}
     ${list.length?list.map(x=>`<div class="card row"><div><b>${fmt(x.amt)}</b><div class="mut">${esc(k==='dp'?x.name+(x.method?' · '+x.method:''):(x.name?x.name+' · ':'')+(x.note||'—'))} · ${x.date.slice(8)}/${x.date.slice(5,7)}</div></div>${mg?`<button class="d s" data-a="delm" data-c="${k==='dp'?'deposits':'bazar'}" data-v="${x.id}">${L('Delete','মুছুন')}</button>`:''}</div>`).join(''):`<div class="card mut" style="text-align:center">${L('Nothing added yet.','এখনও কিছু যোগ করা হয়নি।')}</div>`}`;
   }else if(S.tab==='members'){
     const main=S.mess?.createdBy;
-    body=(mg&&pend.length?`<h3>${L('Pending requests','অপেক্ষমাণ অনুরোধ')}</h3>`+pend.map(x=>`<div class="card"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div><b>${esc(x.name)}</b><div class="mut">${esc(x.phone)}</div></div></div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rej" data-v="${x.id}">${L('Reject','বাতিল')}</button></div></div>`).join(''):'')+
+    body=(mg?`<div class="card"><label>${L('Mess Code · share with members','মেস কোড · সদস্যদের দিন')}</label><div class="row"><div class="big" style="font-size:22px">${esc(code)}</div><div class="row"><button class="s" data-a="copy">${L('Copy','কপি')}</button><button class="s" data-a="wa">WhatsApp</button></div></div></div>`:'')+(mg&&pend.length?`<h3>${L('Pending requests','অপেক্ষমাণ অনুরোধ')}</h3>`+pend.map(x=>`<div class="card"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div><b>${esc(x.name)}</b><div class="mut">${esc(x.phone)}</div></div></div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rej" data-v="${x.id}">${L('Reject','বাতিল')}</button></div></div>`).join(''):'')+
     `<h3>${L('Members','সদস্য')} (${appr.length})</h3>`+
     S.members.filter(x=>x.status!=='pending').map(x=>`<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div><b>${esc(x.name)}</b>${mg?`<div class="mut">${esc(x.phone)}</div>`:''}</div></div><span class="bd ${x.status==='suspended'?'r':''}">${x.id===main?'Main Manager':x.role==='manager'?'Manager':x.status==='suspended'?'Suspended':'Member'}</span></div>
-    ${mg&&x.status==='approved'?`<div class="row" style="margin-top:10px"><label>${L('Opening balance','পূর্বের জের')}</label><input id="ob_${x.id}" inputmode="decimal" value="${x.open||0}" style="width:110px;margin:0"><button class="s" data-a="ob" data-v="${x.id}">${L('Save','সংরক্ষণ')}</button></div>`:''}
+    ${mg&&x.status==='approved'?`<div class="row" style="margin-top:10px"><label>${L('Opening balance','পূর্বের জের')}: <b>${fmt(x.open||0)}</b></label><input id="ob_${x.id}" inputmode="decimal" placeholder="${L('New amount','নতুন অঙ্ক')}" style="width:100px;margin:0"><button class="s" data-a="ob" data-v="${x.id}">${L('Ask approval','অনুমোদন চান')}</button></div>`:''}
     ${mg&&x.id!==main?`<div class="sw"><button class="s" data-a="role" data-v="${x.id}">${x.role==='manager'?L('Make member','সদস্য করুন'):L('Make manager','ম্যানেজার করুন')}</button><button class="s" data-a="susp" data-v="${x.id}">${x.status==='suspended'?L('Activate','চালু করুন'):L('Suspend','বন্ধ করুন')}</button><button class="d s" data-a="rm" data-v="${x.id}">${L('Remove','সরান')}</button></div>`:''}</div>`).join('');
   }else{
     body=`<div class="card row" style="justify-content:flex-start"><div class="av">${ini(S.me?.name)}</div><div><b>${esc(S.me?.name||'')}</b><div class="mut">${esc(S.me?.phone||'')}</div></div></div>
     ${mg?`<div class="card"><label class="row" style="color:var(--t);font-size:15px;font-weight:500"><span>${L('Let people find this mess by name','নাম লিখে মেস খুঁজে পাওয়ার সুবিধা')}<small>${L('Turn off to allow joining by code only.','বন্ধ করলে শুধু কোড দিয়ে যোগ দেওয়া যাবে।')}</small></span><input type="checkbox" class="tg" id="sr" data-a="srch" ${S.mess?.searchable!==false?'checked':''}></label></div>`:''}
     ${mg?cfgCard():''}
+    ${mg?`<div class="card"><b>${L('Notice board','নোটিস বোর্ড')}</b><input id="nx" maxlength="200" placeholder="${L('Write a notice for everyone','সবার জন্য নোটিস লিখুন')}" style="margin-top:8px"><div class="g"><select id="nd"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days</option></select><button data-a="ntadd">${L('Post','প্রকাশ করুন')}</button></div>${S.nt.map(x=>`<div class="row" style="margin-top:8px"><span class="mut">📢 ${esc(x.text)}</span><button class="d s" data-a="ntdel" data-v="${x.id}">✕</button></div>`).join('')}</div>`:''}
     <button class="o" data-a="go" data-v="home" style="margin-bottom:12px">${L('My Messes · Join or Create','আমার মেসগুলো · যোগ দিন বা তৈরি করুন')}</button>
     ${mg&&S.mess&&S.mess.createdBy===S.me.uid&&S.members.length===1?`<div class="card"><button class="d" data-a="delmess">${L('Delete this mess','এই মেস মুছে ফেলুন')}</button><div class="mut" style="margin-top:8px">${L('Only possible while you are the only member.','শুধু তখনই সম্ভব যখন মেসে আপনি একাই আছেন।')}</div></div>`:''}
     <button class="d" data-a="logout">${L('Logout','লগআউট')}</button>`;
@@ -308,17 +317,27 @@ function mealRow(x,date){
 async function putMeal(u,dt,p){
   const k=Object.keys(p)[0];
   if(!canEdit(u,dt,k))return toast('Deadline is over / সময় শেষ হয়ে গেছে');
+  if(isMgr()&&u!==S.me.uid){const x=S.members.find(y=>y.id===u);if(await newReq({type:'meal',byRole:'manager',uid:u,name:x?.name||'',date:dt,k,v:p[k]}))toast('Sent to the member for approval / সদস্যের অনুমোদনের জন্য পাঠানো হয়েছে');return}
   const o=cur(u,dt),n={uid:u,date:dt,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:S.me.name,...p};
   try{await setDoc(doc(db,'messes',S.cur,'meals',dt+'_'+u),n)}catch(e){toast(errText(e))}
+}
+const SN={b:'Breakfast',l:'Lunch',d:'Dinner'};
+function reqText(r){
+  if(r.type==='meal')return `${L('Manager wants to turn '+(r.v?'ON':'OFF')+' your '+SN[r.k]+' on '+r.date.slice(8)+'/'+r.date.slice(5,7),'ম্যানেজার '+r.date.slice(8)+'/'+r.date.slice(5,7)+' তারিখের আপনার '+({b:'সকালের',l:'দুপুরের',d:'রাতের'}[r.k])+' মিল '+(r.v?'চালু':'বন্ধ')+' করতে চান')}`;
+  if(r.type==='open')return `${L('Manager wants to set your opening balance to '+fmt(r.amt),'ম্যানেজার আপনার পূর্বের জের '+fmt(r.amt)+' করতে চান')}`;
+  return '';
+}
+async function newReq(o){
+  try{await addDoc(collection(db,'messes',S.cur,'reqs'),{...o,by:S.me.name,byUid:S.me.uid,status:'pending',at:serverTimestamp()});return 1}catch(e){toast(errText(e))}
 }
 function guestUI(appr,mg,u){
   const sn={B:'Breakfast',L:'Lunch',D:'Dinner'},list=S.gs.filter(x=>mg||x.uid===u).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
   return `<h3>${L('Guest meals','অতিথি মিল')}</h3><div class="card"><div class="g"><div><label>${L('Date','তারিখ')}</label><input type="date" id="gd" value="${td()}" min="${td()}" max="${S.mk}-31"></div><div><label>${L('Meal','বেলা')}</label><select id="gs2">${S.mess?.bf?'<option value="B">Breakfast</option>':''}<option value="L">Lunch</option><option value="D">Dinner</option></select></div></div>
   ${mg?`<label>${L('Host member','কার অতিথি')}</label><select id="gu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>`:''}
   <label>${L('Number of guests','অতিথির সংখ্যা')}</label><input id="gn" inputmode="numeric" value="1"><div class="err" id="err"></div>
-  <button data-a="greq">${mg?L('Add guest meal','অতিথি মিল যোগ করুন'):L('Send for approval','অনুমোদনের জন্য পাঠান')}</button>
-  ${mg?'':`<div class="mut" style="margin-top:8px">${L('The manager must approve it before it is added to your account.','ম্যানেজার অনুমোদন দিলে তবেই আপনার হিসাবে যোগ হবে।')}</div>`}</div>
-  ${list.map(x=>`<div class="card row"><div><b>${x.count} × ${sn[x.shift]}</b><div class="mut">${esc(x.name)} · ${x.date.slice(8)}/${x.date.slice(5,7)}</div></div>${x.status==='pending'?(mg?`<div class="row"><button class="s" data-a="gdec" data-v="${x.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="gdec" data-v="${x.id}">${L('Reject','বাতিল')}</button></div>`:'<span class="bd w">Pending</span>'):`<div class="row"><span class="bd">Approved</span>${mg?`<button class="d s" data-a="gdec" data-v="${x.id}">✕</button>`:''}</div>`}</div>`).join('')}`;
+  <button data-a="greq">${L('Send for approval','অনুমোদনের জন্য পাঠান')}</button>
+  <div class="mut" style="margin-top:8px">${mg?L('The member must approve it first.','আগে ওই সদস্যকে অনুমোদন দিতে হবে।'):L('The manager must approve it before it is added to your account.','ম্যানেজার অনুমোদন দিলে তবেই আপনার হিসাবে যোগ হবে।')}</div></div>
+  ${list.map(x=>`<div class="card row"><div><b>${x.count} × ${sn[x.shift]}</b><div class="mut">${esc(x.name)} · ${x.date.slice(8)}/${x.date.slice(5,7)}</div></div>${x.status==='pending'?(((mg&&x.byRole!=='manager')||(x.uid===u&&x.byRole==='manager'))?`<div class="row"><button class="s" data-a="gdec" data-v="${x.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="gdec" data-v="${x.id}">${L('Reject','বাতিল')}</button></div>`:'<span class="bd w">Pending</span>'):`<div class="row"><span class="bd">Approved</span>${(mg&&x.byRole!=='manager')||x.uid===u?`<button class="d s" data-a="gdec" data-v="${x.id}">✕</button>`:''}</div>`}</div>`).join('')}`;
 }
 function cfgCard(){
   const c={...CUT,...(S.mess?.cut||{})},bl=S.mess?.bills||[],tm=(id,l,v)=>`<div><label>${l}</label><input type="time" id="${id}" value="${v}"></div>`;
@@ -472,16 +491,41 @@ const acts={
     if(!dt||dt<td()||dt.slice(0,7)!==S.mk)return msg('Pick today or a later date this month. / আজ বা এই মাসের পরের তারিখ দিন।');
     if(!['B','L','D'].includes(sh)||!(n>=1&&n<=20))return msg('Enter 1 to 20 guests. / ১ থেকে ২০ জন অতিথি দিন।');
     busy(b,true);
-    try{await addDoc(collection(db,'messes',S.cur,'guests'),{uid:u,name:x.name,date:dt,shift:sh,count:n,status:mg?'approved':'pending',by:S.me.name,at:serverTimestamp()});busy(b,false);msg('');toast(mg?'Added / যোগ হয়েছে':'Sent to manager / ম্যানেজারের কাছে গেছে')}
+    try{await addDoc(collection(db,'messes',S.cur,'guests'),{uid:u,name:x.name,date:dt,shift:sh,count:n,status:'pending',byRole:mg?'manager':'member',by:S.me.name,at:serverTimestamp()});busy(b,false);msg('');toast(mg?'Sent to the member for approval / সদস্যের অনুমোদনের জন্য পাঠানো হয়েছে':'Sent to manager / ম্যানেজারের কাছে গেছে')}
     catch(e){msg(errText(e));busy(b,false)}
   },
   async gdec(d){
     try{if(d.o)await setDoc(doc(db,'messes',S.cur,'guests',d.v),{status:'approved'},{merge:true});else await deleteDoc(doc(db,'messes',S.cur,'guests',d.v))}catch(e){toast(errText(e))}
   },
   async ob(d){
-    const v=Math.round((parseFloat(val('ob_'+d.v))||0)*100)/100;
-    try{await setDoc(doc(db,'messes',S.cur,'members',d.v),{open:v},{merge:true});toast('Saved / সংরক্ষিত হয়েছে')}catch(e){toast(errText(e))}
+    const v=Math.round((parseFloat(val('ob_'+d.v)))*100)/100,x=S.members.find(y=>y.id===d.v);
+    if(isNaN(v)||!x)return toast('Enter an amount / অঙ্ক লিখুন');
+    if(await newReq({type:'open',byRole:'manager',uid:d.v,name:x.name,amt:v}))toast('Sent to the member for approval / সদস্যের অনুমোদনের জন্য পাঠানো হয়েছে');
   },
+  async rdec(d){
+    const r=S.rq.find(x=>x.id===d.v);if(!r)return;
+    const bt=writeBatch(db),R=(...a)=>doc(db,'messes',S.cur,...a);
+    if(d.o){
+      if(r.type==='meal'){const o=cur(r.uid,r.date);bt.set(R('meals',r.date+'_'+r.uid),{uid:r.uid,date:r.date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:r.by,[r.k]:r.v?1:0})}
+      else if(r.type==='open')bt.set(R('members',r.uid),{open:r.amt,openReq:r.id},{merge:true});
+      else if(r.type==='pay')bt.set(doc(collection(db,'messes',S.cur,'deposits')),{amt:r.amt,date:r.date,note:r.note||'',method:r.method||'Cash',uid:r.uid,name:r.name,by:S.me.name,at:serverTimestamp()});
+    }
+    bt.delete(R('reqs',r.id));
+    try{await bt.commit();toast(d.o?'Approved / অনুমোদিত':'Rejected / বাতিল')}catch(e){toast(errText(e))}
+  },
+  async payreq(d,b){
+    const amt=Math.round(parseFloat(val('pa'))*100)/100;
+    if(!(amt>0&&amt<10000000))return msg('Enter a valid amount. / সঠিক টাকার অঙ্ক দিন।');
+    busy(b,true);
+    const ok=await newReq({type:'pay',byRole:'member',uid:S.me.uid,name:S.me.name,amt,date:td(),method:val('pm')||'Cash',note:val('pn').slice(0,60)});
+    busy(b,false);if(ok){['pa','pn'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('Sent to manager / ম্যানেজারকে জানানো হয়েছে')}
+  },
+  async ntadd(){
+    const t=val('nx').slice(0,200),n=parseInt(val('nd'))||3;if(!t)return toast('Write a notice / নোটিস লিখুন');
+    const d=new Date();d.setDate(d.getDate()+n-1);
+    try{await addDoc(collection(db,'messes',S.cur,'notices'),{text:t,until:ymd(d),by:S.me.name,at:serverTimestamp()});$('#nx').value='';toast('Posted / প্রকাশিত')}catch(e){toast(errText(e))}
+  },
+  async ntdel(d){try{await deleteDoc(doc(db,'messes',S.cur,'notices',d.v))}catch(e){toast(errText(e))}},
   async copy(){try{await navigator.clipboard.writeText(S.mess.code);toast('Copied / কপি হয়েছে')}catch(e){toast(esc(S.mess.code))}},
   wa(){const t=`Join "${S.mess.name}" on MessMate.\nMess Code: ${S.mess.code}\n${location.href.split('#')[0]}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
 };
