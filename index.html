@@ -365,7 +365,7 @@ function loadCache(uid,messId){
   }catch(e){return false}
 }
 /* BOOT: Show cached UI immediately */
-(function instantBoot(){
+setTimeout(function instantBoot(){
   let uid=null;try{uid=localStorage.getItem('mm_uid')}catch(e){}
   if(uid){
     try{
@@ -387,7 +387,7 @@ function loadCache(uid,messId){
   }
   S.view='auth';render();
   window.__MM_BOOT_STAGE=1;
-})();
+},0);
 /* LOAD FIREBASE WITH FALLBACK CDNs */
 async function loadFirebase(){
   const sets=[
