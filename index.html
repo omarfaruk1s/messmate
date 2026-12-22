@@ -105,8 +105,8 @@ h3{margin:14px 2px 8px;font-size:15px}
 <div id="app"></div><div id="dl"></div><div id="rp"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,serverTimestamp,query,where,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,initializeAuth,browserSessionPersistence,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,serverTimestamp,query,where,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app0=initializeApp({
   apiKey:"AIzaSyAf2x5K8ZZInxMwTEo7VEVJX0Y6iffNbH8",
@@ -116,8 +116,10 @@ const app0=initializeApp({
   messagingSenderId:"1033652861934",
   appId:"1:1033652861934:web:8363f3520e6a152ad42cff"
 });
-const auth=getAuth(app0);
-const db=initializeFirestore(app0,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+/* Add ?s=1 to the link: that tab keeps its own separate login (handy to test two accounts in one browser) */
+const SES=(()=>{try{if(new URLSearchParams(location.search).has('s'))sessionStorage.setItem('mm_s','1');return sessionStorage.getItem('mm_s')==='1'}catch(e){return false}})();
+const auth=SES?initializeAuth(app0,{persistence:browserSessionPersistence}):getAuth(app0);
+const db=initializeFirestore(app0,{localCache:SES?memoryLocalCache():persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 
 const $=s=>document.querySelector(s), A=$('#app');
 const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -207,7 +209,7 @@ function vAuth(){
   <div class="err" id="err"></div>
   <button data-a="auth">${reg?L('Create account','অ্যাকাউন্ট খুলুন'):L('Login','লগইন')}</button>
   </div>
-  <p class="mut" style="text-align:center">${L('Log in on any phone with your username and password.','যেকোনো ফোনে ইউজারনেম ও পাসওয়ার্ড দিয়ে লগইন করুন।')}</p></div>`;
+  <p class="mut" style="text-align:center">${SES?'🧪 '+L('This tab has its own separate login.','এই ট্যাবের লগইন আলাদা।'):L('Log in on any phone with your username and password.','যেকোনো ফোনে ইউজারনেম ও পাসওয়ার্ড দিয়ে লগইন করুন।')}</p></div>`;
 }
 
 function vHome(){
@@ -283,7 +285,8 @@ function vMess(){
   }else if(S.tab==='more'){
     body=`<div class="card tap row" data-a="tab" data-v="members"><b>👥 ${L('Members','সদস্য')}</b><span class="mut">${appr.length} ›</span></div>
     <div class="card tap row" data-a="tab" data-v="settings"><b>⚙️ ${L('Settings','সেটিংস')}</b><span class="mut">›</span></div>
-    <button class="s" data-a="rep" data-u="${u}" style="width:100%">📄 ${L('My report (PDF)','আমার রিপোর্ট (PDF)')}</button>`;
+    <button class="s" data-a="rep" data-u="${u}" style="width:100%">📄 ${L('My report (PDF)','আমার রিপোর্ট (PDF)')}</button>
+    <div class="card mut" style="margin-top:12px"><b>🧪 ${L('Two accounts in one browser','এক ব্রাউজারে দুই আইডি')}</b><div style="margin-top:4px">${L('Open this link in a new tab. That tab keeps its own login:','নতুন ট্যাবে এই লিংক খুলুন। ওই ট্যাবের লগইন আলাদা থাকবে:')}<br><b style="word-break:break-all;color:var(--t)">${esc(location.origin+location.pathname+'?s=1')}</b></div></div>`;
   }else if(S.tab==='members'){
     const main=S.mess?.createdBy;
     body=(mg?`<div class="card"><label>${L('Mess Code · share with members','মেস কোড · সদস্যদের দিন')}</label><div class="row"><div class="big" style="font-size:22px">${esc(code)}</div><div class="row"><button class="s" data-a="copy">${L('Copy','কপি')}</button><button class="s" data-a="wa">WhatsApp</button></div></div></div>`:'')+(mg&&pend.length?`<h3>${L('Pending requests','অপেক্ষমাণ অনুরোধ')}</h3>`+pend.map(x=>`<div class="card"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div><b>${esc(x.name)}</b><div class="mut">${esc(x.phone)}</div></div></div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rej" data-v="${x.id}">${L('Reject','বাতিল')}</button></div></div>`).join(''):'')+
