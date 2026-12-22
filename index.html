@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -222,7 +223,6 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 <body>
 <div id="app"><div class="boot"><div class="logo">M</div><div class="boot-title">MessMate</div><div class="boot-dots"><span></span><span></span><span></span></div><div class="boot-sub" id="bootSub">লোড হচ্ছে…</div></div></div>
 <div id="dl"></div><div id="pp"></div><div id="rp"></div>
-
 <script>
 /* Watchdog: if module/CDN takes too long, show helpful message & retry */
 window.__MM_BOOT_STAGE = 0;
@@ -239,13 +239,10 @@ setTimeout(function(){
   }
 }, 12000);
 </script>
-
 <script type="module">
 const $=s=>document.querySelector(s), A=$('#app');
 const bootSub=t=>{const e=$('#bootSub');if(e)e.textContent=t};
-
 const FBCFG={apiKey:"AIzaSyAf2x5K8ZZInxMwTEo7VEVJX0Y6iffNbH8",authDomain:"mess-app-3cf18.firebaseapp.com",projectId:"mess-app-3cf18",storageBucket:"mess-app-3cf18.firebasestorage.app",messagingSenderId:"1033652861934",appId:"1:1033652861934:web:8363f3520e6a152ad42cff"};
-
 const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const tmr=()=>{const d=new Date();d.setDate(d.getDate()+1);return ymd(d)};
@@ -263,20 +260,17 @@ const byAt=(a,b)=>tms(b)-tms(a);
 const dm=d=>d?d.slice(8)+'/'+d.slice(5,7):'';
 const avCls=s=>{const c=String(s||'A').charCodeAt(0)%5+1;return 'g'+c};
 const relTime=ts=>{const diff=Date.now()-ts;if(diff<60000)return 'now';if(diff<3600000)return Math.floor(diff/60000)+'m';if(diff<86400000)return Math.floor(diff/3600000)+'h';if(diff<7*86400000)return Math.floor(diff/86400000)+'d';return dm(ymd(new Date(ts)))};
-
 const S={po:[],vt:[],tk:[],fn:[],rp:null,rq:[],nt:[],gs:[],meals:[],bz:[],dp:[],
   payAccs:[],staff:[],customGroups:[],mon:'bazar',mk:td().slice(0,7),date:td(),pick:null,view:'boot',mode:'login',
   tab:'home',wait:null,me:null,ms:[],cur:null,mess:null,members:[],auto:false,dlg:null,idlg:null,
   views:[],popDone:new Set(),curPop:null,canInstall:false,exiting:false,
   theme:'#E11D48',mealSub:'menu',moreSub:'main',moreSub2:'tasks',replyTo:null,history:[],histSub:'tx',
   msgSection:'chat',activeChat:null,msgSearch:'',newGroupSel:new Set()};
-
 const my=()=>S.ms.find(x=>x.id===S.cur);
 const isMgr=()=>{const m=my();return m&&m.role==='manager'&&m.status==='approved'};
 const isFrozen=()=>{const x=S.members.find(y=>y.id===S.me?.uid);return x&&x.frozen===true};
 const nm=id=>S.members.find(x=>x.id===id)?.name||'?';
 const hasPerm=type=>{const x=S.members.find(y=>y.id===S.me?.uid);if(!x||!x.permissions)return false;const p=x.permissions[type];if(!p)return false;if(p.until&&Date.now()>p.until)return false;return true};
-
 /* THEME */
 function hexToRgb(h){h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [parseInt(h.slice(0,2),16)||0,parseInt(h.slice(2,4),16)||0,parseInt(h.slice(4,6),16)||0]}
 function rgbToHex(r,g,b){return '#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('')}
@@ -295,7 +289,6 @@ function applyTheme(primary){
 }
 const THEMES=[{c:'#E11D48',n:'Rose'},{c:'#D81B60',n:'bKash'},{c:'#059669',n:'Emerald'},{c:'#EA580C',n:'Daraz'},{c:'#7C3AED',n:'Purple'},{c:'#0891B2',n:'Ocean'}];
 try{const t=localStorage.getItem('mm_theme');if(t)applyTheme(t)}catch(e){}
-
 /* ICONS */
 const P={
   home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -335,10 +328,8 @@ const P={
   history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>'
 };
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
-
 /* Firebase runtime state */
 let fbApp=null, auth=null, db=null, secAuth=null, unsubs=[], unMs=null, lastSt=null, fbReady=false, authResolved=false;
-
 /* UI helpers */
 let rafId=0;
 function scheduleRender(){if(rafId)return;rafId=requestAnimationFrame(()=>{rafId=0;render()})}
@@ -346,7 +337,6 @@ function toast(t,type){const e=document.createElement('div');e.className='ts'+(t
 function ask(t,b,ok,cb,bad){S.dlg={cb};$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>${t}</h3><p>${b}</p><div class="g"><button class="o" data-a="dno">না</button><button class="${bad?'d':''}" style="${bad?'background:var(--r);color:#fff;border:0':''}" data-a="dok">${ok}</button></div></div></div>`}
 function askInput(t,sub,ph,type,ok,cb){S.idlg={cb};$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>${t}</h3>${sub?`<p>${sub}</p>`:''}<input id="idlg_in" type="${type||'text'}" placeholder="${esc(ph||'')}" autocomplete="off"><div class="g"><button class="o" data-a="dno">বাতিল</button><button data-a="idok">${ok||'OK'}</button></div></div></div>`;setTimeout(()=>$('#idlg_in')?.focus(),50)}
 function closeDlg(){S.dlg=null;S.idlg=null;$('#dl').innerHTML=''}
-
 function errText(e){const c=(e&&e.code)||'';
   if(c.includes('email-already-in-use'))return 'ইউজারনেমটি আগেই নেওয়া হয়েছে';
   if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'ইউজারনেম বা পাসওয়ার্ড ভুল';
@@ -356,7 +346,6 @@ function errText(e){const c=(e&&e.code)||'';
   if(c.includes('requires-recent-login'))return 'নিরাপত্তার জন্য আবার লগইন করুন';
   return 'কিছু ভুল হয়েছে, আবার চেষ্টা করুন';
 }
-
 /* CACHE HELPERS */
 function saveCache(){
   try{
@@ -376,7 +365,6 @@ function loadCache(uid,messId){
     return true;
   }catch(e){return false}
 }
-
 /* BOOT: Show cached UI immediately */
 (function instantBoot(){
   let uid=null;try{uid=localStorage.getItem('mm_uid')}catch(e){}
@@ -401,7 +389,6 @@ function loadCache(uid,messId){
   S.view='auth';render();
   window.__MM_BOOT_STAGE=1;
 })();
-
 /* LOAD FIREBASE WITH FALLBACK CDNs */
 async function loadFirebase(){
   const sets=[
@@ -433,7 +420,6 @@ async function loadFirebase(){
   }
   throw new Error('CDN');
 }
-
 let F=null;
 (async function initFirebase(){
   try{
@@ -459,7 +445,6 @@ let F=null;
     bindAuth();
   }catch(e){console.warn('Firebase init err',e)}
 })();
-
 function bindAuth(){
   if(!auth||!F)return;
   const onAuth=F.authM.onAuthStateChanged;
@@ -510,7 +495,6 @@ function bindAuth(){
     }
   },2200);
 }
-
 /* ENTER MESS */
 function enter(id,wait){
   S.auto=true;S.cur=id;S.wait=wait?id:null;S.view='mess';S.tab='home';S.popDone=new Set();S.curPop=null;
@@ -520,7 +504,6 @@ function enter(id,wait){
   const m=my();lastSt=m?m.status+m.role:null;
   subMess();render();scrollTo(0,0);
 }
-
 function subMess(){
   unsubs.forEach(f=>f());unsubs=[];
   if(!fbReady||!db)return;
@@ -551,7 +534,6 @@ function subMess(){
     on(fs.query(fs.collection(db,'messes',cid,'history'),fs.limit(100)),'history');
   },300);
 }
-
 /* CHARTS */
 function barChart(data,opts={}){
   const {w=320,h=110,pad=14}=opts;if(!data.length)return '';
@@ -574,7 +556,6 @@ function sparkline(values,color='var(--p)'){
   const area=path+` L${w},${h} L0,${h} Z`;
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" style="display:block"><path d="${area}" fill="${color}" opacity=".13"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="2.5" fill="${color}"/></svg>`;
 }
-
 /* DEADLINES */
 const CUT={b:'21:00',l:'21:00',d:'15:00'},PREV={b:1,l:1,d:0};
 const SN={b:'Breakfast',l:'Lunch',d:'Dinner'};
@@ -585,7 +566,6 @@ function mealDeadline(date,k){const c={...CUT,...(S.mess?.cut||{})},[y,m,d]=date
 function canEdit(u,date,k){if(isMgr())return date>=td();if(u!==S.me.uid)return false;return new Date()<mealDeadline(date,k)}
 function deadlineLabel(date,k){const c={...CUT,...(S.mess?.cut||{})},t=c[k],hh=+t.split(':')[0],h12=hh%12||12,ampm=hh>=12?'PM':'AM';return PREV[k]?`${h12} ${ampm} prev night`:`${h12} ${ampm} today`}
 function cur(u,dt){const f=S.meals.find(x=>x.id===dt+'_'+u);if(f)return f;return {b:S.mess?.bf?1:0,l:1,d:1,g:0}}
-
 /* CALC */
 function calc(){
   const ap=S.members.filter(x=>x.status==='approved'),mm={},W=S.mess?.bf?(S.mess.bfw??.5):0,t=td();
@@ -611,11 +591,9 @@ function calc(){
   return {ap,mealsBy,guestBy,depBy,bz,tm,rate,fixed,share,per,me:u=>(mealsBy[u]||0)+(guestBy[u]||0),bal:u=>per[u]?per[u].bal:0};
 }
 const startOf=x=>{const j=x.joinedAt&&x.joinedAt.toDate?ymd(x.joinedAt.toDate()):'',m=S.mk+'-01';return j>m?j:m};
-
 /* VIEWS */
 const hd=(t,sub='',av='',tall=0,right='')=>`<div class="hd${tall?' tall':''}">${av?`<div class="lg">${av}</div>`:''}<div style="flex:1;min-width:0"><h1>${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>${right}</div>`;
 const sec=(icon,l)=>`<h3 class="sec">${ic(icon,'xs')}${l}</h3>`;
-
 function vAuth(){
   const reg=S.mode==='reg';
   const feat=[
@@ -648,7 +626,6 @@ function vHome(){
 }
 function vCreate(){return `${hd('Create Mess','আপনি হবেন মূল ম্যানেজার','M')}<div class="pad"><div class="card"><label>Mess name</label><input id="mn" maxlength="40" autocomplete="off"><div class="err" id="err"></div><button data-a="create">Create</button></div></div>`}
 function vJoin(){return `${hd('Join Mess','নাম খুঁজুন অথবা কোড দিন','M')}<div class="pad"><div class="card"><label>Mess name or code</label><input id="mc" autocomplete="off" placeholder="Type name or MESS-XXXX"><div id="sg"></div><div class="err" id="err"></div><button data-a="join">Send join request</button></div></div>`}
-
 /* NOTIFICATIONS */
 function dismissKey(id){return 'mm_d_'+S.cur+'_'+S.me.uid+'_'+id}
 function isDismissed(id){try{return localStorage.getItem(dismissKey(id))==='1'}catch(e){return false}}
@@ -696,7 +673,7 @@ function reqText(r){
   if(r.type==='meal')return `Manager wants to turn ${r.v?'ON':'OFF'} your ${SN[r.k]}`;
   if(r.type==='mealoff')return `Meal off requested for ${dm(r.date)} ${SN[r.k]}`;
   if(r.type==='open')return `Opening balance: ${fmt(r.amt)}`;
-  if(r.type==='mpay')return `Manager says you paid ${fmt(r.66)}`.replace('r.66','r.amt');
+  if(r.type==='mpay')return `Manager says you paid ${fmt(r.amt)}`;
   if(r.type==='mbaz')return `Manager wants to add bazar ${fmt(r.amt)}`;
   if(r.type==='pay'||r.type==='baz')return `${r.name||''} submitted ${r.type==='pay'?'deposit':'bazar'} ${fmt(r.amt)}`;
   if(r.type==='viewmoney')return `${r.name||''} wants to see balances`;
@@ -709,7 +686,6 @@ async function newReq(o){
   try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'reqs'),{...o,by:S.me.name,byUid:S.me.uid,status:'pending',at:F.fsM.serverTimestamp()});return 1}
   catch(e){toast(errText(e),'err');return 0}
 }
-
 /* MEAL ROW */
 function mealRow(x,date){
   const o=cur(x.id,date),bf=!!S.mess?.bf,today=td();
@@ -729,7 +705,6 @@ async function putMeal(u,dt,p){
   const o=cur(u,dt),n={uid:u,date:dt,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:S.me.name,...p};
   try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'meals',dt+'_'+u),n)}catch(e){toast(errText(e),'err')}
 }
-
 /* GUEST */
 function guestUI(appr,mg,u){
   const list=S.gs.filter(x=>mg||x.uid===u).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
@@ -740,7 +715,6 @@ function guestUI(appr,mg,u){
   <div class="mut" style="margin-top:8px">${mg?'আগে সদস্যকে অনুমোদন দিতে হবে।':'ম্যানেজার অনুমোদন দিলে তবেই যোগ হবে। ডিফল্টে বন্ধ থাকে।'}</div></div>
   ${list.map(x=>`<div class="card row"><div><b>${x.count} × ${SN[x.shift.toLowerCase()]}</b><div class="mut">${esc(x.name)} · ${dm(x.date)}</div></div>${x.status==='pending'?(((mg&&x.byRole!=='manager')||(x.uid===u&&x.byRole==='manager'))?`<div class="row"><button class="s" data-a="gdec" data-v="${x.id}" data-o="1">Approve</button><button class="d s" data-a="gdec" data-v="${x.id}">Reject</button></div>`:'<span class="bd w">Pending</span>'):`<div class="row"><span class="bd g">Approved</span>${((mg&&x.byRole!=='manager')||x.uid===u)?`<button class="d s" data-a="gdec" data-v="${x.id}">×</button>`:''}</div>`}</div>`).join('')}`;
 }
-
 /* MESSENGER CHAT/GROUP */
 function allGroups(){
   const appr=S.members.filter(x=>x.status==='approved');
@@ -755,7 +729,6 @@ function getMsgReactions(msgId){return S.views.filter(v=>v.post===msgId&&v.react
 function chatReadKey(k){return `mm_cr_${S.cur}_${S.me.uid}_${k}`}
 function getChatRead(k){try{return +localStorage.getItem(chatReadKey(k))||0}catch(e){return 0}}
 function setChatRead(k){try{localStorage.setItem(chatReadKey(k),Date.now())}catch(e){}}
-
 function chatsListView(c,mg,u,appr){
   const q=(S.msgSearch||'').toLowerCase().trim();
   let h=`<div class="m-app">
@@ -808,7 +781,6 @@ function chatsListView(c,mg,u,appr){
   }
   h+=`</div></div>`;return h;
 }
-
 function activeChatView(){
   const ch=S.activeChat;if(!ch)return '';
   const u=S.me.uid;
@@ -871,7 +843,6 @@ function activeChatView(){
   </div>`;
   return h;
 }
-
 /* ACTIVITY / CONFIG / PAY / STAFF / REPORT / CLOSED / MEAL OFF / DETAILS / MORE / MESS VIEW */
 /* (same as previous, kept compact & complete) */
 function activityUI(c,mg,u,appr){
@@ -990,7 +961,6 @@ function mealDetailsUI(mg,c,u,appr){
   <button class="s" data-a="mealBack" style="width:100%;padding:8px;font-size:12px">← Back</button>`;
   return h;
 }
-
 function vMess(){
   const m=my();
   if(!m){
@@ -1010,7 +980,6 @@ function vMess(){
   const bell=S.tab==='notif'?`<button class="bell" data-a="tab" data-v="home">${ic('chev','sm')}</button>`:`<button class="bell" data-a="notif">${ic('bell','sm')}${unread?`<span class="bdg">${unread>9?'9+':unread}</span>`:''}</button>`;
   const frozen=isFrozen();
   let body='';
-
   if(S.tab==='notif'){
     const rd=getRead();
     body=`<div class="row" style="margin-bottom:10px"><button class="s" data-a="tab" data-v="home">${ic('chev','xs')} Back</button><button class="s" data-a="dismissAll">Clear all</button></div>`+
@@ -1106,13 +1075,11 @@ function vMess(){
   else if(S.tab==='more'){
     body=moreUI(mg,c,u,appr,code);
   }
-
   const tb=(k,i,l,cn)=>{const on=k==='more'?['more','members','settings','activity','apply','payment','contacts','history','reports','share','approve','emergency','payedit'].includes(S.tab):S.tab===k;return `<button class="${cn?'cn ':''}${on?'on':''}" data-a="tab" data-v="${k}">${ic(i,cn?'':'sm')}${cn?'':`<span>${l}</span>`}</button>`};
   const isHome=S.tab==='home';
   return `${hd(esc(m.messName),new Date().toLocaleString('en',{month:'long',year:'numeric'})+' · '+esc(S.me?.name||''),ini(m.messName),isHome?1:0,bell)}<div class="pad${isHome?' up':''}">${body}</div>
   <div class="tabs">${tb('home','home','Home')}${tb('money','bal','Money')}${tb('meals','meal','',1)}${tb('board','chat','Messages')}${tb('more','menu','More')}</div>`;
 }
-
 function boardUI(c,mg,u,appr){if(S.activeChat)return activeChatView();return chatsListView(c,mg,u,appr)}
 function moreUI(mg,c,u,appr,code){
   if(S.moreSub==='main'){
@@ -1179,10 +1146,8 @@ function moreUI(mg,c,u,appr,code){
   if(S.moreSub==='activity')return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`+activityUI(c,mg,u,appr);
   return moreUI(mg,c,u,appr,code);
 }
-
 const genCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='MESS-';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
 const busy=(b,on)=>{if(!b)return;b.disabled=on;if(on){b._h=b.innerHTML;b.textContent='…'}else if(b._h)b.innerHTML=b._h};
-
 /* ACTIONS */
 const acts={
   mode:d=>{S.mode=d.v;render()},
@@ -1214,7 +1179,6 @@ const acts={
   async post(d,b){const tx=val('ptx').slice(0,300);if(!tx)return msg('বার্তা লিখুন');const ch=S.activeChat;if(!ch)return;if(!fbReady||!db)return msg('ইন্টারনেট নেই');busy(b,true);msg('');try{const dd=new Date();dd.setDate(dd.getDate()+7);const until=ymd(dd);const fs=F.fsM;if(ch.type==='dm'){const data={text:tx,to:ch.id,type:'msg',poll:false,until,by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp()};if(S.replyTo)data.replyTo=S.replyTo.id;await fs.addDoc(fs.collection(db,'messes',S.cur,'posts'),data)}else if(ch.id==='all'){const data={text:tx,to:'all',type:'msg',poll:false,until,by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp()};if(S.replyTo)data.replyTo=S.replyTo.id;await fs.addDoc(fs.collection(db,'messes',S.cur,'posts'),data)}else{const gid=ch.id,gName=ch.name,gMembers=ch.members;const msgId=Date.now()+'_'+Math.random().toString(36).slice(2,7);const bt=fs.writeBatch(db);const targets=Array.from(new Set([...gMembers,S.me.uid]));targets.forEach(uid=>{const ref=fs.doc(fs.collection(db,'messes',S.cur,'posts'));const data={text:tx,to:uid,type:'msg',poll:false,until,by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp(),gid,gName,gMembers,msgId};if(S.replyTo)data.replyTo=S.replyTo.id;bt.set(ref,data)});await bt.commit()}busy(b,false);S.replyTo=null;const e=$('#ptx');if(e)e.value='';render();setTimeout(()=>{const el=$('#chatMsgs');if(el)el.scrollTop=el.scrollHeight},80)}catch(e){busy(b,false);msg(errText(e))}},
   popok(d){const key=d.k,p=S.curPop;S.popDone.add(key);if(p&&p.kind==='post'){const v=p.v||{count:0};F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'views',p.x.id+'_'+S.me.uid),{post:p.x.id,uid:S.me.uid,count:(v.count||0)+1,lastDate:td()},{merge:true}).catch(()=>{})}S.curPop=null;popBusy=false;$('#pp').innerHTML='';setTimeout(maybeShowPopups,120)},
   pdel(d){ask('Delete?','','Delete',async()=>{try{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'posts',d.v));closeDlg();toast('মুছে ফেলা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1)},
-
   async auth(d,b){
     if(!fbReady||!auth)return msg('Firebase লোড হচ্ছে, একটু পর চেষ্টা করুন');
     const un=val('un').toLowerCase().replace(/\s+/g,''),pw=$('#pw').value,reg=S.mode==='reg',name=val('name'),phone=val('phone');
@@ -1357,11 +1321,9 @@ const acts={
   resetpw(d){const x=S.members.find(y=>y.id===d.v);if(!x)return;askInput('Reset password',`${x.name} · ${x.username||''}`,'নতুন পাসওয়ার্ড (৬+)','text','Reset',async v=>{if(v.length<6)return toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','err');try{const cs=await F.fsM.getDoc(F.fsM.doc(db,'messes',S.cur,'creds',x.id));if(!cs.exists())return toast('সেভ করা তথ্য নেই','err');const {username,password}=cs.data();const a=getSecAuth();try{await F.authM.signOut(a)}catch(e){}const c=await F.authM.signInWithEmailAndPassword(a,mail(username),password);await F.authM.updatePassword(c.user,v);await F.authM.signOut(a);await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'creds',x.id),{password:v,updatedAt:F.fsM.serverTimestamp()},{merge:true});toast('পাসওয়ার্ড রিসেট হয়েছে ✓','ok')}catch(e){toast('রিসেট করা যায়নি','err')}})},
   chpw(){askInput('Current password','','','password','Next',async old=>{if(!old)return;askInput('New password','কমপক্ষে ৬ অক্ষর','','password','Change',async nw=>{if(nw.length<6)return toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','err');try{const u=auth.currentUser;const cred=F.authM.EmailAuthProvider.credential(u.email,old);await F.authM.reauthenticateWithCredential(u,cred);await F.authM.updatePassword(u,nw);try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'creds',S.me.uid),{password:nw,updatedAt:F.fsM.serverTimestamp()},{merge:true})}catch(e){}toast('পাসওয়ার্ড বদলেছে ✓','ok')}catch(e){toast(errText(e),'err')}})})}
 };
-
 function getSecAuth(){if(secAuth)return secAuth;try{if(!F)return null;const secApp=F.appM.initializeApp(FBCFG,'sec');secAuth=F.authM.initializeAuth(secApp,{persistence:F.authM.inMemoryPersistence})}catch(e){try{secAuth=F.authM.getAuth()}catch(e2){}}return secAuth}
 async function setStatus(uid,patch){const x=S.members.find(y=>y.id===uid),m=my();try{const bt=F.fsM.writeBatch(db);bt.set(F.fsM.doc(db,'messes',S.cur,'members',uid),patch,{merge:true});bt.set(F.fsM.doc(db,'users',uid,'memberships',S.cur),{messName:m.messName,role:patch.role||x.role,status:patch.status||x.status},{merge:true});await bt.commit()}catch(e){toast(errText(e),'err')}}
 async function removeMember(uid){try{const bt=F.fsM.writeBatch(db);bt.delete(F.fsM.doc(db,'messes',S.cur,'members',uid));bt.delete(F.fsM.doc(db,'users',uid,'memberships',S.cur));await bt.commit()}catch(e){toast(errText(e),'err')}}
-
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT'||b.tagName==='TEXTAREA')return;acts[b.dataset.a]?.(b.dataset,b)});
 document.addEventListener('change',e=>{
   if(e.target.dataset.a==='srch')acts.srch();
@@ -1385,7 +1347,6 @@ document.addEventListener('input',e=>{
     }catch(err){}
   },300);
 });
-
 history.replaceState({b:0},'');history.pushState({b:1},'');
 addEventListener('popstate',()=>{
   if(S.exiting)return;history.pushState({b:1},'');
@@ -1400,7 +1361,6 @@ addEventListener('popstate',()=>{
 });
 let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;S.canInstall=true;if(S.view==='mess')scheduleRender()});
-
 /* RENDER */
 function render(){
   const v={boot:()=>`<div class="boot"><div class="logo">M</div><div class="boot-title">MessMate</div><div class="boot-dots"><span></span><span></span><span></span></div></div>`,auth:vAuth,home:vHome,create:vCreate,join:vJoin,mess:vMess}[S.view]||vAuth;
