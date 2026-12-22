@@ -4,15 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#E11D48">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MessMate">
 <title>MessMate</title>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <style>
 :root{
   --p:#E11D48; --pd:#BE123C; --a:#9F1239;
@@ -24,22 +19,21 @@
   --sh-sm:0 1px 3px rgba(120,20,40,.06);
 }
 @media(prefers-color-scheme:dark){:root{
-  --p:#FB7185; --pd:#FFB3C3; --bg:#140E11; --c:#1E1419; --t:#F8E9EC; --m:#B9949D;
-  --b:#3A2128; --tint:rgba(251,113,133,.14); --gold:#E5C453;
+  --bg:#140E11; --c:#1E1419; --t:#F8E9EC; --m:#B9949D;
+  --b:#3A2128; --gold:#E5C453;
   --r:#FB7185; --ok:#34D399; --amb:rgba(226,176,74,.16); --ambt:#F3D58A;
   --sh:0 12px 28px -16px rgba(0,0,0,.8); --sh-sm:0 1px 3px rgba(0,0,0,.5);
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 #app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:118px}
 small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 
-/* BOOT */
 .boot{display:grid;place-items:center;height:85vh;gap:16px;text-align:center;padding:24px}
-.boot .logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#9F1239,#E11D48 45%,#FB7185);color:#fff;font-weight:800;font-size:32px;display:grid;place-items:center;box-shadow:0 16px 40px -12px rgba(225,29,72,.65);animation:bootPulse 1.6s ease-in-out infinite}
-.boot-title{font-size:22px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(135deg,#9F1239,#FB7185);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.boot-sub{font-size:13px;color:var(--m)}
+.boot .logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--a),var(--p) 45%,var(--pd));color:#fff;font-weight:800;font-size:32px;display:grid;place-items:center;box-shadow:0 16px 40px -12px var(--p);animation:bootPulse 1.6s ease-in-out infinite}
+.boot-title{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--pd)}
+.boot-sub{font-size:13px;color:var(--m);max-width:280px;word-break:break-word}
 .boot-dots{display:flex;gap:6px}
 .boot-dots span{width:8px;height:8px;border-radius:50%;background:var(--p);animation:bootDot 1.4s ease-in-out infinite}
 .boot-dots span:nth-child(2){animation-delay:.2s}
@@ -47,8 +41,7 @@ small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 @keyframes bootPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes bootDot{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}
 
-/* HEADER */
-.hd{background:linear-gradient(135deg,#9F1239 0%,#E11D48 45%,#FB7185 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 56px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.hd{background:linear-gradient(135deg,var(--a) 0%,var(--p) 45%,var(--pd) 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 56px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
 .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .hd.tall{padding-bottom:80px}
 .hd h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -57,16 +50,14 @@ small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 .bell{margin-left:auto;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;position:relative;padding:0;box-shadow:none;flex:none;transition:transform .15s}
 .bell:active{transform:scale(.9)}
 .bell svg{width:20px;height:20px}
-.bdg{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#3a2a00;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #E11D48}
+.bdg{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#3a2a00;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid var(--p)}
 
-/* LAYOUT */
 .pad{padding:0 14px;margin-top:-40px}.pad.up{margin-top:-60px}
-.card{background:var(--c);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--sh-sm);border:1px solid rgba(225,29,72,.05);animation:cardIn .22s ease-out both}
+.card{background:var(--c);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--sh-sm);border:1px solid color-mix(in srgb,var(--p) 5%,transparent);animation:cardIn .22s ease-out both}
 .card.tap{cursor:pointer;transition:transform .12s}.card.tap:active{transform:scale(.985)}
 .card.unread{border-left:3px solid var(--p)}
 .card.flat{box-shadow:none;border:1.5px solid var(--b)}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px)}}
-.card:nth-child(2){animation-delay:.02s}.card:nth-child(3){animation-delay:.04s}.card:nth-child(4){animation-delay:.06s}.card:nth-child(5){animation-delay:.08s}
 
 .sec{display:flex;align-items:center;gap:8px;margin:18px 4px 10px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--m)}
 .sec::after{content:"";flex:1;height:1px;background:var(--b)}
@@ -76,33 +67,32 @@ small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.l{justify-content:flex-start}
 .av{width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--pd);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
 
-/* FORMS */
 input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--b);border-radius:12px;background:var(--bg);color:var(--t);font:inherit;margin:4px 0 10px;outline:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
 textarea{resize:vertical;min-height:60px;font-family:inherit}
-input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(225,29,72,.14);background:var(--c)}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 14%,transparent);background:var(--c)}
 label{font-size:12px;color:var(--m);font-weight:600}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238B6F76' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--p);color:#fff;font-weight:600;width:100%;transition:transform .1s,opacity .15s,background .15s;box-shadow:0 6px 14px -8px rgba(225,29,72,.85)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--p);color:#fff;font-weight:600;width:100%;transition:transform .1s,opacity .15s,background .15s;box-shadow:0 6px 14px -8px var(--p)}
 button:active{transform:scale(.97)}
 button.s{background:var(--tint);color:var(--pd);width:auto;padding:8px 14px;font-size:13px;box-shadow:none;border-radius:10px}
 button.o{background:transparent;color:var(--p);border:1.5px solid var(--p);box-shadow:none}
 button.d{background:transparent;color:var(--r);border:1.5px solid var(--r);box-shadow:none}
 button.d.s{width:auto;padding:7px 12px;font-size:12.5px;border-radius:10px}
-button.a{background:linear-gradient(135deg,#9F1239,#BE123C);color:#fff;box-shadow:0 6px 14px -8px rgba(159,18,57,.85)}
+button.a{background:linear-gradient(135deg,var(--a),var(--pd));color:#fff;box-shadow:0 6px 14px -8px var(--a)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.ok{background:linear-gradient(135deg,#059669,#10B981)!important;color:#fff!important;border:0!important}
 
-.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:12px;gap:2px;border:1px solid var(--b)}
-.seg button{background:none;color:var(--m);box-shadow:none;padding:9px;font-size:13.5px;border-radius:9px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:12px;gap:2px;border:1px solid var(--b);overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{background:none;color:var(--m);box-shadow:none;padding:9px 10px;font-size:13px;border-radius:9px;white-space:nowrap;flex:1;min-width:fit-content}
 .seg button.on{background:var(--c);color:var(--pd);box-shadow:var(--sh-sm)}
 
-/* TABS */
-.tabs{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;background:var(--c);border-radius:24px;padding:6px;box-shadow:0 12px 32px -10px rgba(5,40,36,.45);border:1px solid rgba(225,29,72,.06);z-index:5}
+.tabs{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;background:var(--c);border-radius:24px;padding:6px;box-shadow:0 12px 32px -10px rgba(5,40,36,.45);border:1px solid color-mix(in srgb,var(--p) 6%,transparent);z-index:5}
 .tabs button{background:none;color:var(--m);box-shadow:none;border-radius:16px;font-size:11px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .15s}
 .tabs button.on{color:var(--pd);background:var(--tint)}
-.tabs button.cn{width:54px;height:54px;border-radius:50%;margin:-26px auto 0;background:linear-gradient(135deg,#E11D48,#FB7185);color:#fff;justify-content:center;box-shadow:0 8px 18px -6px rgba(225,29,72,.7);border:3px solid var(--bg)}
-.tabs button.cn.on{background:linear-gradient(135deg,#BE123C,#E11D48)}
+.tabs button.cn{width:54px;height:54px;border-radius:50%;margin:-26px auto 0;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;justify-content:center;box-shadow:0 8px 18px -6px var(--p);border:3px solid var(--bg)}
+.tabs button.cn.on{background:linear-gradient(135deg,var(--pd),var(--a))}
 .tabs button.cn svg{width:24px;height:24px}
 
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -114,8 +104,7 @@ svg.i.xs{width:14px;height:14px}
 .bd.w{background:var(--amb);color:var(--ambt)}.bd.r{background:rgba(220,38,38,.12);color:#DC2626}.bd.g{background:rgba(15,157,107,.13);color:#0F9D6B}
 .mut{color:var(--m);font-size:12.5px}
 
-/* BALANCE CARD */
-.bal{background:linear-gradient(135deg,#9F1239 0%,#E11D48 55%,#FB7185 100%);color:#fff;position:relative;overflow:hidden;padding:16px;border:0}
+.bal{background:linear-gradient(135deg,var(--a) 0%,var(--p) 55%,var(--pd) 100%);color:#fff;position:relative;overflow:hidden;padding:16px;border:0}
 .bal::before{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
 .bal::after{content:"";position:absolute;left:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.4),transparent 70%)}
 .bal>*{position:relative;z-index:1}
@@ -127,13 +116,11 @@ svg.i.xs{width:14px;height:14px}
 .bal-stats b{display:block;font-size:14px;font-weight:700;letter-spacing:0}
 .bal-stats span{font-size:10px;opacity:.8;font-weight:500}
 
-/* QUICK ACTIONS */
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 4px}
 .q{background:none;box-shadow:none;color:var(--t);padding:4px 0;font-size:11.5px;font-weight:600;transition:transform .12s}
 .q:active{transform:scale(.93)}
 .q .ib{width:42px;height:42px;margin:0 auto 5px;border-radius:14px;display:grid;place-items:center;box-shadow:var(--sh-sm)}
 
-/* MEAL GRID */
 .mgrid{display:flex;gap:6px;margin-top:10px}
 .mcol{flex:1;text-align:center}
 .ch{width:100%;padding:9px 4px;background:var(--bg);color:var(--m);border:1.5px solid var(--b);box-shadow:none;font-size:12.5px;border-radius:10px;font-weight:600}
@@ -142,31 +129,25 @@ svg.i.xs{width:14px;height:14px}
 .ch.dis{opacity:.5}
 .mcol small{font-size:9.5px;opacity:.7;margin-top:3px;line-height:1.2}
 
-/* CHARTS */
 .chart-wrap{padding:6px 0}
 .chart-title{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--m);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
-.chart-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--m)}
-.chart-legend span{display:flex;align-items:center;gap:5px}
-.chart-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
 
-/* UPDATES CAROUSEL */
 .upd-scroll{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 8px;margin:0 -14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .upd-scroll::-webkit-scrollbar{display:none}
-.upd-card{flex:none;width:82%;max-width:320px;scroll-snap-align:start;background:var(--c);border-radius:16px;padding:12px;box-shadow:var(--sh-sm);border:1px solid rgba(225,29,72,.05)}
+.upd-card{flex:none;width:82%;max-width:320px;scroll-snap-align:start;background:var(--c);border-radius:16px;padding:12px;box-shadow:var(--sh-sm);border:1px solid color-mix(in srgb,var(--p) 5%,transparent)}
 .upd-card.alert{background:linear-gradient(135deg,#991B1B,#DC2626);color:#fff;border:0}
 .upd-card .hdr{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85;margin-bottom:6px}
 .upd-card .hdr svg{width:14px;height:14px}
 .upd-card .body{font-size:13.5px;font-weight:500;line-height:1.45;white-space:pre-wrap}
 .upd-card .foot{font-size:11px;opacity:.7;margin-top:8px}
 
-/* CHAT */
 .chat-view{display:flex;flex-direction:column;gap:8px;padding-bottom:80px}
 .chat-list{display:flex;flex-direction:column;gap:8px;padding:6px 0}
 .chat-row{display:flex;gap:6px;max-width:82%;align-items:flex-end;animation:msgIn .25s ease-out both}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
 .chat-row.me{align-self:flex-end;flex-direction:row-reverse}
 .chat-av{width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--pd);display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
-.chat-bubble{background:var(--c);border-radius:16px 16px 16px 4px;padding:8px 11px;box-shadow:var(--sh-sm);font-size:13.5px;word-break:break-word;max-width:100%;border:1px solid rgba(225,29,72,.05)}
+.chat-bubble{background:var(--c);border-radius:16px 16px 16px 4px;padding:8px 11px;box-shadow:var(--sh-sm);font-size:13.5px;word-break:break-word;max-width:100%;border:1px solid color-mix(in srgb,var(--p) 5%,transparent)}
 .chat-row.me .chat-bubble{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:16px 16px 4px 16px;border:0}
 .chat-bubble.alert{background:linear-gradient(135deg,#991B1B,#DC2626)!important;color:#fff!important;border:0}
 .chat-name{font-size:10.5px;font-weight:700;opacity:.85;margin-bottom:3px;letter-spacing:.02em}
@@ -174,13 +155,7 @@ svg.i.xs{width:14px;height:14px}
 .chat-empty{text-align:center;padding:40px 20px;color:var(--m);font-size:13px}
 .chat-date{text-align:center;font-size:10.5px;color:var(--m);font-weight:600;margin:8px 0;text-transform:uppercase;letter-spacing:.06em}
 
-.poll-box{margin-top:8px;display:flex;gap:6px}
-.poll-box button{flex:1;padding:7px 4px;font-size:12px;background:var(--bg);color:var(--t);border:1.5px solid var(--b);border-radius:9px;box-shadow:none;font-weight:600}
-.poll-box button.on{background:var(--p);color:#fff;border-color:var(--p)}
-.poll-res{margin-top:8px;font-size:11.5px;line-height:1.5;opacity:.9}
-.poll-res b{font-weight:700}
-
-.chat-compose{background:var(--c);border-radius:16px;padding:12px;box-shadow:var(--sh-sm);border:1px solid rgba(225,29,72,.05)}
+.chat-compose{background:var(--c);border-radius:16px;padding:12px;box-shadow:var(--sh-sm);border:1px solid color-mix(in srgb,var(--p) 5%,transparent)}
 .chat-compose .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .chat-compose label{font-size:11px;margin-bottom:2px;display:block}
 .chat-compose select,.chat-compose input{padding:9px 10px;font-size:13px;margin:0 0 8px}
@@ -188,7 +163,6 @@ svg.i.xs{width:14px;height:14px}
 .compose-row textarea{flex:1;margin:0;min-height:44px;max-height:100px;padding:10px 12px;font-size:14px;border-radius:12px}
 .compose-send{width:44px;height:44px;padding:0;border-radius:50%;flex:none;display:grid;place-items:center}
 
-/* LISTS */
 .tr{display:grid;grid-template-columns:1.6fr .7fr .9fr 1fr;gap:6px;font-size:12.5px;padding:8px 0;border-top:1px solid var(--b);align-items:center}.tr.h{border:0;font-size:10.5px;color:var(--m);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .moneyrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--b);font-size:13px;align-items:center}
 .moneyrow:first-child{border-top:0}
@@ -232,6 +206,30 @@ svg.i.xs{width:14px;height:14px}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* THEME PICKER */
+.theme-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 12px}
+.theme-dot{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid var(--b);padding:0;box-shadow:none;position:relative;cursor:pointer;transition:transform .15s,border-color .15s}
+.theme-dot:active{transform:scale(.9)}
+.theme-dot.on{border-color:var(--t);box-shadow:0 0 0 2px var(--t)}
+.theme-dot.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.custom-color-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.custom-color-row input[type=color]{width:48px;height:48px;padding:2px;border-radius:12px;border:1.5px solid var(--b);cursor:pointer;margin:0;flex:none}
+.custom-color-row input[type=text]{flex:1;margin:0;padding:12px 14px;text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:.05em}
+
+/* PHONE LINK */
+.phone-link{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:var(--tint);color:var(--pd);border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid color-mix(in srgb,var(--p) 20%,transparent);transition:transform .1s}
+.phone-link:active{transform:scale(.94)}
+
+/* PAYMENT ACCOUNT */
+.payacc{background:linear-gradient(135deg,color-mix(in srgb,var(--p) 8%,var(--c)),var(--c));border:1px solid color-mix(in srgb,var(--p) 20%,transparent);border-radius:14px;padding:11px 13px;margin-bottom:8px;position:relative;overflow:hidden}
+.payacc .type-badge{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--pd);padding:2px 7px;background:var(--tint);border-radius:6px;display:inline-block;margin-bottom:5px}
+.payacc .num{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--t);font-family:ui-monospace,monospace}
+.payacc .name{font-size:11.5px;color:var(--m);margin-top:2px}
+
+/* TX RESULT */
+.tx-card{background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 10%,var(--c)),var(--c));border:1.5px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:14px;padding:12px}
+.tx-id{font-family:ui-monospace,monospace;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--pd);background:var(--tint);padding:4px 10px;border-radius:7px;display:inline-block}
+
 /* REPORT (PDF) */
 #rp{display:none;position:fixed;inset:0;background:#fff;color:#1F1418;overflow:auto;z-index:50}
 .rbar{display:flex;gap:10px;padding:12px;position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e9ec;z-index:1}
@@ -246,30 +244,64 @@ svg.i.xs{width:14px;height:14px}
 #rp h4{margin:16px 0 6px;font-size:14px;color:#1F1418;font-weight:700}#rp small{display:inline;margin-left:4px;color:#6B5560}.rf{font-size:11px;color:#6B5560;border-top:1px solid #e5e9ec;padding-top:8px;margin-top:16px}
 @media(max-width:480px){.rg{grid-template-columns:1fr 1fr}}
 @media print{body>*:not(#rp){display:none!important}#rp{position:static;display:block!important;overflow:visible}.np{display:none!important}@page{margin:12mm}}
-
 .pdf-capture .rw{max-width:none!important;padding:0!important;margin:0!important}
 .pdf-capture .rf{margin-top:20px!important}
 .pdf-capture .rt td,.pdf-capture .rt th{color:#1F1418!important}
-
 #pp .ov{z-index:40}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app">
+  <div class="boot">
+    <div class="logo">M</div>
+    <div class="boot-title">MessMate</div>
+    <div class="boot-dots"><span></span><span></span><span></span></div>
+    <div class="boot-sub">লোড হচ্ছে…</div>
+  </div>
+</div>
 <div id="dl"></div>
 <div id="pp"></div>
 <div id="rp"></div>
 
 <script type="module">
+/* Global error fallback */
+function showFatal(msg){
+  const app=document.getElementById('app');
+  if(!app)return;
+  app.innerHTML=`<div class="boot"><div style="color:#DC2626;font-size:32px">⚠</div><div class="boot-title">Load Failed</div><div class="boot-sub">${String(msg||'Unknown error')}</div><button onclick="location.reload()" style="max-width:200px;margin-top:10px">Reload</button></div>`;
+}
+window.addEventListener('error',e=>{if(document.querySelector('.boot'))showFatal(e.message||'Load error')});
+window.addEventListener('unhandledrejection',e=>{if(document.querySelector('.boot'))showFatal((e.reason&&e.reason.message)||String(e.reason))});
+
+let init=0;
+const bootTimer=setTimeout(()=>{if(!init&&document.querySelector('.boot'))showFatal('Timeout loading app. Check internet.')},12000);
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,initializeAuth,browserSessionPersistence,inMemoryPersistence,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updatePassword,EmailAuthProvider,reauthenticateWithCredential} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,serverTimestamp,query,where,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,getFirestore,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,serverTimestamp,query,where,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const FBCFG={apiKey:"AIzaSyAf2x5K8ZZInxMwTEo7VEVJX0Y6iffNbH8",authDomain:"mess-app-3cf18.firebaseapp.com",projectId:"mess-app-3cf18",storageBucket:"mess-app-3cf18.firebasestorage.app",messagingSenderId:"1033652861934",appId:"1:1033652861934:web:8363f3520e6a152ad42cff"};
-const app0=initializeApp(FBCFG);
-const SES=(()=>{try{if(new URLSearchParams(location.search).has('s'))sessionStorage.setItem('mm_s','1');return sessionStorage.getItem('mm_s')==='1'}catch(e){return false}})();
-const auth=SES?initializeAuth(app0,{persistence:browserSessionPersistence}):getAuth(app0);
-const db=initializeFirestore(app0,{localCache:SES?memoryLocalCache():persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+
+let app0,auth,db;
+try{
+  app0=initializeApp(FBCFG);
+  const SES=(()=>{try{if(new URLSearchParams(location.search).has('s'))sessionStorage.setItem('mm_s','1');return sessionStorage.getItem('mm_s')==='1'}catch(e){return false}})();
+  window._MM_SES=SES;
+  try{
+    auth=SES?initializeAuth(app0,{persistence:browserSessionPersistence}):getAuth(app0);
+  }catch(e){console.warn('auth persistence failed:',e);auth=getAuth(app0)}
+  try{
+    db=initializeFirestore(app0,{localCache:SES?memoryLocalCache():persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+  }catch(e){
+    console.warn('firestore persistent failed:',e);
+    try{db=initializeFirestore(app0,{localCache:memoryLocalCache()})}
+    catch(e2){console.warn('firestore memory failed:',e2);db=getFirestore(app0)}
+  }
+}catch(e){
+  clearTimeout(bootTimer);
+  showFatal('Firebase init: '+e.message);
+  throw e;
+}
 
 let secAuth=null,secApp=null;
 function getSecAuth(){if(secAuth)return secAuth;try{secApp=initializeApp(FBCFG,'sec');secAuth=initializeAuth(secApp,{persistence:inMemoryPersistence})}catch(e){try{secAuth=getAuth(secApp||initializeApp(FBCFG,'sec'))}catch(e2){}}return secAuth}
@@ -282,9 +314,10 @@ const fmt=n=>(n<0?'-':'')+'৳'+Math.abs(n).toLocaleString('en-US',{maximumFract
 const r2=n=>Math.round(n*100)/100;
 
 const S={po:[],vt:[],tk:[],fn:[],bsub:'msg',rp:null,rq:[],nt:[],gs:[],meals:[],bz:[],dp:[],
-  mon:'bazar',mk:td().slice(0,7),date:td(),pick:null,view:'boot',mode:'login',tab:'home',wait:null,
-  me:null,ms:[],cur:null,mess:null,members:[],auto:false,dlg:null,idlg:null,views:[],
-  popDone:new Set(),curPop:null,canInstall:false,exiting:false};
+  payAccs:[],staff:[],mon:'bazar',mk:td().slice(0,7),date:td(),pick:null,view:'boot',mode:'login',
+  tab:'home',wait:null,me:null,ms:[],cur:null,mess:null,members:[],auto:false,dlg:null,idlg:null,
+  views:[],popDone:new Set(),curPop:null,canInstall:false,exiting:false,
+  theme:'#E11D48',txResult:null};
 
 const L=(e,b)=>`${e}<small>${b}</small>`;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -300,8 +333,37 @@ const byAt=(a,b)=>tms(b)-tms(a);
 const dm=d=>d?d.slice(8)+'/'+d.slice(5,7):'';
 const nm=id=>S.members.find(x=>x.id===id)?.name||'?';
 
-let unsubs=[],unMs=null,lastSt=null;
+/* THEME SYSTEM */
+function hexToRgb(h){h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [parseInt(h.slice(0,2),16)||0,parseInt(h.slice(2,4),16)||0,parseInt(h.slice(4,6),16)||0]}
+function rgbToHex(r,g,b){return '#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('')}
+function darken(hex,amt){const [r,g,b]=hexToRgb(hex);return rgbToHex(r*(1-amt),g*(1-amt),b*(1-amt))}
+function lighten(hex,amt){const [r,g,b]=hexToRgb(hex);return rgbToHex(r+(255-r)*amt,g+(255-g)*amt,b+(255-b)*amt)}
+function applyTheme(primary){
+  if(!primary||!/^#[0-9a-fA-F]{6}$/.test(primary))primary='#E11D48';
+  S.theme=primary;
+  const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+  const [r,g,b]=hexToRgb(primary);
+  const pd=isDark?lighten(primary,0.15):darken(primary,0.18);
+  const a=darken(primary,0.32);
+  const tint=isDark?`rgba(${r},${g},${b},0.18)`:`rgba(${r},${g},${b},0.12)`;
+  const root=document.documentElement;
+  root.style.setProperty('--p',primary);
+  root.style.setProperty('--pd',pd);
+  root.style.setProperty('--a',a);
+  root.style.setProperty('--tint',tint);
+}
+const THEMES=[
+  {c:'#E11D48',n:'Rose'},
+  {c:'#D81B60',n:'bKash Pink'},
+  {c:'#059669',n:'Emerald'},
+  {c:'#EA580C',n:'Daraz Orange'},
+  {c:'#7C3AED',n:'Purple'},
+  {c:'#0891B2',n:'Ocean'}
+];
+try{const t=localStorage.getItem('mm_theme');if(t)applyTheme(t)}catch(e){}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>applyTheme(S.theme));
 
+/* ICONS */
 const P={
   home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.7 3.5 2.6 3.5 5"/>',
@@ -326,7 +388,11 @@ const P={
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
-  edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>'
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  wa:'<path d="M17.5 3.5a9 9 0 0 0-13.5 12L3 21l5.5-1a9 9 0 1 0 9-16.5z"/><path d="M8 10l2 2 4-4"/>',
+  palette:'<circle cx="12" cy="12" r="10"/><circle cx="8" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/><circle cx="16" cy="10" r="1.5" fill="currentColor"/><circle cx="14" cy="15" r="1.5" fill="currentColor"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  staff:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
 };
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 
@@ -336,7 +402,7 @@ function scheduleRender(){if(rafId)return;rafId=requestAnimationFrame(()=>{rafId
 function toast(t,type){
   const e=document.createElement('div');
   e.className='ts'+(type==='ok'?' ok':type==='err'?' err':'');
-  e.innerHTML=(type==='ok'?'<span class="tick">✓</span>':type==='err'?'<span class="tick">×</span>':'')+`<span>${t}</span>`;
+  e.innerHTML=(type==='ok'?'<span class="tick">✓</span>':type==='err'?'<span class="tick">×</span>':'')+`<span>${esc(t)}</span>`;
   document.body.appendChild(e);
   setTimeout(()=>{e.style.opacity='0';e.style.transition='opacity .25s';setTimeout(()=>e.remove(),250)},2400);
 }
@@ -345,13 +411,13 @@ function askInput(t,sub,ph,type,ok,cb){S.idlg={cb};$('#dl').innerHTML=`<div clas
 function closeDlg(){S.dlg=null;S.idlg=null;$('#dl').innerHTML=''}
 
 function errText(e){const c=e.code||'';
-  if(c.includes('email-already-in-use'))return 'This username is taken. / এই ইউজারনেম নেওয়া আছে।';
-  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Wrong username or password. / ইউজারনেম বা পাসওয়ার্ড ভুল।';
-  if(c.includes('network'))return 'No internet. / ইন্টারনেট নেই।';
-  if(c.includes('permission'))return 'Not allowed. / অনুমতি নেই।';
-  if(c.includes('too-many'))return 'Too many attempts. / অনেকবার চেষ্টা।';
-  if(c.includes('requires-recent-login'))return 'Log in again. / আবার লগইন করুন।';
-  return 'Something went wrong. / কিছু ভুল হয়েছে।';
+  if(c.includes('email-already-in-use'))return 'Username already taken / ইউজারনেম নেওয়া আছে।';
+  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Wrong username/password';
+  if(c.includes('network'))return 'No internet / ইন্টারনেট নেই।';
+  if(c.includes('permission'))return 'Not allowed / অনুমতি নেই।';
+  if(c.includes('too-many'))return 'Too many attempts';
+  if(c.includes('requires-recent-login'))return 'Please log in again';
+  return 'Something went wrong';
 }
 
 /* CHARTS */
@@ -378,11 +444,10 @@ function sparkline(values,color='var(--p)'){
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" style="display:block">
     <path d="${area}" fill="${color}" opacity=".13"/>
     <path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="2.5" fill="${color}"/>
-  </svg>`;
+    <circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="2.5" fill="${color}"/></svg>`;
 }
 
-/* MEAL DEADLINES */
+/* DEADLINES */
 const CUT={b:'21:00',l:'21:00',d:'15:00'},PREV={b:1,l:1,d:0};
 const SN={b:'Breakfast',l:'Lunch',d:'Dinner'};
 const SNB={b:'সকালের',l:'দুপুরের',d:'রাতের'};
@@ -394,13 +459,57 @@ function deadlineLabel(date,k){const c={...CUT,...(S.mess?.cut||{})},t=c[k],hh=+
 function cur(u,dt){return S.meals.find(x=>x.id===dt+'_'+u)||{b:0,l:1,d:1,g:0}}
 function rangeMeals(fd,fm,tdd,tm){const out=[];let d=fd,meal=fm,s=0;const endK=mkey(tdd,tm);while(s++<200){out.push({date:d,meal});if(mkey(d,meal)>=endK)break;const idx=mOrder[meal];if(idx<2){meal=['b','l','d'][idx+1]}else{const nd=new Date(d+'T00:00:00');nd.setDate(nd.getDate()+1);d=ymd(nd);meal='b'}if(out.length>90)break}return out}
 
+/* TX ID */
+function genTxId(){const d=new Date(),y=String(d.getFullYear()).slice(2),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rnd='';for(let i=0;i<4;i++)rnd+=chars[Math.floor(Math.random()*chars.length)];return `MM${y}${m}${dd}${rnd}`}
+
+/* PHONE OPTIONS */
+function showPhoneOpts(name,phone){
+  if(!phone){toast('No phone number','err');return}
+  const clean=phone.replace(/\D/g,'');
+  const wa=clean.startsWith('0')?'880'+clean.slice(1):clean;
+  $('#dl').innerHTML=`<div class="ov"><div class="dg">
+    <h3>${esc(name)}</h3>
+    <p style="font-size:20px;font-weight:700;letter-spacing:.05em;color:var(--t);text-align:center;margin:14px 0 20px;font-family:ui-monospace,monospace">${esc(phone)}</p>
+    <div style="display:grid;gap:8px">
+      <button data-a="phCall" data-p="${esc(clean)}" style="display:flex;align-items:center;justify-content:center;gap:8px">${ic('phone','sm')} Call</button>
+      <button class="o" data-a="phWa" data-p="${esc(wa)}" style="display:flex;align-items:center;justify-content:center;gap:8px">${ic('wa','sm')} WhatsApp</button>
+      <button class="s" data-a="phCopy" data-p="${esc(phone)}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%">${ic('copy','sm')} Copy number</button>
+    </div>
+  </div></div>`;
+}
+
+/* TX DETAILS DIALOG */
+function showTxDetails(t,txId){
+  const age=t.approvedAt&&t.approvedAt.toMillis?(Date.now()-t.approvedAt.toMillis())/86400000:0;
+  const expired=age>50;
+  $('#dl').innerHTML=`<div class="ov"><div class="dg">
+    <div class="tx-card" style="margin-bottom:14px">
+      <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--m);margin-bottom:5px">Transaction ID</div>
+      <div class="tx-id">${esc(txId)}</div>
+      <div style="margin-top:12px;font-size:22px;font-weight:800;letter-spacing:-.01em">${fmt(t.amt)}</div>
+      <div class="bd ${t.type==='deposit'?'g':'w'}" style="margin-top:6px">${t.type==='deposit'?'DEPOSIT':'BAZAR'}</div>
+    </div>
+    <div class="moneyrow"><span class="mut">${L('From','থেকে')}</span><b>${esc(t.fromName||'—')}</b></div>
+    <div class="moneyrow"><span class="mut">${L('To','কে পেয়েছেন')}</span><b>${esc(t.toName||'—')}</b></div>
+    <div class="moneyrow"><span class="mut">${L('Date','তারিখ')}</span><b>${esc(t.date||'—')}</b></div>
+    <div class="moneyrow"><span class="mut">${L('Method','মাধ্যম')}</span><b>${esc(t.method||'—')}</b></div>
+    ${t.purpose?`<div class="moneyrow"><span class="mut">${L('Purpose','উদ্দেশ্য')}</span><b>${esc(t.purpose)}</b></div>`:''}
+    <div class="moneyrow"><span class="mut">${L('Approved by','অনুমোদন')}</span><b>${esc(t.approvedBy||'—')}</b></div>
+    <div class="moneyrow"><span class="mut">${L('Age','বয়স')}</span><b>${Math.floor(age)} days${expired?' (backup ended)':''}</b></div>
+    <button style="margin-top:12px" data-a="dno">${L('Close','বন্ধ')}</button>
+  </div></div>`;
+}
+
 /* AUTH STATE */
 function enter(id,wait){S.auto=true;S.cur=id;S.wait=wait?id:null;S.view='mess';S.tab='home';S.popDone=new Set();S.curPop=null;try{localStorage.setItem('mm_last',id)}catch(e){}const m=my();lastSt=m?m.status+m.role:null;subMess();render();scrollTo(0,0)}
 
+let unsubs=[],unMs=null,lastSt=null;
 onAuthStateChanged(auth,async u=>{
+  clearTimeout(bootTimer);init=1;
   unMs&&unMs();unsubs.forEach(f=>f());unsubs=[];
   if(!u){S.me=null;S.ms=[];S.cur=null;S.auto=false;S.view='auth';render();return}
   try{const s=await getDoc(doc(db,'users',u.uid));S.me={uid:u.uid,...(s.data()||{})}}catch(e){S.me={uid:u.uid}}
+  if(S.me.theme)applyTheme(S.me.theme);
   S.view='home';render();
   unMs=onSnapshot(collection(db,'users',u.uid,'memberships'),s=>{
     S.ms=s.docs.map(d=>({id:d.id,...d.data()}));
@@ -413,7 +522,7 @@ onAuthStateChanged(auth,async u=>{
 
 function subMess(){
   unsubs.forEach(f=>f());unsubs=[];
-  S.mess=null;S.members=[];S.meals=[];S.rq=[];S.nt=[];S.gs=[];S.po=[];S.vt=[];S.tk=[];S.fn=[];S.bz=[];S.dp=[];S.views=[];
+  S.mess=null;S.members=[];S.meals=[];S.rq=[];S.nt=[];S.gs=[];S.po=[];S.vt=[];S.tk=[];S.fn=[];S.bz=[];S.dp=[];S.views=[];S.payAccs=[];S.staff=[];
   S.mk=td().slice(0,7);S.date=td();
   const m=my();if(!m||m.status!=='approved')return;
   const on=(r,k)=>unsubs.push(onSnapshot(r,s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==='mess')scheduleRender()}));
@@ -421,6 +530,8 @@ function subMess(){
   unsubs.push(onSnapshot(doc(db,'messes',S.cur),s=>{S.mess=s.data();if(S.view==='mess')scheduleRender()}));
   on(collection(db,'messes',S.cur,'members'),'members');
   on(mo('meals'),'meals');on(mo('bazar'),'bz');on(mo('deposits'),'dp');on(mo('guests'),'gs');
+  on(collection(db,'messes',S.cur,'payAccounts'),'payAccs');
+  on(collection(db,'messes',S.cur,'staff'),'staff');
   on(m.role==='manager'?query(collection(db,'messes',S.cur,'reqs'),where('status','==','pending')):query(collection(db,'messes',S.cur,'reqs'),where('uid','==',S.me.uid)),'rq');
   const po={},upd=k=>s=>{po[k]=s.docs.map(d=>({id:d.id,...d.data()}));const all=[].concat(po.a||[],po.b||[],po.c||[]);S.po=all.filter((x,i)=>all.findIndex(y=>y.id===x.id)===i);if(S.view==='mess')scheduleRender()};
   const pc=collection(db,'messes',S.cur,'posts');
@@ -440,34 +551,27 @@ function vAuth(){
   <div class="seg"><button class="${reg?'':'on'}" data-a="mode" data-v="login">${L('Login','লগইন')}</button><button class="${reg?'on':''}" data-a="mode" data-v="reg">${L('Register','নিবন্ধন')}</button></div>
   ${reg?`<label>${L('Full name','পুরো নাম')}</label><input id="name" autocomplete="name">`:''}
   <label>${L('Username','ইউজারনেম')}</label><input id="un" autocapitalize="none" autocomplete="username" placeholder="${reg?'e.g. rahim.45':''}">
-  ${reg?`<label>${L('Mobile number','মোবাইল নম্বর')}</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel">`:''}
+  ${reg?`<label>${L('Mobile number','মোবাইল')}</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel">`:''}
   <label>${L('Password','পাসওয়ার্ড')}</label><input id="pw" type="password" autocomplete="${reg?'new-password':'current-password'}" placeholder="${reg?'Min 6 characters':''}">
   <div class="err" id="err"></div>
   <button data-a="auth">${reg?L('Create account','অ্যাকাউন্ট খুলুন'):L('Login','লগইন')}</button>
-  </div>
-  <p class="mut" style="text-align:center">${SES?L('This tab has its own separate login.','এই ট্যাবের লগইন আলাদা।'):L('Log in on any phone with your username and password.','যেকোনো ফোনে লগইন করুন।')}</p></div>`;
+  </div></div>`;
 }
-
 function vHome(){
   const st={pending:'<span class="bd w">Pending</span>',suspended:'<span class="bd r">Suspended</span>',closed:'<span class="bd r">Closed</span>'};
   return `${hd(L('My Messes','আমার মেসগুলো'),esc(S.me?.name||''),'M')}
   <div class="pad">
-  ${S.ms.length?S.ms.map(m=>`<div class="card tap row" data-a="open" data-v="${m.id}"><div class="row" style="justify-content:flex-start"><div class="av">${ini(m.messName)}</div><div style="min-width:0"><b>${esc(m.messName)}</b><div class="mut">${m.role==='manager'?'Manager':'Member'}</div></div></div>${st[m.status]||''}</div>`).join(''):`<div class="card" style="text-align:center"><b>${L('No mess yet','এখনও কোনো মেস নেই')}</b><p class="mut">${L('Create your own mess or join one with a code.','নিজের মেস তৈরি করুন বা কোড দিয়ে যোগ দিন।')}</p></div>`}
+  ${S.ms.length?S.ms.map(m=>`<div class="card tap row" data-a="open" data-v="${m.id}"><div class="row" style="justify-content:flex-start"><div class="av">${ini(m.messName)}</div><div style="min-width:0"><b>${esc(m.messName)}</b><div class="mut">${m.role==='manager'?'Manager':'Member'}</div></div></div>${st[m.status]||''}</div>`).join(''):`<div class="card" style="text-align:center"><b>${L('No mess yet','এখনও কোনো মেস নেই')}</b><p class="mut">${L('Create your own mess or join with a code.','নিজের মেস তৈরি করুন বা কোড দিয়ে যোগ দিন।')}</p></div>`}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button data-a="go" data-v="create">${L('Create Mess','মেস তৈরি')}</button><button class="o" data-a="go" data-v="join">${L('Join Mess','মেসে যোগ')}</button></div>
   <button class="d" data-a="logout" style="margin-top:16px">${L('Logout','লগআউট')}</button></div>`;
 }
-
-function vCreate(){
-  return `${hd(L('Create Mess','মেস তৈরি'),L('You will be the Main Manager','আপনি মূল ম্যানেজার'))}<div class="pad"><div class="card">
-  <label>${L('Mess name','মেসের নাম')}</label><input id="mn" maxlength="40" autocomplete="off" placeholder="${L('e.g. Green Valley Mess','যেমন: গ্রীন ভ্যালি মেস')}">
-  <div class="err" id="err"></div><button data-a="create">${L('Create','তৈরি করুন')}</button></div></div>`;
-}
-function vJoin(){
-  return `${hd(L('Join Mess','মেসে যোগ'),L('Search by name or enter code','নাম বা কোড'))}<div class="pad"><div class="card">
+function vCreate(){return `${hd(L('Create Mess','মেস তৈরি'),L('You will be the Main Manager','আপনি মূল ম্যানেজার'))}<div class="pad"><div class="card">
+  <label>${L('Mess name','মেসের নাম')}</label><input id="mn" maxlength="40" autocomplete="off">
+  <div class="err" id="err"></div><button data-a="create">${L('Create','তৈরি করুন')}</button></div></div>`}
+function vJoin(){return `${hd(L('Join Mess','মেসে যোগ'),L('Search by name or enter code','নাম বা কোড'))}<div class="pad"><div class="card">
   <label>${L('Mess name or code','মেসের নাম বা কোড')}</label><input id="mc" autocomplete="off" placeholder="Type name or MESS-XXXX">
-  <div id="sg"></div>
-  <div class="err" id="err"></div><button data-a="join">${L('Send join request','যোগের অনুরোধ')}</button></div></div>`;
-}
+  <div id="sg"></div><div class="err" id="err"></div>
+  <button data-a="join">${L('Send join request','যোগের অনুরোধ')}</button></div></div>`}
 
 /* NOTIFICATIONS */
 function dismissKey(id){return 'mm_d_'+S.cur+'_'+S.me.uid+'_'+id}
@@ -496,17 +600,12 @@ function buildNotifs(){
     if(mg&&g.byRole!=='manager')list.push({id:'g_'+g.id,icon:'meal',text:g.name+' · '+g.count+' × '+SN[g.shift.toLowerCase()],time:tms(g)});
     else if(!mg&&g.uid===u&&g.byRole==='manager')list.push({id:'g_'+g.id,icon:'meal',text:L('Guest meal request','অতিথি মিলের অনুরোধ'),time:tms(g)});
   });
-  // Due notification
-  if(S.members.length&&S.meals.length>=0){
-    const c=calc(),mb=c.bal(u);
-    if(mb<-0.5)list.push({id:'due_'+t0,icon:'warn',text:L(`You have due of ${fmt(Math.abs(mb))} this month.`,'এই মাসে আপনার বকেয়া '+fmt(Math.abs(mb))+'.'),time:Date.now()});
-  }
+  if(S.members.length&&S.meals.length>=0){const c=calc(),mb=c.bal(u);if(mb<-0.5)list.push({id:'due_'+t0,icon:'warn',text:L(`Due: ${fmt(Math.abs(mb))}`,'বকেয়া: '+fmt(Math.abs(mb))),time:Date.now()})}
   if(S.mess?.status==='closed')list.push({id:'closed',icon:'lock',text:L('Mess closed. Download statement.','মেস বন্ধ। হিসাব নামান।'),time:S.mess.closedAt?.toMillis?.()||Date.now()});
   list.sort((a,b)=>b.time-a.time);
   return list.filter(n=>!isDismissed(n.id));
 }
 
-/* POPUPS */
 function computePopups(){
   if(!S.me)return[];
   const u=S.me.uid,t0=td(),out=[];
@@ -528,34 +627,25 @@ let popBusy=false;
 function maybeShowPopups(){if(popBusy||S.view!=='mess'||!S.me||S.tab==='notif'||S.rp)return;const pp=$('#pp');if(pp.innerHTML)return;const list=computePopups().filter(p=>!S.popDone.has(p.key));if(!list.length)return;popBusy=true;renderPopup(list[0])}
 function renderPopup(p){
   S.curPop=p;const pp=$('#pp');
-  if(p.kind==='alert'){
-    const x=p.x;
-    pp.innerHTML=`<div class="ov"><div class="dg popal"><div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--r)">${ic('warn')}</div><h3 style="text-align:center">${L('Emergency Alert','জরুরি সতর্কতা')}</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><small style="display:block;text-align:center;margin-bottom:14px">${esc(x.by)}</small><button class="a" data-a="popok" data-k="${p.key}">${L('OK, understood','বুঝেছি')}</button></div></div>`;
-  }else{
-    const x=p.x;
-    pp.innerHTML=`<div class="ov"><div class="dg"><h3>${L('Announcement','ঘোষণা')}</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><small style="display:block;margin-bottom:14px">${esc(x.by)}</small><button data-a="popok" data-k="${p.key}">${L('OK','ঠিক আছে')}</button></div></div>`;
-  }
+  if(p.kind==='alert'){const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg popal"><div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--r)">${ic('warn')}</div><h3 style="text-align:center">${L('Emergency Alert','জরুরি সতর্কতা')}</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><small style="display:block;text-align:center;margin-bottom:14px">${esc(x.by)}</small><button class="a" data-a="popok" data-k="${p.key}">${L('OK','বুঝেছি')}</button></div></div>`}
+  else{const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg"><h3>${L('Announcement','ঘোষণা')}</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><small style="display:block;margin-bottom:14px">${esc(x.by)}</small><button data-a="popok" data-k="${p.key}">${L('OK','ঠিক আছে')}</button></div></div>`}
   if(navigator.vibrate)navigator.vibrate([80,40,80]);
 }
 
-/* REQUEST TEXT */
 function reqText(r){
   if(r.type==='meal')return L(`Manager wants to turn ${r.v?'ON':'OFF'} your ${SN[r.k]} on ${dm(r.date)}`,`ম্যানেজার ${dm(r.date)} তারিখের আপনার ${SNB[r.k]} মিল ${r.v?'চালু':'বন্ধ'} করতে চান`);
-  if(r.type==='mealoff')return L(`You asked to turn off ${SN[r.k]} on ${dm(r.date)} — waiting for manager`,`আপনি ${dm(r.date)} তারিখের ${SNB[r.k]} মিল বন্ধ করতে চেয়েছেন — ম্যানেজারের অপেক্ষায়`);
-  if(r.type==='open')return L(`Manager wants to set your opening balance to ${fmt(r.amt)}`,`ম্যানেজার আপনার পূর্বের জের ${fmt(r.amt)} করতে চান`);
-  if(r.type==='mpay')return L(`Manager says you paid ${fmt(r.amt)} on ${dm(r.date)}. Approve to add.`,`ম্যানেজার বলছেন আপনি ${dm(r.date)} তারিখে ${fmt(r.amt)} জমা দিয়েছেন।`);
-  if(r.type==='mbaz')return L(`Manager wants to add bazar of ${fmt(r.amt)} on ${dm(r.date)}`,`ম্যানেজার আপনার ${fmt(r.amt)} বাজার (${dm(r.date)}) যোগ করতে চান`);
-  if(r.type==='pay'||r.type==='baz')return L(`${r.name||''} submitted ${r.type==='pay'?'deposit':'bazar'} of ${fmt(r.amt)}`,`${r.name||''} ${r.type==='pay'?'জমা':'বাজার'} ${fmt(r.amt)} জমা দিয়েছেন`);
-  if(r.type==='viewmoney')return L(`${r.name||''} wants to see everyone's balances.`,`${r.name||''} সবার হিসাব দেখতে চান।`);
-  if(r.type==='viewreport')return L(`${r.name||''} wants to view closed report.`,`${r.name||''} বন্ধ মেসের রিপোর্ট দেখতে চান।`);
+  if(r.type==='mealoff')return L(`You asked to turn off ${SN[r.k]} on ${dm(r.date)} — waiting`,`${dm(r.date)} ${SNB[r.k]} মিল বন্ধের অনুরোধ — অপেক্ষায়`);
+  if(r.type==='open')return L(`Manager wants to set opening balance ${fmt(r.amt)}`,`ম্যানেজার পূর্বের জের ${fmt(r.amt)} করতে চান`);
+  if(r.type==='mpay')return L(`Manager says you paid ${fmt(r.amt)} on ${dm(r.date)}. Approve to add.`,`ম্যানেজার বলছেন আপনি ${dm(r.date)} তারিখে ${fmt(r.amt)} দিয়েছেন।`);
+  if(r.type==='mbaz')return L(`Manager wants to add bazar ${fmt(r.amt)} on ${dm(r.date)}`,`ম্যানেজার আপনার ${fmt(r.amt)} বাজার (${dm(r.date)}) যোগ করতে চান`);
+  if(r.type==='pay'||r.type==='baz')return L(`${r.name||''} submitted ${r.type==='pay'?'deposit':'bazar'} ${fmt(r.amt)}`,`${r.name||''} ${r.type==='pay'?'জমা':'বাজার'} ${fmt(r.amt)} জমা দিয়েছেন`);
+  if(r.type==='viewmoney')return L(`${r.name||''} wants to see balances.`,`${r.name||''} সবার হিসাব দেখতে চান।`);
+  if(r.type==='viewreport')return L(`${r.name||''} wants closed report.`,`${r.name||''} বন্ধ রিপোর্ট দেখতে চান।`);
   return r.type;
 }
 async function newReq(o){
-  try{
-    const payload={...o,by:S.me.name,byUid:S.me.uid,status:'pending',at:serverTimestamp()};
-    await addDoc(collection(db,'messes',S.cur,'reqs'),payload);
-    return 1;
-  }catch(e){toast(errText(e),'err');return 0}
+  try{await addDoc(collection(db,'messes',S.cur,'reqs'),{...o,by:S.me.name,byUid:S.me.uid,status:'pending',at:serverTimestamp()});return 1}
+  catch(e){toast(errText(e),'err');return 0}
 }
 
 /* CALC */
@@ -590,15 +680,15 @@ function mealRow(x,date){
   const cell=(k,l)=>{
     const on=!!o[k],ed=canEdit(x.id,date,k),isPast=date<today;
     if(ed)return `<div class="mcol"><button class="ch ${on?'on':''}" data-a="mt" data-u="${x.id}" data-t="${date}" data-k="${k}">${l}</button><small>${deadlineLabel(date,k)}</small></div>`;
-    if(on&&!isPast&&date>=today)return `<div class="mcol"><button class="ch lock" data-a="moffreq" data-u="${x.id}" data-t="${date}" data-k="${k}">${l} ${ic('lock','xs')}</button><small>${L('Ask manager','ম্যানেজারকে')}</small></div>`;
+    if(on&&!isPast&&date>=today)return `<div class="mcol"><button class="ch lock" data-a="moffreq" data-u="${x.id}" data-t="${date}" data-k="${k}">${l} ${ic('lock','xs')}</button><small>${L('Ask','অনুরোধ')}</small></div>`;
     return `<div class="mcol"><button class="ch ${on?'on':''} dis" disabled>${l}</button><small>${isPast?L('past','আগের'):on?L('locked','বন্ধ'):L('off','বন্ধ')}</small></div>`;
   };
   return `<div class="card"><div class="row l"><div class="av">${ini(x.name)}</div><b>${esc(x.name)}</b></div><div class="mgrid">${bf?cell('b',L('Breakfast','সকাল')):''}${cell('l',L('Lunch','দুপুর'))}${cell('d',L('Dinner','রাত'))}</div></div>`;
 }
 async function putMeal(u,dt,p){
   const k=Object.keys(p)[0];
-  if(!canEdit(u,dt,k))return toast(L('Deadline is over. Ask manager.','সময় শেষ। ম্যানেজারকে বলুন।'),'err');
-  if(isMgr()&&u!==S.me.uid){const x=S.members.find(y=>y.id===u);if(await newReq({type:'meal',byRole:'manager',uid:u,name:x?.name||'',date:dt,k,v:p[k]}))toast(L('Sent to member','সদস্যকে পাঠানো'),'ok');return}
+  if(!canEdit(u,dt,k))return toast(L('Deadline over. Ask manager.','সময় শেষ।'),'err');
+  if(isMgr()&&u!==S.me.uid){const x=S.members.find(y=>y.id===u);if(await newReq({type:'meal',byRole:'manager',uid:u,name:x?.name||'',date:dt,k,v:p[k]}))toast(L('Sent to member','পাঠানো'),'ok');return}
   const o=cur(u,dt),n={uid:u,date:dt,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:S.me.name,...p};
   try{await setDoc(doc(db,'messes',S.cur,'meals',dt+'_'+u),n)}catch(e){toast(errText(e),'err')}
 }
@@ -610,11 +700,11 @@ function guestUI(appr,mg,u){
   ${mg?`<label>${L('Host member','কার অতিথি')}</label><select id="gu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>`:''}
   <label>${L('Number of guests','অতিথির সংখ্যা')}</label><input id="gn" inputmode="numeric" value="1"><div class="err" id="err"></div>
   <button data-a="greq">${L('Send for approval','অনুমোদনের জন্য')}</button>
-  <div class="mut" style="margin-top:8px">${mg?L('The member must approve first.','আগে ওই সদস্যকে অনুমোদন দিতে হবে।'):L('The manager must approve first.','ম্যানেজার অনুমোদন দিলে তবেই যোগ হবে।')}</div></div>
+  <div class="mut" style="margin-top:8px">${mg?L('The member must approve first.','সদস্যকে অনুমোদন করতে হবে।'):L('Manager must approve first.','ম্যানেজার অনুমোদন দিলে যোগ হবে।')}</div></div>
   ${list.map(x=>`<div class="card row"><div><b>${x.count} × ${SN[x.shift.toLowerCase()]}</b><div class="mut">${esc(x.name)} · ${dm(x.date)}</div></div>${x.status==='pending'?(((mg&&x.byRole!=='manager')||(x.uid===u&&x.byRole==='manager'))?`<div class="row"><button class="s" data-a="gdec" data-v="${x.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="gdec" data-v="${x.id}">${L('Reject','বাতিল')}</button></div>`:'<span class="bd w">Pending</span>'):`<div class="row"><span class="bd g">Approved</span>${((mg&&x.byRole!=='manager')||x.uid===u)?`<button class="d s" data-a="gdec" data-v="${x.id}">×</button>`:''}</div>`}</div>`).join('')}`;
 }
 
-/* CHAT BUBBLES */
+/* CHAT */
 function chatBubble(x,c,mg,u){
   const isMe=x.byUid===u,isAlert=x.type==='alert',isPriv=x.to!=='all';
   let poll='';
@@ -623,8 +713,8 @@ function chatBubble(x,c,mg,u){
     const ys=vs.filter(v=>v.v==='yes'),ns=vs.filter(v=>v.v==='no');
     const nv=c.ap.filter(a=>!vs.some(v=>v.uid===a.id));
     const nlist=l=>l.length?l.map(v=>esc(v.name||nm(v.uid))).join(', '):'—';
-    poll=`<div class="poll-box"><button class="${me?.v==='yes'?'on':''}" data-a="vote" data-p="${x.id}" data-v="yes">Yes ${ys.length}</button><button class="${me?.v==='no'?'on':''}" data-a="vote" data-p="${x.id}" data-v="no">No ${ns.length}</button></div>
-    <div class="poll-res"><b>${L('Yes','সম্মত')}:</b> ${nlist(ys)}<br><b>${L('No','অসম্মত')}:</b> ${nlist(ns)}<br><b>${L('Pending','বাকি')}:</b> ${nv.length?nv.map(a=>esc(a.name)).join(', '):'—'}</div>`;
+    poll=`<div class="poll-box" style="margin-top:8px;display:flex;gap:6px"><button style="flex:1;padding:7px;font-size:12px;background:${me?.v==='yes'?'var(--p)':'var(--bg)'};color:${me?.v==='yes'?'#fff':'var(--t)'};border:1.5px solid var(--b);border-radius:9px;box-shadow:none;font-weight:600" data-a="vote" data-p="${x.id}" data-v="yes">Yes ${ys.length}</button><button style="flex:1;padding:7px;font-size:12px;background:${me?.v==='no'?'var(--p)':'var(--bg)'};color:${me?.v==='no'?'#fff':'var(--t)'};border:1.5px solid var(--b);border-radius:9px;box-shadow:none;font-weight:600" data-a="vote" data-p="${x.id}" data-v="no">No ${ns.length}</button></div>
+    <div class="poll-res" style="margin-top:8px;font-size:11.5px;line-height:1.5;opacity:.9"><b>${L('Yes','সম্মত')}:</b> ${nlist(ys)}<br><b>${L('No','অসম্মত')}:</b> ${nlist(ns)}<br><b>${L('Pending','বাকি')}:</b> ${nv.length?nv.map(a=>esc(a.name)).join(', '):'—'}</div>`;
   }
   const time=new Date(tms(x)).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   const canDel=x.byUid===u||(mg&&x.to==='all');
@@ -635,8 +725,7 @@ function chatBubble(x,c,mg,u){
       <div style="white-space:pre-wrap">${esc(x.text)}</div>
       ${poll}
       <div class="chat-time">${time}${canDel?` · <span data-a="pdel" data-v="${x.id}" style="cursor:pointer;text-decoration:underline">×</span>`:''}</div>
-    </div>
-  </div>`;
+    </div></div>`;
 }
 
 /* BOARD */
@@ -645,7 +734,6 @@ function boardUI(c,mg,u,appr){
   const sg=(k,l)=>`<button class="${b===k?'on':''}" data-a="bsub" data-v="${k}">${l}</button>`;
   const others=appr.filter(x=>x.id!==u);
   let h=`<div class="seg">${sg('msg',L('Messages','বার্তা'))}${sg('tasks',L('Tasks','কাজ'))}${sg('fines',L('Fines','জরিমানা'))}</div>`;
-
   if(b==='msg'){
     const active=S.po.filter(x=>x.until>=t0).length;
     const limit=30;
@@ -655,58 +743,39 @@ function boardUI(c,mg,u,appr){
       <div class="g2">
         <div><label>${L('Send to','কাকে')}</label><select id="pto"><option value="all">${L('Everyone','সবাই')}</option>${others.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
         <div><label>${L('Type','ধরন')}</label><select id="pty" ${mg?'':'disabled'}><option value="msg">Notice</option>${mg?'<option value="alert">Alert</option>':''}</select></div>
-        ${mg?`<div><label>${L('Popup','পপআপ')}</label><select id="pvm"><option value="">No popup</option><option value="once">Once</option><option value="twice">Twice</option><option value="daily">Daily</option><option value="always">Always</option></select></div>`:''}
+        ${mg?`<div><label>${L('Popup','পপআপ')}</label><select id="pvm"><option value="">None</option><option value="once">Once</option><option value="twice">Twice</option><option value="daily">Daily</option></select></div>`:''}
         <div><label>${L('Show for','কত দিন')}</label><select id="pdy"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days</option></select></div>
       </div>
       <div class="compose-row">
-        <textarea id="ptx" maxlength="300" placeholder="${L('Write here (max 300)','এখানে লিখুন (সর্বোচ্চ ৩০০)')}"></textarea>
+        <textarea id="ptx" maxlength="300" placeholder="${L('Write here (max 300)','এখানে লিখুন')}"></textarea>
         <button class="compose-send" data-a="post" ${active>=limit?'disabled':''}>${ic('send')}</button>
       </div>
       <div class="err" id="err" style="margin-bottom:0"></div>
     </div>`;
-    // Group by date
-    const byDate={};
-    feed.forEach(x=>{const d=new Date(tms(x)).toISOString().slice(0,10);(byDate[d]=byDate[d]||[]).push(x)});
+    const byDate={};feed.forEach(x=>{const d=new Date(tms(x)).toISOString().slice(0,10);(byDate[d]=byDate[d]||[]).push(x)});
     const dates=Object.keys(byDate).sort();
     h+=`<div class="chat-view"><div class="chat-list">`;
     if(!feed.length)h+=`<div class="chat-empty">${L('No messages yet.','কোনো বার্তা নেই।')}</div>`;
-    else{
-      const today=td(),yesterday=ymd(new Date(Date.now()-86400000));
-      dates.forEach(d=>{
-        const lbl=d===today?L('Today','আজ'):d===yesterday?L('Yesterday','গতকাল'):dm(d);
-        h+=`<div class="chat-date">${lbl}</div>`;
-        h+=byDate[d].map(x=>chatBubble(x,c,mg,u)).join('');
-      });
-    }
+    else{const today=td(),yesterday=ymd(new Date(Date.now()-86400000));
+      dates.forEach(d=>{const lbl=d===today?L('Today','আজ'):d===yesterday?L('Yesterday','গতকাল'):dm(d);
+        h+=`<div class="chat-date">${lbl}</div>`+byDate[d].map(x=>chatBubble(x,c,mg,u)).join('')})}
     h+=`</div></div>`;
-  }
-  else if(b==='tasks'){
+  }else if(b==='tasks'){
     const st=t=>t.status==='done'?'done':t.status==='fined'?'fined':t.date<t0?'missed':t.date===t0?'running':'upcoming';
     const bz=S.tk.filter(t=>t.kind==='bazar');
     const cnt=k=>bz.filter(t=>st(t)===k).length;
     const ord={missed:0,running:1,upcoming:2,done:3,fined:4};
     const lab={missed:['Missed','r'],running:['Running','w'],upcoming:['Upcoming',''],done:['Done','g'],fined:['Fined','r']};
-    h+=`<div class="card"><div class="chart-title"><span>${L('Bazar tasks','বাজারের কাজ')}</span></div>
-    <div class="statgrid"><div><b>${cnt('done')}</b><span>Done</span></div><div><b>${cnt('running')}</b><span>Running</span></div><div><b>${cnt('upcoming')}</b><span>Upcoming</span></div><div><b>${cnt('missed')}</b><span>Missed</span></div></div></div>`;
-    const memStat=appr.map(x=>{
-      const ts=S.tk.filter(t=>t.uid===x.id);
-      const done=ts.filter(t=>st(t)==='done').length,run=ts.filter(t=>st(t)==='running').length,
-        up=ts.filter(t=>st(t)==='upcoming').length,ms=ts.filter(t=>st(t)==='missed'||st(t)==='fined').length;
-      const bzd=ts.filter(t=>t.kind==='bazar'&&(t.status==='done')).length;
-      return {x,done,run,up,ms,bzd,total:done+run+up+ms};
-    }).filter(s=>s.total>0);
-    if(memStat.length){
-      const data=memStat.map(s=>({v:s.done,l:s.x.name.slice(0,4),c:'#0F9D6B'})).slice(0,8);
-      h+=`<div class="card"><div class="chart-title"><span>${L('Tasks completed','সম্পন্ন কাজ')}</span></div>${barChart(data,{h:100})}</div>`;
-    }
-    if(mg)h+=`<div class="card"><b style="font-size:14px">${L('Assign a task','কাজ দিন')}</b><label style="display:block;margin-top:8px">${L('Member','সদস্য')}</label><select id="tu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><label>${L('Task','কাজ')}</label><input id="tt" maxlength="80" placeholder="e.g. Bazar, clean kitchen"><div class="g" style="grid-template-columns:1fr 1fr"><div><label>${L('Type','ধরন')}</label><select id="tk"><option value="bazar">Bazar</option><option value="other">Other</option></select></div><div><label>${L('Date','তারিখ')}</label><input type="date" id="tdt" value="${t0}"></div></div><label>${L('Fine if not done (৳)','না করলে জরিমানা')}</label><input id="tf" inputmode="decimal" value="0"><div class="err" id="err"></div><button data-a="taskadd">${L('Assign','দিন')}</button></div>`;
+    h+=`<div class="card"><div class="chart-title"><span>${L('Bazar tasks','বাজারের কাজ')}</span></div><div class="statgrid"><div><b>${cnt('done')}</b><span>Done</span></div><div><b>${cnt('running')}</b><span>Running</span></div><div><b>${cnt('upcoming')}</b><span>Upcoming</span></div><div><b>${cnt('missed')}</b><span>Missed</span></div></div></div>`;
+    const memStat=appr.map(x=>{const ts=S.tk.filter(t=>t.uid===x.id);const done=ts.filter(t=>st(t)==='done').length,run=ts.filter(t=>st(t)==='running').length,up=ts.filter(t=>st(t)==='upcoming').length,ms=ts.filter(t=>st(t)==='missed'||st(t)==='fined').length;const bzd=ts.filter(t=>t.kind==='bazar'&&(t.status==='done')).length;return {x,done,run,up,ms,bzd,total:done+run+up+ms}}).filter(s=>s.total>0);
+    if(memStat.length){const data=memStat.map(s=>({v:s.done,l:s.x.name.slice(0,4),c:'#0F9D6B'})).slice(0,8);h+=`<div class="card"><div class="chart-title"><span>${L('Tasks completed','সম্পন্ন কাজ')}</span></div>${barChart(data,{h:100})}</div>`}
+    if(mg)h+=`<div class="card"><b style="font-size:14px">${L('Assign a task','কাজ দিন')}</b><label style="display:block;margin-top:8px">${L('Member','সদস্য')}</label><select id="tu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><label>${L('Task','কাজ')}</label><input id="tt" maxlength="80"><div class="g" style="grid-template-columns:1fr 1fr"><div><label>${L('Type','ধরন')}</label><select id="tk"><option value="bazar">Bazar</option><option value="other">Other</option></select></div><div><label>${L('Date','তারিখ')}</label><input type="date" id="tdt" value="${t0}"></div></div><label>${L('Fine if not done (৳)','জরিমানা')}</label><input id="tf" inputmode="decimal" value="0"><div class="err" id="err"></div><button data-a="taskadd">${L('Assign','দিন')}</button></div>`;
     const list=S.tk.slice().sort((a,b)=>ord[st(a)]-ord[st(b)]||a.date.localeCompare(b.date));
-    h+=list.length?list.map(t=>{const s=st(t);return `<div class="card"><div class="row"><div><b>${esc(t.title)}</b><div class="mut">${esc(t.name)} · ${dm(t.date)}${t.fine?' · fine '+fmt(t.fine):''}</div></div><span class="bd ${lab[s][1]}">${lab[s][0]}</span></div><div class="sw">${t.uid===u&&t.status==='open'?`<button class="s" data-a="tdone" data-v="${t.id}">${L('Mark done','হয়েছে')}</button>`:''}${mg&&s==='missed'?`<button class="s" data-a="tfine" data-v="${t.id}">${t.fine>0?L('Apply fine '+fmt(t.fine),'জরিমানা '+fmt(t.fine)):L('Close','বন্ধ')}</button>`:''}${mg&&t.status==='open'&&t.uid!==u?`<button class="s" data-a="tdone" data-v="${t.id}">${L('Done','হয়েছে')}</button>`:''}${mg&&t.status==='done'?`<button class="s" data-a="topen" data-v="${t.id}">${L('Reopen','খুলুন')}</button>`:''}${mg?`<button class="d s" data-a="tdel" data-v="${t.id}">${ic('x','xs')}</button>`:''}</div></div>`}).join(''):`<div class="card mut" style="text-align:center">${L('No tasks yet.','এখনও কোনো কাজ নেই।')}</div>`;
-  }
-  else{
+    h+=list.length?list.map(t=>{const s=st(t);return `<div class="card"><div class="row"><div><b>${esc(t.title)}</b><div class="mut">${esc(t.name)} · ${dm(t.date)}${t.fine?' · fine '+fmt(t.fine):''}</div></div><span class="bd ${lab[s][1]}">${lab[s][0]}</span></div><div class="sw">${t.uid===u&&t.status==='open'?`<button class="s" data-a="tdone" data-v="${t.id}">${L('Done','হয়েছে')}</button>`:''}${mg&&s==='missed'?`<button class="s" data-a="tfine" data-v="${t.id}">${t.fine>0?L('Apply fine '+fmt(t.fine),'জরিমানা'):L('Close','বন্ধ')}</button>`:''}${mg&&t.status==='open'&&t.uid!==u?`<button class="s" data-a="tdone" data-v="${t.id}">${L('Done','হয়েছে')}</button>`:''}${mg&&t.status==='done'?`<button class="s" data-a="topen" data-v="${t.id}">${L('Reopen','খুলুন')}</button>`:''}${mg?`<button class="d s" data-a="tdel" data-v="${t.id}">${ic('x','xs')}</button>`:''}</div></div>`}).join(''):`<div class="card mut" style="text-align:center">${L('No tasks yet.','কোনো কাজ নেই।')}</div>`;
+  }else{
     const fl=S.fn.slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
-    if(mg)h+=`<div class="card"><b style="font-size:14px">${L('Give a fine','জরিমানা করুন')}</b><div class="mut">${L('Everyone can see fines.','জরিমানা সবাই দেখবে।')}</div><label style="display:block;margin-top:8px">${L('Member','সদস্য')}</label><select id="fu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><label>${L('Amount (৳)','টাকা')}</label><input id="fa" inputmode="decimal" placeholder="0"><label>${L('Reason','কারণ')}</label><input id="fr" maxlength="120"><div class="err" id="err"></div><button class="a" data-a="fineadd">${L('Fine','জরিমানা')}</button></div>`;
-    h+=fl.length?fl.map(x=>`<div class="card row"><div><b>${fmt(x.amt)}</b> · ${esc(x.name)}<div class="mut">${esc(x.reason||'')} · ${dm(x.date)}</div></div>${mg?`<button class="d s" data-a="finedel" data-v="${x.id}">${L('Waive','মওকুফ')}</button>`:''}</div>`).join(''):`<div class="card mut" style="text-align:center">${L('No fines this month.','এই মাসে কোনো জরিমানা নেই।')}</div>`;
+    if(mg)h+=`<div class="card"><b style="font-size:14px">${L('Give a fine','জরিমানা করুন')}</b><div class="mut">${L('Everyone can see fines.','সবাই দেখবে।')}</div><label style="display:block;margin-top:8px">${L('Member','সদস্য')}</label><select id="fu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><label>${L('Amount (৳)','টাকা')}</label><input id="fa" inputmode="decimal"><label>${L('Reason','কারণ')}</label><input id="fr" maxlength="120"><div class="err" id="err"></div><button class="a" data-a="fineadd">${L('Fine','জরিমানা')}</button></div>`;
+    h+=fl.length?fl.map(x=>`<div class="card row"><div><b>${fmt(x.amt)}</b> · ${esc(x.name)}<div class="mut">${esc(x.reason||'')} · ${dm(x.date)}</div></div>${mg?`<button class="d s" data-a="finedel" data-v="${x.id}">${L('Waive','মওকুফ')}</button>`:''}</div>`).join(''):`<div class="card mut" style="text-align:center">${L('No fines this month.','এই মাসে জরিমানা নেই।')}</div>`;
   }
   return h;
 }
@@ -717,13 +786,67 @@ function cfgCard(){
   const tm=(id,l,v)=>`<div><label>${l}</label><input type="time" id="${id}" value="${v}"></div>`;
   return `<div class="card"><b style="font-size:14px">${L('Meal settings','মিলের সেটিংস')}</b>
   <label style="display:block;margin-top:10px">${L('Mess start date','শুরুর তারিখ')}</label><input type="date" id="st" value="${S.mess?.start||S.mk+'-01'}">
-  <label class="row" style="margin:6px 0 10px;color:var(--t);font-size:14px;font-weight:500"><span>${L('Enable Breakfast','সকালের মিল চালু')}</span><input type="checkbox" class="tg" id="bf" ${S.mess?.bf?'checked':''}></label>
-  <label>${L('Breakfast weight (1 = full)','সকালের মিলের ওজন')}</label><input id="bfw" inputmode="decimal" value="${S.mess?.bfw??0.5}">
+  <label class="row" style="margin:6px 0 10px;color:var(--t);font-size:14px;font-weight:500"><span>${L('Enable Breakfast','সকালের মিল')}</span><input type="checkbox" class="tg" id="bf" ${S.mess?.bf?'checked':''}></label>
+  <label>${L('Breakfast weight (1 = full)','সকালের ওজন')}</label><input id="bfw" inputmode="decimal" value="${S.mess?.bfw??0.5}">
   <label>${L('Deadlines','সময়সীমা')}</label>
   <div class="g" style="grid-template-columns:1fr 1fr 1fr">${tm('cb',L('Bfst','সকাল'),c.b)}${tm('cl',L('Lunch','দুপুর'),c.l)}${tm('cd',L('Dinner','রাত'),c.d)}</div>
   <label style="display:block;margin-top:12px">${L('Fixed bills (split equally)','নির্ধারিত বিল')}</label>
   ${[0,1,2,3,4].map(i=>`<div class="g" style="grid-template-columns:1fr 1fr"><input id="bn${i}" placeholder="Wi-Fi, Cook…" value="${esc(bl[i]?.n||'')}"><input id="ba${i}" inputmode="decimal" placeholder="0" value="${bl[i]?.a||''}"></div>`).join('')}
   <button data-a="savecfg">${L('Save','সংরক্ষণ')}</button></div>`;
+}
+
+/* THEME CARD */
+function themeCard(){
+  const cur=S.theme.toUpperCase();
+  return `<div class="card"><b style="font-size:14px">${ic('palette','sm')} ${L('Appearance','থিম')}</b>
+  <div class="theme-grid">${THEMES.map(t=>`<button class="theme-dot ${t.c.toUpperCase()===cur?'on':''}" style="background:${t.c}" data-a="setTheme" data-v="${t.c}" title="${t.n}"></button>`).join('')}</div>
+  <div class="custom-color-row">
+    <input type="color" id="cc_pick" value="${cur}" data-a="colorPick">
+    <input type="text" id="cc_hex" placeholder="#E11D48" value="${cur}" maxlength="7" data-a="colorHex">
+    <button class="s" data-a="applyHex" style="flex:none">${L('Apply','প্রয়োগ')}</button>
+  </div>
+  <div class="mut" style="margin-top:8px;font-size:11.5px">${L('Pick a preset or use custom color. Saves to your account.','প্রিসেট বেছে নিন বা কাস্টম রঙ। অ্যাকাউন্টে সেভ হবে।')}</div>
+  </div>`;
+}
+
+/* PAYMENT ACCOUNTS (manager) */
+function payAccsCard(){
+  return `${sec('card',L('Payment accounts','পেমেন্ট অ্যাকাউন্ট'))}
+  <div class="card"><div class="row"><div><b style="font-size:13.5px">${L('Share payment info with members','সদস্যদের সাথে শেয়ার করুন')}</b><div class="mut">${L('bKash, Nagad, Bank — members will see and copy.','সদস্যরা দেখবে ও কপি করবে।')}</div></div><button class="s" data-a="payAccDlg" style="flex:none">${ic('plus','xs')} ${L('Add','যোগ')}</button></div></div>
+  ${S.payAccs.length?S.payAccs.map(p=>`
+    <div class="payacc">
+      <div class="row">
+        <div style="min-width:0">
+          <span class="type-badge">${esc(p.type)}</span>
+          <div class="num" style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||p.accountNumber||'')}">${esc(p.number||p.accountNumber||'—')}</div>
+          <div class="name">${esc(p.accountName||'')}${p.branch?' · '+esc(p.branch):''}</div>
+        </div>
+        <button class="d s" data-a="payAccDel" data-v="${p.id}" style="flex:none">${ic('trash','xs')}</button>
+      </div>
+    </div>`).join(''):`<div class="card mut" style="text-align:center">${L('No payment accounts yet.','কোনো অ্যাকাউন্ট নেই।')}</div>`}`;
+}
+
+/* STAFF */
+function staffCard(mg){
+  return `${sec('staff',L('Staff','কর্মচারী'))}
+  ${mg?`<div class="card"><div class="row"><div><b style="font-size:13.5px">${L('Add staff (cook, guard, etc)','কর্মচারী যোগ করুন')}</b><div class="mut">${L('No login needed. Only name & phone.','লগইন লাগবে না।')}</div></div><button class="s" data-a="staffDlg" style="flex:none">${ic('plus','xs')} ${L('Add','যোগ')}</button></div></div>`:''}
+  ${S.staff.length?S.staff.map(s=>`
+    <div class="card">
+      <div class="row">
+        <div class="row" style="justify-content:flex-start;min-width:0">
+          <div class="av">${ini(s.name)}</div>
+          <div style="min-width:0">
+            <b>${esc(s.name)}</b>
+            <div class="mut" style="text-transform:capitalize">${esc(s.role)}</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;flex:none">
+          <button class="phone-link" data-a="phoneOpt" data-n="${esc(s.name)}" data-p="${esc(s.phone||'')}">${ic('phone','xs')} ${esc(s.phone||'—')}</button>
+          ${mg?`<button class="d s" data-a="staffDel" data-v="${s.id}">${ic('x','xs')}</button>`:''}
+        </div>
+      </div>
+      ${s.note?`<div class="mut" style="margin-top:6px">${esc(s.note)}</div>`:''}
+    </div>`).join(''):`<div class="card mut" style="text-align:center">${L('No staff added yet.','কোনো কর্মচারী নেই।')}</div>`}`;
 }
 
 /* REPORT */
@@ -741,16 +864,16 @@ function repHtml(uid){
   const bal=r2(p.bal);
   return `<div class="rw"><div class="rh"><div class="r1">${L('Monthly Statement','মাসিক হিসাব')}</div><h2>${esc(S.mess?.name||'')}</h2><div>${esc(x.name)} · ${new Date(S.mk+'-01').toLocaleString('en',{month:'long',year:'numeric'})}</div></div>
   <div class="rg">${box(L('Total Meals','মোট মিল'),r2(p.me))}${box(L('Meal Rate','মিল রেট'),fmt(r2(c.rate)))}${box(L('Meal Cost','মিল খরচ'),fmt(r2(p.mc)))}${box(L('Bill Share','বিলের ভাগ'),fmt(r2(p.share)))}</div>
-  <table class="rt"><tr><th colspan="2">${L('Account','হিসাব')}</th></tr>${ln(L('Opening balance','পূর্বের জের'),fmt(p.op))}${ln(L('Deposit','জমা'),fmt(p.dep))}${ln(L('Bazar bought','বাজার'),fmt(p.baz))}${ln(L('Total paid','মোট দিয়েছেন'),fmt(r2(p.paid)))}${p.fine?ln(L('Fines','জরিমানা'),fmt(p.fine)):''}${ln(L('Total cost','মোট খরচ'),fmt(r2(p.cost)))}</table>
+  <table class="rt"><tr><th colspan="2">${L('Account','হিসাব')}</th></tr>${ln(L('Opening balance','পূর্বের জের'),fmt(p.op))}${ln(L('Deposit','জমা'),fmt(p.dep))}${ln(L('Bazar','বাজার'),fmt(p.baz))}${ln(L('Total paid','মোট দিয়েছেন'),fmt(r2(p.paid)))}${p.fine?ln(L('Fines','জরিমানা'),fmt(p.fine)):''}${ln(L('Total cost','মোট খরচ'),fmt(r2(p.cost)))}</table>
   <div class="rbal" style="margin-top:10px">${bal<0?L('Due','বকেয়া'):L('Remaining','বাকি')}: <b style="color:${bal<0?'#DC2626':'#0F9D6B'}">${fmt(Math.abs(bal))}</b></div>
   <h4>${L('Daily meals','দৈনিক মিল')}</h4><table class="rt"><tr><th>${L('Date','তারিখ')}</th>${bf?`<th>${L('Breakfast','সকাল')}</th>`:''}<th>${L('Lunch','দুপুর')}</th><th>${L('Dinner','রাত')}</th></tr>${rows.join('')}</table>
   ${gl.length?`<h4>${L('Guest meals','অতিথি মিল')}</h4><table class="rt">${gl.map(y=>`<tr><td>${dm(y.date)}</td><td>${SN[y.shift.toLowerCase()]}</td><td>${y.count}</td></tr>`).join('')}</table>`:''}
-  <h4>${L('Deposits','জমা')}</h4>${dep.length?`<table class="rt">${dep.map(y=>`<tr><td>${dm(y.date)}</td><td>${esc(y.method||'')} ${esc(y.note||'')}</td><td style="text-align:right">${fmt(y.amt)}</td></tr>`).join('')}</table>`:'<div class="mut">—</div>'}
+  <h4>${L('Deposits','জমা')}</h4>${dep.length?`<table class="rt">${dep.map(y=>`<tr><td>${dm(y.date)}</td><td>${esc(y.method||'')} ${esc(y.note||'')}${y.txId?' · '+y.txId:''}</td><td style="text-align:right">${fmt(y.amt)}</td></tr>`).join('')}</table>`:'<div class="mut">—</div>'}
   <div class="rf">${L('Mess totals','মেসের মোট')}: ${fmt(c.bz)} bazar · ${r2(c.tm)} meals · ${fmt(r2(c.rate))}/meal<br>Generated ${t} · MessMate</div></div>`;
 }
 function rpx(){S.rp=null;$('#rp').style.display='none';$('#rp').innerHTML=''}
 
-/* CLOSED */
+/* CLOSED VIEW */
 function closedView(m){
   const c=calc(),u=S.me.uid,mg=isMgr();
   const closedAt=S.mess.closedAt?.toMillis?.()||Date.now();
@@ -763,20 +886,15 @@ function closedView(m){
   const p=c.per[u]||{bal:0,me:0};
   let h=`${hd(esc(m.messName),L('Mess ended','মেস শেষ'),ini(m.messName))}
   <div class="pad"><div class="closed"><div style="display:flex;justify-content:center;margin-bottom:8px">${ic('lock')}</div><h2>${L('Mess Closed','মেস বন্ধ')}</h2><p>${L('This mess has ended.','এই মেস শেষ হয়েছে।')}</p></div>`;
-  if(force&&!downloaded)h+=`<div class="card nt" style="text-align:center;border:2px solid var(--ambt)"><b>${L('Download required','ডাউনলোড বাধ্যতামূলক')}</b><div class="mut">${L('Manager made statement download mandatory.','ম্যানেজার হিসাব নামানো বাধ্যতামূলক করেছেন।')}</div></div>`;
-  if(canView){
-    h+=`<div class="card"><div class="moneyrow"><span class="mut">${L('Your balance','আপনার ব্যালেন্স')}</span><b class="${p.bal<0?'neg':'pos'}">${fmt(r2(p.bal))}</b></div>
-    <div class="moneyrow"><span class="mut">${L('Your meals','আপনার মিল')}</span><b>${r2(p.me)}</b></div>
+  if(force&&!downloaded)h+=`<div class="card nt" style="text-align:center;border:2px solid var(--ambt)"><b>${L('Download required','ডাউনলোড বাধ্যতামূলক')}</b><div class="mut">${L('Manager made download mandatory.','ম্যানেজার বাধ্যতামূলক করেছেন।')}</div></div>`;
+  if(canView){h+=`<div class="card"><div class="moneyrow"><span class="mut">${L('Your balance','ব্যালেন্স')}</span><b class="${p.bal<0?'neg':'pos'}">${fmt(r2(p.bal))}</b></div>
+    <div class="moneyrow"><span class="mut">${L('Your meals','মিল')}</span><b>${r2(p.me)}</b></div>
     ${!mg&&!m.reportOk?`<div class="mut" style="margin-top:10px;text-align:center">${inGrace?L(daysLeft+' days left','আর '+daysLeft+' দিন'):''}</div>`:''}
     <button data-a="rep" data-u="${u}" style="margin-top:12px">${L('Download statement (PDF)','হিসাব নামান (PDF)')}</button>
-    ${downloaded?'<div class="mut" style="text-align:center;margin-top:8px;color:var(--ok)">'+L('Downloaded','নামানো হয়েছে')+'</div>':''}</div>`;
-  }else{
-    h+=`<div class="card" style="text-align:center"><b>${L('Grace period over','সময়সীমা শেষ')}</b><p class="mut">${L('Apply to the manager to view this report.','রিপোর্ট দেখতে ম্যানেজারকে বলুন।')}</p>
-    ${S.rq.some(r=>r.type==='viewreport')?`<span class="bd w">${L('Waiting','অপেক্ষায়')}</span>`:`<button data-a="askreport">${L('Apply to manager','ম্যানেজারকে বলুন')}</button>`}</div>`;
-  }
-  if(mg)h+=`<div class="card"><button class="o" data-a="reopen">${L('Reopen mess','আবার চালু করুন')}</button><div class="mut" style="margin-top:8px">${L('Normal access will restore.','স্বাভাবিক অ্যাক্সেস ফিরবে।')}</div></div>`;
+    ${downloaded?'<div class="mut" style="text-align:center;margin-top:8px;color:var(--ok)">'+L('Downloaded','নামানো')+'</div>':''}</div>`}
+  else{h+=`<div class="card" style="text-align:center"><b>${L('Grace over','সময় শেষ')}</b><p class="mut">${L('Apply to manager to view.','ম্যানেজারকে বলুন।')}</p>${S.rq.some(r=>r.type==='viewreport')?`<span class="bd w">${L('Waiting','অপেক্ষায়')}</span>`:`<button data-a="askreport">${L('Apply to manager','ম্যানেজারকে বলুন')}</button>`}</div>`}
+  if(mg)h+=`<div class="card"><button class="o" data-a="reopen">${L('Reopen mess','চালু করুন')}</button></div>`;
   h+=`<button class="s" data-a="go" data-v="home" style="width:100%;margin-top:8px" ${force&&!downloaded?'disabled':''}>${L('My Messes','আমার মেসগুলো')}</button>`;
-  if(force&&!downloaded)h+=`<div class="mut" style="text-align:center;margin-top:8px">${L('Download first to continue.','আগে হিসাব নামান।')}</div>`;
   h+=`<button class="d" data-a="logout" style="margin-top:16px">${L('Logout','লগআউট')}</button></div>`;
   return h;
 }
@@ -792,7 +910,7 @@ function vMess(){
     const pd=m.status==='pending';
     return `${hd(esc(m.messName),'',ini(m.messName))}<div class="pad"><div class="card" style="text-align:center;padding:28px"><div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--m)">${ic('clock')}</div>
     <b>${pd?L('Waiting for approval','অনুমোদনের অপেক্ষায়'):L('Access suspended','অ্যাক্সেস বন্ধ')}</b>
-    <p class="mut">${pd?L('You can see the mess after approval.','অনুমোদনের পর দেখতে পারবেন।'):L('Contact your manager.','ম্যানেজারকে জানান।')}</p></div>
+    <p class="mut">${pd?L('You can see after approval.','অনুমোদনের পর দেখবেন।'):L('Contact your manager.','ম্যানেজারকে জানান।')}</p></div>
     <button class="o" data-a="go" data-v="home">${L('My Messes','আমার মেসগুলো')}</button></div>`;
   }
   if(S.mess?.status==='closed'&&S.tab!=='notif')return closedView(m);
@@ -808,7 +926,7 @@ function vMess(){
     const rd=getRead();
     body=`<div class="row" style="margin-bottom:10px"><button class="s" data-a="tab" data-v="home">${ic('chev','xs')} ${L('Back','পেছনে')}</button><button class="s" data-a="dismissAll">${L('Clear all','সব মুছুন')}</button></div>`+
       (nf.length?nf.map(n=>`<div class="card ${n.time>rd?'unread':''}"><div class="row" style="justify-content:flex-start;align-items:flex-start"><div style="color:var(--pd);margin-top:2px">${ic(n.icon,'sm')}</div><div style="flex:1;min-width:0"><b style="font-weight:600;font-size:13.5px">${esc(n.text)}</b><div class="mut">${new Date(n.time).toLocaleString()}</div></div><button class="s" data-a="dismissN" data-v="${n.id}" style="padding:4px 8px;min-width:28px">${ic('x','xs')}</button></div></div>`).join(''):
-      `<div class="card mut" style="text-align:center;padding:30px">${ic('bell')}<div style="margin-top:8px">${L('No notifications','কোনো নোটিফিকেশন নেই')}</div></div>`);
+      `<div class="card mut" style="text-align:center;padding:30px">${ic('bell')}<div style="margin-top:8px">${L('No notifications','নোটিফিকেশন নেই')}</div></div>`);
   }
   else if(S.tab==='home'){
     const mb=c.bal(u),t0=td();
@@ -823,12 +941,12 @@ function vMess(){
     const last7=[];
     for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=ymd(d);const o=S.meals.find(x=>x.id===ds+'_'+u)||{l:1,d:1};last7.push({v:(o.l||0)+(o.d||0)+(S.mess?.bf&&o.b?(S.mess.bfw??.5):0),l:ds.slice(8)})}
 
-    body=`${alerts.length?`<div class="upd-scroll" style="margin-top:6px">${alerts.map(x=>`<div class="upd-card alert"><div class="hdr">${ic('warn','xs')} ${L('Emergency Alert','জরুরি সতর্কতা')}</div><div class="body">${esc(x.text)}</div><div class="foot">— ${esc(x.by)}</div></div>`).join('')}</div>`:''}
+    body=`${alerts.length?`<div class="upd-scroll" style="margin-top:6px">${alerts.map(x=>`<div class="upd-card alert"><div class="hdr">${ic('warn','xs')} ${L('Emergency','জরুরি')}</div><div class="body">${esc(x.text)}</div><div class="foot">— ${esc(x.by)}</div></div>`).join('')}</div>`:''}
 
     <div class="card bal">
       <div class="row" style="align-items:flex-start">
         <div>
-          <div class="bal-label">${L('Your balance','আপনার ব্যালেন্স')}</div>
+          <div class="bal-label">${L('Your balance','ব্যালেন্স')}</div>
           <div class="bal-amount ${mb<0?'neg':'pos'}">${fmt(r2(Math.abs(mb)))}</div>
           <div class="bal-sub">${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</div>
         </div>
@@ -844,11 +962,11 @@ function vMess(){
       </div>
     </div>
 
-    <div class="qa">${q('meals','','meal','rgba(225,29,72,.14)','#E11D48',L('Meals','মিল'))}${q('money','bazar','cart','rgba(168,29,128,.14)','#A81D80',L('Bazar','বাজার'))}${q('money','dp','bal','rgba(190,18,60,.14)','#BE123C',L('Deposit','জমা'))}${q('board','msg','chat','rgba(219,39,119,.14)','#DB2777',L('Messages','বার্তা'))}</div>
+    <div class="qa">${q('meals','','meal','rgba(225,29,72,.14)','var(--p)',L('Meals','মিল'))}${q('money','bazar','cart','rgba(168,29,128,.14)','#A81D80',L('Bazar','বাজার'))}${q('money','dp','bal','rgba(190,18,60,.14)','#BE123C',L('Deposit','জমা'))}${q('board','msg','chat','rgba(219,39,119,.14)','#DB2777',L('Messages','বার্তা'))}</div>
 
-    <div class="card"><div class="chart-title"><span>${L('Last 7 days meals','শেষ ৭ দিনের মিল')}</span><span class="bd">${last7.reduce((s,d)=>s+d.v,0).toFixed(1)}</span></div>${barChart(last7,{h:90,pad:10})}</div>
+    <div class="card"><div class="chart-title"><span>${L('Last 7 days meals','শেষ ৭ দিন')}</span><span class="bd">${last7.reduce((s,d)=>s+d.v,0).toFixed(1)}</span></div>${barChart(last7,{h:90,pad:10})}</div>
 
-    ${mealoffPending.length?`<div class="card nt"><b>${L('Meal off requests pending','মিল বন্ধের অনুরোধ')}</b><div class="mut">${mealoffPending.map(r=>`${dm(r.date)} · ${SN[r.k]}`).join(', ')} — ${L('waiting for manager','ম্যানেজারের অপেক্ষায়')}</div></div>`:''}
+    ${mealoffPending.length?`<div class="card nt"><b>${L('Meal off requests','মিল বন্ধের অনুরোধ')}</b><div class="mut">${mealoffPending.map(r=>`${dm(r.date)} · ${SN[r.k]}`).join(', ')} — ${L('waiting','অপেক্ষায়')}</div></div>`:''}
     ${mine.map(r=>`<div class="card"><b>${L('Manager request','ম্যানেজারের অনুরোধ')}</b><div class="mut">${reqText(r)}</div><div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rdec" data-v="${r.id}">${L('Reject','বাতিল')}</button></div></div>`).join('')}
     ${gm.length?`<div class="card tap nt" data-a="qa" data-t="meals" data-m=""><b>${L('Guest meal added for you','আপনার নামে অতিথি মিল')}</b></div>`:''}
     ${mg&&pend.length?`<div class="card tap nt" data-a="qa" data-t="members" data-m=""><b>${pend.length} ${L('member request','সদস্যের অনুরোধ')}</b></div>`:''}
@@ -856,7 +974,7 @@ function vMess(){
     ${mg&&pp.length?`<div class="card tap nt" data-a="qa" data-t="money" data-m="${pp[0].type==='pay'?'dp':'bazar'}"><b>${pp.length} ${L('member requests','সদস্যের অনুরোধ')}</b></div>`:''}
     ${myt.length?`${sec('task',L('Your open tasks','আপনার কাজ'))}${myt.map(t=>`<div class="card row"><div><b>${esc(t.title)}</b><div class="mut">${dm(t.date)}${t.fine?' · fine '+fmt(t.fine):''}</div></div><button class="s" data-a="tdone" data-v="${t.id}">${L('Done','হয়েছে')}</button></div>`).join('')}`:''}
     ${notes.length?`${sec('info',L('Updates','আপডেট'))}<div class="upd-scroll">${notes.slice(0,6).map(x=>`<div class="upd-card"><div class="hdr">${ic('info','xs')}${x.byUid===u?L('You','আপনি'):esc(x.by)}</div><div class="body">${esc(x.text)}</div><div class="foot">${x.viewMode?x.viewMode+' · ':''}${L('until','পর্যন্ত')} ${dm(x.until)}</div></div>`).join('')}</div>`:''}
-    <button class="s" data-a="rep" data-u="${u}" style="width:100%;margin-top:8px">${ic('dl','xs')} ${L('My report (PDF)','আমার রিপোর্ট (PDF)')}</button>`;
+    <button class="s" data-a="rep" data-u="${u}" style="width:100%;margin-top:8px">${ic('dl','xs')} ${L('My report (PDF)','আমার রিপোর্ট')}</button>`;
   }
   else if(S.tab==='meals'){
     const now=new Date(),today=td(),tom=tmr();
@@ -866,35 +984,26 @@ function vMess(){
     const canSeeAll=mg||m.moneyView;
     const rows=(canSeeAll?appr:appr.filter(x=>x.id===u));
     const mealData=rows.map(x=>({v:r2(c.me(x.id)),l:x.name.slice(0,4)})).slice(0,8);
-
-    body=`<div class="card" style="padding:10px 14px;background:var(--amb);color:var(--ambt);font-size:12px;border:0">
-      <div style="display:flex;align-items:center;gap:6px"><b>${ic('clock','xs')} ${L('Deadlines','সময়সীমা')}</b></div>
-      <div style="margin-top:4px;line-height:1.5">${bf?L('Breakfast & Lunch: 9 PM prev night','সকাল ও দুপুর: আগের রাত ৯টা'):L('Lunch: 9 PM prev night','দুপুর: আগের রাত ৯টা')} · ${L('Dinner: 3 PM same day','রাত: ৩টা')}
-      <br>${dinnerOpen?L('Today dinner: OPEN','আজকের রাত: খোলা'):L('Today dinner: LOCKED','আজকের রাত: বন্ধ')} · ${tomOpen?L('Tomorrow lunch: OPEN','কালকের দুপুর: খোলা'):L('Tomorrow lunch: LOCKED','কালকের দুপুর: বন্ধ')}</div>
-    </div>
-
-    <div class="card"><label>${L('Date','তারিখ')}</label><input type="date" id="dt" value="${S.date}" min="${S.mk}-01" max="${S.mk}-31" style="margin-bottom:0"></div>
-    <p class="mut" style="margin:0 4px 8px;font-size:12px">${L('Tap a green button to turn off before deadline. Locked = ask manager.','সবুজ = চালু। সময়ের আগে বন্ধ করুন। বন্ধ = ম্যানেজারকে বলুন।')}</p>`+
+    body=`<div class="card" style="padding:10px 14px;background:var(--amb);color:var(--ambt);font-size:12px;border:0"><div style="display:flex;align-items:center;gap:6px"><b>${ic('clock','xs')} ${L('Deadlines','সময়সীমা')}</b></div>
+    <div style="margin-top:4px;line-height:1.5">${bf?L('Bfst & Lunch: 9 PM prev night','সকাল/দুপুর: রাত ৯টা'):L('Lunch: 9 PM prev night','দুপুর: রাত ৯টা')} · ${L('Dinner: 3 PM','রাত: ৩টা')}<br>${dinnerOpen?L('Today dinner: OPEN','আজ রাত: খোলা'):L('Today dinner: LOCKED','আজ রাত: বন্ধ')} · ${tomOpen?L('Tomorrow lunch: OPEN','কাল দুপুর: খোলা'):L('Tomorrow lunch: LOCKED','কাল দুপুর: বন্ধ')}</div></div>
+    <div class="card"><label>${L('Date','তারিখ')}</label><input type="date" id="dt" value="${S.date}" min="${S.mk}-01" max="${S.mk}-31" style="margin-bottom:0"></div>`+
     (mg?appr:appr.filter(y=>y.id===u)).map(x=>mealRow(x,S.date)).join('')+
-
-    `${sec('clock',L('Meal off schedule','মিল বন্ধের সময়সূচি'))}<div class="card"><div class="mut" style="margin-bottom:10px">${L('Turn off a range of meals. Within deadline: instant. After: manager approval.','একসাথে অনেক মিল বন্ধ। সময়ের মধ্যে: সাথে সাথে। পরে: ম্যানেজারের অনুমতি।')}</div>
+    `${sec('clock',L('Meal off schedule','মিল বন্ধের সময়সূচি'))}<div class="card"><div class="mut" style="margin-bottom:10px">${L('Turn off a range of meals.','একসাথে অনেক মিল বন্ধ।')}</div>
     <div class="g" style="grid-template-columns:1fr 1fr">
       <div><label>${L('From','শুরু')}</label><input type="date" id="ofd" value="${today}" min="${today}"></div>
       <div><label>${L('From meal','শুরুর বেলা')}</label><select id="ofm">${bf?'<option value="b">Breakfast</option>':''}<option value="l">Lunch</option><option value="d">Dinner</option></select></div>
       <div><label>${L('To','শেষ')}</label><input type="date" id="otd" value="${today}" min="${today}"></div>
       <div><label>${L('To meal','শেষের বেলা')}</label><select id="otm">${bf?'<option value="b">Breakfast</option>':''}<option value="l">Lunch</option><option value="d">Dinner</option></select></div>
-    </div>
-    <button data-a="mealoff">${L('Apply','প্রয়োগ')}</button></div>
-
+    </div><button data-a="mealoff">${L('Apply','প্রয়োগ')}</button></div>
     ${sec('info',L('This month','এই মাস'))}
-    <div class="card"><div class="chart-title"><span>${L('Meals by member','সদস্য অনুযায়ী মিল')}</span></div>${mealData.length?barChart(mealData,{h:100}):''}</div>
+    <div class="card"><div class="chart-title"><span>${L('Meals by member','সদস্য অনুযায়ী')}</span></div>${mealData.length?barChart(mealData,{h:100}):''}</div>
     <div class="card"><div class="tr h"><span>${L('Member','সদস্য')}</span><span>${L('Meals','মিল')}</span><span>${L('Deposit','জমা')}</span><span>${L('Balance','ব্যালেন্স')}</span></div>${rows.map(x=>{const b=c.bal(x.id);return `<div class="tr"><span>${esc(x.name)}</span><span>${r2(c.me(x.id))}</span><span>${canSeeAll?fmt(c.depBy[x.id]||0):ic('lock','xs')}</span><b class="${b<0?'neg':'pos'}">${canSeeAll?fmt(r2(b)):ic('lock','xs')}</b></div>`}).join('')}</div>
-    ${!canSeeAll?`<div class="card" style="text-align:center"><div class="mut">${L('You can only see your own balance.','আপনি শুধু নিজের ব্যালেন্স দেখবেন।')}</div>${S.rq.some(r=>r.type==='viewmoney')?`<span class="bd w" style="margin-top:8px;display:inline-block">${L('Waiting for manager','ম্যানেজারের অপেক্ষায়')}</span>`:`<button class="s" data-a="askmoney" style="margin-top:8px">${L('Apply to see everyone','সবার হিসাব দেখতে বলুন')}</button>`}</div>`:''}
+    ${!canSeeAll?`<div class="card" style="text-align:center"><div class="mut">${L('You only see your balance.','শুধু নিজের ব্যালেন্স।')}</div>${S.rq.some(r=>r.type==='viewmoney')?`<span class="bd w" style="margin-top:8px;display:inline-block">${L('Waiting','অপেক্ষায়')}</span>`:`<button class="s" data-a="askmoney" style="margin-top:8px">${L('Apply to see all','সব দেখতে বলুন')}</button>`}</div>`:''}
     ${guestUI(appr,mg,u)}
     ${mg?`<div class="card"><label>${L('Report for','কার রিপোর্ট')}</label><select id="rpu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="o" data-a="rep">${ic('dl','xs')} ${L('Download PDF','PDF নামান')}</button></div>`:''}`;
   }
   else if(S.tab==='money'){
-    const k=S.mon,dp=k==='dp',hist=k==='hist',typ=dp?'pay':'baz',mtp=dp?'mpay':'mbaz';
+    const k=S.mon,dp=k==='dp',hist=k==='hist',pay=k==='pay',typ=dp?'pay':'baz',mtp=dp?'mpay':'mbaz';
     const canSeeAll=mg||m.moneyView;
     const allList=(dp?S.dp:S.bz).slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
     const tot=allList.reduce((s,x)=>s+x.amt,0);
@@ -902,105 +1011,122 @@ function vMess(){
     const inbox=S.rq.filter(x=>mg?(x.type===typ&&x.byRole==='member'):(x.uid===u&&x.byRole==='manager'&&x.type===mtp));
     const sent=S.rq.filter(x=>mg?x.type===mtp:(x.uid===u&&x.byRole==='member'&&x.type===typ));
 
-    if(hist){
-      const mb=c.bal(u),p=c.per[u]||{me:0,mc:0,share:0,fine:0,cost:0,paid:0,dep:0,baz:0,op:0};
-      body=`<div class="seg"><button data-a="mon" data-v="bazar">${L('Bazar','বাজার')}</button><button data-a="mon" data-v="dp">${L('Deposit','জমা')}</button><button class="on" data-a="mon" data-v="hist">${L('History','হিসাব')}</button></div>
-      <div class="card bal">
-        <div class="bal-label">${L('Your balance','আপনার ব্যালেন্স')}</div>
-        <div class="bal-amount ${mb<0?'neg':'pos'}">${fmt(r2(Math.abs(mb)))}</div>
-        <div class="bal-sub">${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</div>
+    if(pay){
+      const purposes=[{k:'advance',l:L('Advance','অগ্রিম'),i:'bal'},{k:'meal',l:L('Meal payment','মিলের টাকা'),i:'meal'},{k:'bazar',l:L('Bazar','বাজার'),i:'cart'}];
+      const depList=S.dp.filter(x=>x.uid===u);
+      const bazList=S.bz.filter(x=>x.uid===u);
+      const catList=kk=>kk==='bazar'?bazList:depList.filter(x=>(x.purpose||'advance')===kk);
+      body=`<div class="seg"><button data-a="mon" data-v="bazar">${L('Bazar','বাজার')}</button><button data-a="mon" data-v="dp">${L('Deposit','জমা')}</button><button class="on" data-a="mon" data-v="pay">${L('Payment','পেমেন্ট')}</button><button data-a="mon" data-v="hist">${L('History','হিসাব')}</button></div>
+
+      ${S.payAccs.length?`${sec('card',L('Pay to','পেমেন্ট করুন'))}${S.payAccs.map(p=>`<div class="payacc"><div class="row"><div style="min-width:0"><span class="type-badge">${esc(p.type)}</span><div class="num" style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||p.accountNumber||'')}">${esc(p.number||p.accountNumber||'—')}</div><div class="name">${esc(p.accountName||'')}${p.branch?' · '+esc(p.branch):''}</div></div><button class="s" data-a="copyText" data-v="${esc(p.number||p.accountNumber||'')}" style="flex:none">${ic('copy','xs')}</button></div></div>`).join('')}`:''}
+
+      ${sec('info',L('Search by Transaction ID','ট্রানজেকশন খুঁজুন'))}
+      <div class="card"><div class="mut" style="margin-bottom:8px">${L('Enter transaction ID (e.g. MM261222A7F3). Records kept 50 days.','আইডি লিখুন (MM...)। ৫০ দিন সংরক্ষণ।')}</div>
+        <input id="txq" placeholder="MM261222A7F3" style="text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:.05em">
+        <button data-a="txSearch">${L('Search','খুঁজুন')}</button>
       </div>
+
+      ${purposes.map(p=>{const cl=catList(p.k),tt=cl.reduce((s,x)=>s+x.amt,0);return `${sec('info',p.l+' ('+cl.length+')')}
+        <div class="card"><div class="moneyrow"><span class="mut">${p.l} ${L('total','মোট')}</span><b>${fmt(tt)}</b></div>
+        ${cl.length?cl.slice(0,10).map(x=>`<div class="moneyrow" style="padding:6px 0;font-size:12.5px"><span class="mut">${dm(x.date)} ${x.method?'· '+esc(x.method):''}${x.paidToName?' · '+L('to','→')+' '+esc(x.paidToName):''}</span><b>${fmt(x.amt)}</b></div>`).join(''):'<div class="mut" style="text-align:center;padding:8px;font-size:12px">'+L('No entries','এন্ট্রি নেই')+'</div>'}
+        </div>`}).join('')}
+      `;
+    } else if(hist){
+      const mb=c.bal(u),p=c.per[u]||{me:0,mc:0,share:0,fine:0,cost:0,paid:0,dep:0,baz:0,op:0};
+      body=`<div class="seg"><button data-a="mon" data-v="bazar">${L('Bazar','বাজার')}</button><button data-a="mon" data-v="dp">${L('Deposit','জমা')}</button><button data-a="mon" data-v="pay">${L('Payment','পেমেন্ট')}</button><button class="on" data-a="mon" data-v="hist">${L('History','হিসাব')}</button></div>
+      <div class="card bal"><div class="bal-label">${L('Your balance','ব্যালেন্স')}</div><div class="bal-amount ${mb<0?'neg':'pos'}">${fmt(r2(Math.abs(mb)))}</div><div class="bal-sub">${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</div></div>
       <div class="card"><div class="chart-title"><span>${L('Breakdown','বিবরণ')}</span></div>
-        <div class="moneyrow"><span class="mut">${L('Opening balance','পূর্বের জের')}</span><b>${fmt(p.op)}</b></div>
+        <div class="moneyrow"><span class="mut">${L('Opening','পূর্বের জের')}</span><b>${fmt(p.op)}</b></div>
         <div class="moneyrow"><span class="mut">${L('Meal cost','মিল খরচ')}</span><b>${fmt(r2(p.mc))}</b></div>
-        <div class="moneyrow"><span class="mut">${L('Bill share','বিলের ভাগ')}</span><b>${fmt(r2(p.share))}</b></div>
+        <div class="moneyrow"><span class="mut">${L('Bill share','বিল ভাগ')}</span><b>${fmt(r2(p.share))}</b></div>
         <div class="moneyrow"><span class="mut">${L('Fines','জরিমানা')}</span><b>${fmt(p.fine)}</b></div>
         <div class="moneyrow"><span class="mut"><b>${L('Total cost','মোট খরচ')}</b></span><b>${fmt(r2(p.cost))}</b></div>
         <div style="height:6px"></div>
         <div class="moneyrow"><span class="mut">${L('Deposit','জমা')}</span><b>${fmt(p.dep)}</b></div>
-        <div class="moneyrow"><span class="mut">${L('Bazar you bought','আপনার বাজার')}</span><b>${fmt(p.baz)}</b></div>
+        <div class="moneyrow"><span class="mut">${L('Bazar','বাজার')}</span><b>${fmt(p.baz)}</b></div>
         <div class="moneyrow"><span class="mut"><b>${L('Total paid','মোট দিয়েছেন')}</b></span><b>${fmt(r2(p.paid))}</b></div>
       </div>
-      <button class="s" data-a="rep" data-u="${u}" style="width:100%">${ic('dl','xs')} ${L('Download full statement (PDF)','সম্পূর্ণ হিসাব নামান')}</button>`;
+      <button class="s" data-a="rep" data-u="${u}" style="width:100%">${ic('dl','xs')} ${L('Download statement (PDF)','হিসাব নামান')}</button>`;
     }
     else{
-      const dayMap={};
-      allList.forEach(x=>{dayMap[x.date.slice(8)]=(dayMap[x.date.slice(8)]||0)+x.amt});
-      const sparkVals=[];for(let i=1;i<=+today.slice(8);i++){sparkVals.push(dayMap[String(i).padStart(2,'0')]||0)}
+      const dayMap={};allList.forEach(x=>{dayMap[x.date.slice(8)]=(dayMap[x.date.slice(8)]||0)+x.amt});
+      const sparkVals=[];for(let i=1;i<=+today.slice(8);i++)sparkVals.push(dayMap[String(i).padStart(2,'0')]||0);
+      const rc=(r,dec)=>`<div class="card"><b>${fmt(r.amt)}</b> · ${esc(r.name)}<div class="mut">${esc(r.method||'')} ${esc(r.note||'')} · ${dm(r.date)}${r.paidToName?' · '+L('to','→')+' '+esc(r.paidToName):''}${r.purpose?' · '+esc(r.purpose):''}</div>${dec?`<div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rdec" data-v="${r.id}">${L('Reject','বাতিল')}</button></div>`:`<span class="bd w">${L('Waiting','অপেক্ষায়')}</span>`}</div>`;
 
-      const rc=(r,dec)=>`<div class="card"><b>${fmt(r.amt)}</b> · ${esc(r.name)}<div class="mut">${esc(r.method||'')} ${esc(r.note||'')} · ${dm(r.date)}</div>${dec?`<div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rdec" data-v="${r.id}">${L('Reject','বাতিল')}</button></div>`:`<span class="bd w">${L('Waiting','অপেক্ষায়')}</span>`}</div>`;
-
-      const mth=`<select id="pm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>`;
-      const form=mg
-        ?`<div class="card"><b style="font-size:14px">${dp?L('Add deposit','জমা যোগ')+': ':'':''}${L('Add bazar','বাজার যোগ')}</b>`.replace('Add bazar','Add bazar')
-        :'';
-      // Proper form building
       let formHtml='';
       if(mg){
-        formHtml=`<div class="card"><b style="font-size:14px">${dp?L('Add deposit','জমা যোগ'):L('Add bazar','বাজার যোগ')}</b><div class="mut">${L('For another member, approval needed.','অন্য সদস্যের জন্য হলে অনুমোদন লাগবে।')}</div><label style="display:block;margin-top:8px">${L('Amount','টাকা')}</label><input id="ma" inputmode="decimal" placeholder="0"><label>${dp?L('Member','সদস্য'):L('Bought by','কে কিনেছে')}</label><select id="mu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>${dp?`<label>${L('Method','মাধ্যম')}</label><select id="mm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>`:''}<label>${L('Note','নোট')}</label><input id="mo" maxlength="60" placeholder="${dp?'Optional':'e.g. Rice, fish'}"><label>${L('Date','তারিখ')}</label><input type="date" id="md" value="${td()}" min="${S.mk}-01" max="${S.mk}-31"><div class="err" id="err"></div><button class="a" data-a="addm">${L('Add','যোগ')}</button></div>`;
+        formHtml=`<div class="card"><b style="font-size:14px">${dp?L('Add deposit','জমা যোগ'):L('Add bazar','বাজার যোগ')}</b><div class="mut">${L('For another member, approval needed.','অন্য সদস্যের জন্য অনুমোদন লাগবে।')}</div>
+          <label style="display:block;margin-top:8px">${L('Amount','টাকা')}</label><input id="ma" inputmode="decimal" placeholder="0">
+          <label>${dp?L('Member','সদস্য'):L('Bought by','কে কিনেছে')}</label><select id="mu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+          ${dp?`<label>${L('Paid to (received by)','কার কাছ থেকে')}</label><select id="mpt">${appr.map(x=>`<option value="${x.id}" ${x.id===u?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+          <label>${L('Purpose','উদ্দেশ্য')}</label><select id="mpp"><option value="advance">${L('Advance','অগ্রিম')}</option><option value="meal">${L('Meal payment','মিলের টাকা')}</option><option value="bazar">${L('Bazar fund','বাজারের ফান্ড')}</option></select>
+          <label>${L('Method','মাধ্যম')}</label><select id="mm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>`:''}
+          <label>${L('Note','নোট')}</label><input id="mo" maxlength="60" placeholder="${dp?'Optional':'e.g. Rice, fish'}">
+          <label>${L('Date','তারিখ')}</label><input type="date" id="md" value="${td()}" min="${S.mk}-01" max="${S.mk}-31">
+          <div class="err" id="err"></div><button class="a" data-a="addm">${L('Add','যোগ')}</button></div>`;
       }else{
-        formHtml=`<div class="card"><b style="font-size:14px">${dp?L('I paid money','আমি টাকা দিয়েছি'):L('I bought bazar','আমি বাজার করেছি')}</b><div class="mut">${L('Manager approves before it is added.','ম্যানেজার অনুমোদন দিলে তবেই যোগ হবে।')}</div><label style="display:block;margin-top:8px">${L('Amount','টাকা')}</label><input id="pa" inputmode="decimal" placeholder="0">${dp?`<label>${L('Method','মাধ্যম')}</label>${mth}`:''}<label>${dp?L('Note','নোট'):L('Items bought','কেনা জিনিস')}</label><input id="pn" maxlength="60"><label>${L('Date','তারিখ')}</label><input type="date" id="pdt" value="${td()}" min="${S.mk}-01" max="${S.mk}-31"><div class="err" id="err"></div><button data-a="mreq">${L('Send to manager','ম্যানেজারকে পাঠান')}</button></div>`;
+        formHtml=`<div class="card"><b style="font-size:14px">${dp?L('I paid money','আমি টাকা দিয়েছি'):L('I bought bazar','আমি বাজার করেছি')}</b><div class="mut">${L('Manager approves before it is added.','ম্যানেজার অনুমোদন দিলে যোগ হবে।')}</div>
+          ${S.payAccs.length?`<div style="margin-top:10px;padding:10px;background:var(--tint);border-radius:12px;font-size:12px"><b>${L('Pay to accounts','পেমেন্ট অ্যাকাউন্ট')}</b><div style="margin-top:4px">${S.payAccs.map(p=>`<div style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||p.accountNumber||'')}">${esc(p.type)}: <b>${esc(p.number||p.accountNumber||'')}</b></div>`).join('')}</div></div>`:''}
+          <label style="display:block;margin-top:8px">${L('Amount','টাকা')}</label><input id="pa" inputmode="decimal" placeholder="0">
+          ${dp?`<label>${L('Paid to','কার কাছ থেকে')}</label><select id="ppt">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+          <label>${L('Purpose','উদ্দেশ্য')}</label><select id="ppp"><option value="advance">${L('Advance','অগ্রিম')}</option><option value="meal">${L('Meal payment','মিলের টাকা')}</option><option value="bazar">${L('Bazar fund','বাজারের ফান্ড')}</option></select>
+          <label>${L('Method','মাধ্যম')}</label><select id="pm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>`:''}
+          <label>${dp?L('Note','নোট'):L('Items bought','কেনা জিনিস')}</label><input id="pn" maxlength="60">
+          <label>${L('Date','তারিখ')}</label><input type="date" id="pdt" value="${td()}" min="${S.mk}-01" max="${S.mk}-31">
+          <div class="err" id="err"></div><button data-a="mreq">${L('Send to manager','ম্যানেজারকে পাঠান')}</button></div>`;
       }
 
-      body=`<div class="seg"><button class="${k==='bazar'?'on':''}" data-a="mon" data-v="bazar">${L('Bazar','বাজার')}</button><button class="${dp?'on':''}" data-a="mon" data-v="dp">${L('Deposit','জমা')}</button><button class="${hist?'on':''}" data-a="mon" data-v="hist">${L('History','হিসাব')}</button></div>
-
+      body=`<div class="seg"><button class="${k==='bazar'?'on':''}" data-a="mon" data-v="bazar">${L('Bazar','বাজার')}</button><button class="${dp?'on':''}" data-a="mon" data-v="dp">${L('Deposit','জমা')}</button><button data-a="mon" data-v="pay">${L('Payment','পেমেন্ট')}</button><button data-a="mon" data-v="hist">${L('History','হিসাব')}</button></div>
       <div class="card bal" style="padding:14px">
-        <div class="row" style="align-items:flex-start;margin-bottom:8px">
-          <div>
-            <div class="bal-label">${dp?L('Total deposit','মোট জমা'):L('Total bazar','মোট বাজার')}</div>
-            <div class="bal-amount" style="font-size:24px">${fmt(tot)}</div>
-          </div>
-          <div style="flex:none;opacity:.85;font-size:11px;text-align:right">${allList.length}<br>${L('entries','এন্ট্রি')}</div>
-        </div>
+        <div class="row" style="align-items:flex-start;margin-bottom:8px"><div><div class="bal-label">${dp?L('Total deposit','মোট জমা'):L('Total bazar','মোট বাজার')}</div><div class="bal-amount" style="font-size:24px">${fmt(tot)}</div></div>
+        <div style="flex:none;opacity:.85;font-size:11px;text-align:right">${allList.length}<br>${L('entries','এন্ট্রি')}</div></div>
         ${sparkVals.length>1?`<div style="margin-top:6px">${sparkline(sparkVals,'rgba(255,255,255,.9)')}</div>`:''}
       </div>
-
-      ${!canSeeAll?`<div class="card nt" style="text-align:center"><div class="mut">${L('You can only see your own entries.','আপনি শুধু নিজের এন্ট্রি দেখবেন।')}</div>${S.rq.some(r=>r.type==='viewmoney')?`<span class="bd w" style="margin-top:8px;display:inline-block">${L('Waiting for manager','ম্যানেজারের অপেক্ষায়')}</span>`:`<button class="s" data-a="askmoney" style="margin-top:8px">${L('Apply to see all','সব দেখতে বলুন')}</button>`}</div>`:''}
-
+      ${!canSeeAll?`<div class="card nt" style="text-align:center"><div class="mut">${L('You see only your entries.','শুধু নিজের এন্ট্রি।')}</div>${S.rq.some(r=>r.type==='viewmoney')?`<span class="bd w" style="margin-top:8px;display:inline-block">${L('Waiting','অপেক্ষায়')}</span>`:`<button class="s" data-a="askmoney" style="margin-top:8px">${L('Apply to see all','সব দেখতে বলুন')}</button>`}</div>`:''}
       ${inbox.length?`${sec('bell',L('Pending requests','অপেক্ষমাণ অনুরোধ'))}${inbox.map(r=>rc(r,1)).join('')}`:''}
       ${formHtml}
       ${sent.length?`${sec('clock',L('Sent','পাঠানো'))}${sent.map(r=>rc(r,0)).join('')}`:''}
-
       ${sec('info',L('History','ইতিহাস'))}
-      ${list.length?list.map(x=>`<div class="card row"><div style="min-width:0"><b>${fmt(x.amt)}</b><div class="mut" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(dp?x.name+(x.method?' · '+x.method:''):(x.name?x.name+' · ':'')+(x.note||'—'))} · ${dm(x.date)}${x.reqId?' · ✓':''}</div></div>${mg&&!x.reqId?`<button class="d s" data-a="delm" data-c="${dp?'deposits':'bazar'}" data-v="${x.id}">${ic('trash','xs')}</button>`:mg&&x.reqId?`<span class="bd g">${L('Approved','অনুমোদিত')}</span>`:''}</div>`).join(''):`<div class="card mut" style="text-align:center;padding:24px">${L('Nothing added yet.','এখনও কিছু যোগ হয়নি।')}</div>`}`;
+      ${list.length?list.map(x=>`<div class="card row"><div style="min-width:0"><b>${fmt(x.amt)}</b><div class="mut" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(dp?x.name+(x.method?' · '+x.method:''):(x.name?x.name+' · ':'')+(x.note||'—'))} · ${dm(x.date)}${x.txId?' · '+x.txId:''}${x.paidToName?' · '+L('to','→')+' '+esc(x.paidToName):''}${x.purpose?' · '+esc(x.purpose):''}</div></div>${mg&&!x.reqId?`<button class="d s" data-a="delm" data-c="${dp?'deposits':'bazar'}" data-v="${x.id}">${ic('trash','xs')}</button>`:mg&&x.reqId?`<span class="bd g">✓</span>`:''}</div>`).join(''):`<div class="card mut" style="text-align:center;padding:24px">${L('Nothing yet','এখনও কিছু নেই')}</div>`}`;
     }
   }
-  else if(S.tab==='board'){
-    body=boardUI(c,mg,u,appr);
-  }
+  else if(S.tab==='board'){body=boardUI(c,mg,u,appr)}
   else if(S.tab==='more'){
-    body=`<div class="card tap row" data-a="tab" data-v="members"><div style="display:flex;align-items:center;gap:8px"><b>${L('Members','সদস্য')}</b></div><span class="mut">${appr.length} ${ic('chev','xs')}</span></div>
-    <div class="card tap row" data-a="tab" data-v="settings"><div style="display:flex;align-items:center;gap:8px"><b>${L('Settings','সেটিংস')}</b></div><span class="mut">${ic('chev','xs')}</span></div>
-    <button class="s" data-a="rep" data-u="${u}" style="width:100%;margin-top:4px">${ic('dl','xs')} ${L('My report (PDF)','আমার রিপোর্ট (PDF)')}</button>
-    <button class="s" data-a="install" style="width:100%;margin-top:8px">${L('Install app','অ্যাপ ইনস্টল')}</button>
-    <div class="card mut" style="margin-top:12px"><b>${L('Two accounts in one browser','এক ব্রাউজারে দুই আইডি')}</b><div style="margin-top:4px">${L('Open in a new tab:','নতুন ট্যাবে খুলুন:')}<br><b style="word-break:break-all;color:var(--t)">${esc(location.origin+location.pathname+'?s=1')}</b></div></div>`;
+    body=`<div class="card tap row" data-a="tab" data-v="members"><b>${L('Members','সদস্য')}</b><span class="mut">${appr.length} ${ic('chev','xs')}</span></div>
+    <div class="card tap row" data-a="tab" data-v="settings"><b>${L('Settings','সেটিংস')}</b><span class="mut">${ic('chev','xs')}</span></div>
+    <button class="s" data-a="rep" data-u="${u}" style="width:100%;margin-top:4px">${ic('dl','xs')} ${L('My report (PDF)','রিপোর্ট')}</button>
+    <button class="s" data-a="install" style="width:100%;margin-top:8px">${L('Install app','ইনস্টল')}</button>
+    <div class="card mut" style="margin-top:12px"><b>${L('Two accounts in one browser','এক ব্রাউজারে দুই আইডি')}</b><div style="margin-top:4px">${L('Open new tab:','নতুন ট্যাবে:')}<br><b style="word-break:break-all;color:var(--t)">${esc(location.origin+location.pathname+'?s=1')}</b></div></div>`;
   }
   else if(S.tab==='members'){
     const main=S.mess?.createdBy;
-    body=(mg?`<div class="card" style="background:linear-gradient(135deg,var(--tint),transparent);border:1.5px dashed var(--p)"><div class="row"><div><b style="font-size:14px">${L('Add member','সদস্য যোগ করুন')}</b><div class="mut">${L('Create login directly','সরাসরি লগইন তৈরি')}</div></div><button class="s" data-a="addmemdlg">${ic('plus','xs')} ${L('Add','যোগ')}</button></div></div>`:'')+
-    (mg?`<div class="card"><label>${L('Mess Code','মেস কোড')}</label><div class="row"><div class="big" style="font-size:20px;letter-spacing:.08em">${esc(code)}</div><div class="row" style="gap:6px"><button class="s" data-a="copy">${ic('copy','xs')}</button><button class="s" data-a="wa">WhatsApp</button></div></div></div>`:'')+
-    (mg&&pend.length?`${sec('bell',L('Pending requests','অপেক্ষমাণ অনুরোধ'))}`+pend.map(x=>`<div class="card"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div><b>${esc(x.name)}</b><div class="mut">${esc(x.phone)}</div></div></div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rej" data-v="${x.id}">${L('Reject','বাতিল')}</button></div></div>`).join(''):'')+
+    body=(mg?`<div class="card" style="background:linear-gradient(135deg,var(--tint),transparent);border:1.5px dashed var(--p)"><div class="row"><div><b style="font-size:14px">${L('Add member','সদস্য যোগ')}</b><div class="mut">${L('Create login directly','সরাসরি লগইন')}</div></div><button class="s" data-a="addmemdlg">${ic('plus','xs')} ${L('Add','যোগ')}</button></div></div>`:'')+
+    (mg?`<div class="card"><label>${L('Mess Code','মেস কোড')}</label><div class="row"><div class="big" style="font-size:20px;letter-spacing:.08em">${esc(code)}</div><div class="row" style="gap:6px"><button class="s" data-a="copyText" data-v="${esc(code)}">${ic('copy','xs')}</button><button class="s" data-a="wa">WA</button></div></div></div>`:'')+
+    (mg&&pend.length?`${sec('bell',L('Pending requests','অনুরোধ'))}`+pend.map(x=>`<div class="card"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div><b>${esc(x.name)}</b><div class="mut">${esc(x.phone)}</div></div></div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rej" data-v="${x.id}">${L('Reject','বাতিল')}</button></div></div>`).join(''):'')+
     `${sec('users',L('Members','সদস্য')+' ('+appr.length+')')}`+
-    S.members.filter(x=>x.status!=='pending').map(x=>`<div class="card"><div class="row"><div class="row" style="justify-content:flex-start;min-width:0"><div class="av">${ini(x.name)}</div><div style="min-width:0"><b>${esc(x.name)}</b>${mg?`<div class="mut">${esc(x.phone)}</div>`:''}</div></div><span class="bd ${x.status==='suspended'?'r':x.id===main?'g':''}">${x.id===main?'Main Manager':x.role==='manager'?'Manager':x.status==='suspended'?'Suspended':'Member'}</span></div>
-    ${mg&&x.status==='approved'?`<div class="row" style="margin-top:10px"><label>${L('Opening balance','পূর্বের জের')}: <b>${fmt(x.open||0)}</b></label><input id="ob_${x.id}" inputmode="decimal" placeholder="${L('New','নতুন')}" style="width:90px;margin:0;padding:8px"><button class="s" data-a="ob" data-v="${x.id}">${L('Ask','চান')}</button></div>`:''}
-    ${mg&&x.id!==main?`<div class="sw"><button class="s" data-a="role" data-v="${x.id}">${x.role==='manager'?L('Member','সদস্য'):L('Manager','ম্যানেজার')}</button><button class="s" data-a="susp" data-v="${x.id}">${x.status==='suspended'?L('Activate','চালু'):L('Suspend','বন্ধ')}</button><button class="s" data-a="resetpw" data-v="${x.id}">${L('Reset pw','পাসওয়ার্ড')}</button><button class="d s" data-a="rm" data-v="${x.id}">${L('Remove','সরান')}</button></div>`:''}</div>`).join('');
+    S.members.filter(x=>x.status!=='pending').map(x=>`<div class="card"><div class="row"><div class="row" style="justify-content:flex-start;min-width:0"><div class="av">${ini(x.name)}</div><div style="min-width:0"><b>${esc(x.name)}</b><div class="mut">${esc(x.phone||L('No phone','নম্বর নেই'))}</div></div></div><span class="bd ${x.status==='suspended'?'r':x.id===main?'g':''}">${x.id===main?'Manager':x.role==='manager'?'Manager':x.status==='suspended'?'Suspended':'Member'}</span></div>
+    <div class="row" style="margin-top:10px;gap:8px"><button class="phone-link" data-a="phoneOpt" data-n="${esc(x.name)}" data-p="${esc(x.phone||'')}" style="flex:0 0 auto">${ic('phone','xs')} ${esc(x.phone||'—')}</button></div>
+    ${mg&&x.status==='approved'?`<div class="row" style="margin-top:10px"><label>${L('Opening','পূর্বের জের')}: <b>${fmt(x.open||0)}</b></label><input id="ob_${x.id}" inputmode="decimal" placeholder="${L('New','নতুন')}" style="width:90px;margin:0;padding:8px"><button class="s" data-a="ob" data-v="${x.id}">${L('Ask','চান')}</button></div>`:''}
+    ${mg&&x.id!==main?`<div class="sw"><button class="s" data-a="role" data-v="${x.id}">${x.role==='manager'?L('Member','সদস্য'):L('Manager','ম্যানেজার')}</button><button class="s" data-a="susp" data-v="${x.id}">${x.status==='suspended'?L('Activate','চালু'):L('Suspend','বন্ধ')}</button><button class="s" data-a="resetpw" data-v="${x.id}">${L('Reset pw','পাসওয়ার্ড')}</button><button class="d s" data-a="rm" data-v="${x.id}">${L('Remove','সরান')}</button></div>`:''}</div>`).join('')+
+    staffCard(mg);
   }
   else{
     body=`<div class="card row" style="justify-content:flex-start"><div class="av">${ini(S.me?.name)}</div><div style="flex:1;min-width:0"><b>${esc(S.me?.name||'')}</b><div class="mut">${esc(S.me?.username||'')} · ${esc(S.me?.phone||'')}</div></div></div>
     <div class="card"><button class="o" data-a="chpw">${L('Change my password','পাসওয়ার্ড বদলান')}</button></div>
-    ${mg?`<div class="card"><label class="row" style="color:var(--t);font-size:14px;font-weight:500"><span>${L('Let people find by name','নামে খুঁজে পাওয়া')}<small>${L('Off = join by code only.','বন্ধ = কোড দিয়ে')}</small></span><input type="checkbox" class="tg" id="sr" data-a="srch" ${S.mess?.searchable!==false?'checked':''}></label></div>`:''}
+    ${themeCard()}
+    ${mg?`<div class="card"><label class="row" style="color:var(--t);font-size:14px;font-weight:500"><span>${L('Find by name','নামে খুঁজে পাওয়া')}<small>${L('Off = code only','বন্ধ = শুধু কোড')}</small></span><input type="checkbox" class="tg" id="sr" data-a="srch" ${S.mess?.searchable!==false?'checked':''}></label></div>`:''}
+    ${mg?payAccsCard():''}
     ${mg?cfgCard():''}
-    ${mg?`<div class="card" style="border:1.5px solid var(--r)"><b style="font-size:14px;color:var(--r)">${L('Close mess session','মেস বন্ধ করুন')}</b><div class="mut" style="margin-top:4px">${L('Ends mess for everyone. Members download statements. After 7 days they need your approval.','সবার মেস শেষ। সদস্যরা হিসাব নামাবে। ৭ দিন পর দেখতে অনুমতি লাগবে।')}</div>
-      <label class="row" style="margin:10px 0;color:var(--t);font-size:14px;font-weight:500"><span>${L('Make download mandatory','ডাউনলোড বাধ্যতামূলক')}</span><input type="checkbox" class="tg" id="cf" ${S.mess?.closeForce?'checked':''}></label>
+    ${mg?`<div class="card" style="border:1.5px solid var(--r)"><b style="font-size:14px;color:var(--r)">${ic('lock','sm')} ${L('Close mess session','মেস বন্ধ')}</b><div class="mut" style="margin-top:4px">${L('Ends mess for everyone. 7-day grace, then approval needed.','সবার মেস শেষ। ৭ দিন grace, তারপর অনুমতি।')}</div>
+      <label class="row" style="margin:10px 0;color:var(--t);font-size:14px;font-weight:500"><span>${L('Download mandatory','ডাউনলোড বাধ্যতামূলক')}</span><input type="checkbox" class="tg" id="cf" ${S.mess?.closeForce?'checked':''}></label>
       <button class="d" data-a="closemess">${L('Close mess now','এখনই বন্ধ করুন')}</button></div>`:''}
     <button class="o" data-a="go" data-v="home" style="margin-bottom:12px">${L('My Messes','আমার মেসগুলো')}</button>
-    ${mg&&S.mess&&S.mess.createdBy===S.me.uid&&S.members.length===1?`<div class="card"><button class="d" data-a="delmess">${L('Delete this mess','মেস মুছুন')}</button><div class="mut" style="margin-top:8px">${L('Only when you are the only member.','শুধু আপনি একাই থাকলে।')}</div></div>`:''}
+    ${mg&&S.mess&&S.mess.createdBy===S.me.uid&&S.members.length===1?`<div class="card"><button class="d" data-a="delmess">${L('Delete this mess','মেস মুছুন')}</button></div>`:''}
     <button class="d" data-a="logout">${L('Logout','লগআউট')}</button>`;
   }
 
   const tb=(k,i,l,cn)=>{const on=k==='more'?['more','members','settings'].includes(S.tab):S.tab===k;return `<button class="${cn?'cn ':''}${on?'on':''}" data-a="tab" data-v="${k}">${ic(i,cn?'':'sm')}${cn?'':`<span>${l}</span>`}</button>`};
   const home=S.tab==='home';
-  // Header shows user NAME not role
   const userName=S.me?.name||'';
   return `${hd(esc(m.messName),new Date().toLocaleString('en',{month:'long',year:'numeric'})+' · '+esc(userName),ini(m.messName),home,bell)}<div class="pad${home?' up':''}">${body}</div>
   <div class="tabs">${tb('home','home',L('Home','হোম'))}${tb('money','bal',L('Money','টাকা'))}${tb('meals','meal','',1)}${tb('board','chat',L('Messages','বার্তা'))}${tb('more','menu',L('More','আরও'))}</div>`;
@@ -1008,23 +1134,20 @@ function vMess(){
 
 /* RENDER */
 function render(){
-  const v={boot:()=>`<div class="boot"><div class="logo">M</div><div class="boot-title">MessMate</div><div class="boot-dots"><span></span><span></span><span></span></div><div class="boot-sub">মেসের হিসাব, সহজ ভাবে</div></div>`,auth:vAuth,home:vHome,create:vCreate,join:vJoin,mess:vMess}[S.view];
+  const v={boot:()=>`<div class="boot"><div class="logo">M</div><div class="boot-title">MessMate</div><div class="boot-dots"><span></span><span></span><span></span></div><div class="boot-sub">লোড হচ্ছে…</div></div>`,auth:vAuth,home:vHome,create:vCreate,join:vJoin,mess:vMess}[S.view];
   const keep={};A.querySelectorAll('input[id],select[id],textarea[id]').forEach(i=>keep[i.id]=i.value);const fi=document.activeElement?.id;
   A.innerHTML=v();
   for(const k in keep){const e=$('#'+k);if(e&&e.type!=='checkbox'&&keep[k]&&(e.tagName==='SELECT'||e.tagName==='TEXTAREA'||!e.value))e.value=keep[k]}
   if(fi){const e=$('#'+fi);e&&e.focus&&e.focus()}
   if(S.view==='mess'){
     setTimeout(maybeShowPopups,60);
-    if(S.tab==='board'&&S.bsub==='msg'){
-      setTimeout(()=>{const cl=document.querySelector('.chat-list');if(cl)window.scrollTo({top:cl.scrollHeight+window.scrollY,behavior:'smooth'})},100);
-    }
+    if(S.tab==='board'&&S.bsub==='msg'){setTimeout(()=>{const cl=document.querySelector('.chat-list');if(cl)window.scrollTo({top:cl.scrollHeight+window.scrollY,behavior:'smooth'})},100)}
   }
 }
 
 const genCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='MESS-';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
 const busy=(b,on)=>{if(!b)return;b.disabled=on;if(on){b._h=b.innerHTML;b.textContent='Wait…'}else if(b._h)b.innerHTML=b._h};
 
-/* ACTIONS */
 const acts={
   mode:d=>{S.mode=d.v;render()},
   go:d=>{S.view=d.v;S.pick=null;render();scrollTo(0,0)},
@@ -1032,8 +1155,8 @@ const acts={
   tab:d=>{S.tab=d.v;if(d.v!=='notif')S.popDone=new Set();render();scrollTo(0,0)},
   notif:()=>{S.tab='notif';const nf=buildNotifs();setRead(nf.length?nf[0].time:Date.now());render();scrollTo(0,0)},
   dismissN:d=>{dismiss(d.v);render()},
-  dismissAll:()=>{buildNotifs().forEach(n=>dismiss(n.id));render();toast(L('Cleared','মুছে ফেলা'),'ok')},
-  logout:()=>ask(L('Logout?','লগআউট?'),L('You will need your password to log in again.','আবার লগইন করতে পাসওয়ার্ড লাগবে।'),L('Logout','লগআউট'),()=>signOut(auth)),
+  dismissAll:()=>{buildNotifs().forEach(n=>dismiss(n.id));render();toast(L('Cleared','মুছে'),'ok')},
+  logout:()=>ask(L('Logout?','লগআউট?'),L('You will need password again.','আবার পাসওয়ার্ড লাগবে।'),L('Logout','লগআউট'),()=>signOut(auth)),
   open:d=>enter(d.v),
   dno:closeDlg,
   dok:()=>{const f=S.dlg?.cb;closeDlg();f&&f()},
@@ -1041,10 +1164,10 @@ const acts={
 
   async auth(d,b){
     const un=val('un').toLowerCase().replace(/\s+/g,''),pw=$('#pw').value,reg=S.mode==='reg',name=val('name'),phone=val('phone');
-    if(!/^[a-z0-9._]{3,20}$/.test(un))return msg(L('Username: 3-20 letters/numbers','ইউজারনেম ৩-২০ অক্ষর'));
-    if(pw.length<6)return msg(L('Password: min 6 chars','পাসওয়ার্ড কমপক্ষে ৬'));
-    if(reg&&name.length<2)return msg(L('Enter name','নাম দিন'));
-    if(reg&&!okPhone(phone))return msg(L('Valid 11-digit mobile','সঠিক মোবাইল'));
+    if(!/^[a-z0-9._]{3,20}$/.test(un))return msg('Username: 3-20 letters/numbers');
+    if(pw.length<6)return msg('Password: min 6 chars');
+    if(reg&&name.length<2)return msg('Enter name');
+    if(reg&&!okPhone(phone))return msg('Valid 11-digit mobile');
     busy(b,true);msg('');
     try{
       if(reg){const c=await createUserWithEmailAndPassword(auth,mail(un),pw);await setDoc(doc(db,'users',c.user.uid),{name,phone,username:un,createdAt:serverTimestamp()})}
@@ -1053,8 +1176,8 @@ const acts={
   },
 
   async create(d,b){
-    const n=val('mn');if(n.length<2)return msg(L('Enter mess name','মেসের নাম'));
-    if(S.ms.some(x=>x.role==='manager'&&String(x.messName).trim().toLowerCase()===n.toLowerCase()))return msg(L('You already have this','আপনার আছে'));
+    const n=val('mn');if(n.length<2)return msg('Enter mess name');
+    if(S.ms.some(x=>x.role==='manager'&&String(x.messName).trim().toLowerCase()===n.toLowerCase()))return msg('You already have this');
     busy(b,true);msg('');const u=S.me.uid;
     for(let i=0;i<6;i++){
       const id=doc(collection(db,'messes')).id,code=genCode(),bt=writeBatch(db);
@@ -1070,14 +1193,14 @@ const acts={
 
   async join(d,b){
     const code=val('mc').toUpperCase();
-    if(!S.pick&&!/^MESS-[A-Z0-9]{4}$/.test(code))return msg(L('Pick or enter code','তালিকা বা কোড'));
+    if(!S.pick&&!/^MESS-[A-Z0-9]{4}$/.test(code))return msg('Pick or enter code');
     busy(b,true);msg('');
     try{
       let messId,name;
       if(S.pick){messId=S.pick.messId;name=S.pick.name}
-      else{const s=await getDoc(doc(db,'codes',code));if(!s.exists()){msg(L('No mess','মেস নেই'));busy(b,false);return}({messId,name}=s.data())}
+      else{const s=await getDoc(doc(db,'codes',code));if(!s.exists()){msg('No mess with this code');busy(b,false);return}({messId,name}=s.data())}
       const u=S.me.uid;
-      if(S.ms.some(x=>x.id===messId)){msg(L('Already joined','আগেই যুক্ত'));busy(b,false);return}
+      if(S.ms.some(x=>x.id===messId)){msg('Already joined');busy(b,false);return}
       const bt=writeBatch(db);
       bt.set(doc(db,'messes',messId,'members',u),{uid:u,name:S.me.name,phone:S.me.phone,role:'member',status:'pending',joinedAt:serverTimestamp()});
       bt.set(doc(db,'users',u,'memberships',messId),{messName:name,role:'member',status:'pending'});
@@ -1092,86 +1215,79 @@ const acts={
 
   async moffreq(d){
     const x=S.members.find(y=>y.id===d.u);if(!x)return;
-    if(S.rq.some(r=>r.type==='mealoff'&&r.uid===d.u&&r.date===d.t&&r.k===d.k))return toast(L('Already requested','আগেই অনুরোধ'),'err');
-    const ok=await newReq({type:'mealoff',byRole:'member',uid:d.u,name:x.name,date:d.t,k:d.k});
-    if(ok)toast(L('Requested. Manager will approve.','অনুরোধ পাঠানো।'),'ok');
+    if(S.rq.some(r=>r.type==='mealoff'&&r.uid===d.u&&r.date===d.t&&r.k===d.k))return toast('Already requested','err');
+    if(await newReq({type:'mealoff',byRole:'member',uid:d.u,name:x.name,date:d.t,k:d.k}))toast('Requested','ok');
   },
 
   async mealoff(d,b){
     const fd=val('ofd'),fm=val('ofm'),tdd=val('otd'),tm2=val('otm');
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(fd)||!/^\d{4}-\d{2}-\d{2}$/.test(tdd))return toast(L('Pick valid dates','সঠিক তারিখ'),'err');
-    if(mkey(fd,fm)>mkey(tdd,tm2))return toast(L('End before start','শেষ শুরুর আগে'),'err');
-    const today=td();
-    if(fd<today)return toast(L('Cannot turn off past','আগের মিল নয়'),'err');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(fd)||!/^\d{4}-\d{2}-\d{2}$/.test(tdd))return toast('Pick valid dates','err');
+    if(mkey(fd,fm)>mkey(tdd,tm2))return toast('End before start','err');
+    const today=td();if(fd<today)return toast('Cannot turn off past','err');
     const range=rangeMeals(fd,fm,tdd,tm2);
-    busy(b,true);
-    const u=S.me.uid,bt=writeBatch(db);
-    let off=0,req=0,skip=0,dup=0;
+    busy(b,true);const u=S.me.uid,bt=writeBatch(db);let off=0,req=0,skip=0,dup=0;
     for(const {date,meal} of range){
       if(date<today){skip++;continue}
-      const ed=canEdit(u,date,meal);
-      if(ed){
-        const o=cur(u,date);
-        if(o[meal]===0){skip++;continue}
-        bt.set(doc(db,'messes',S.cur,'meals',date+'_'+u),{uid:u,date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:S.me.name,[meal]:0});
-        off++;
-      }else{
-        if(S.rq.some(r=>r.type==='mealoff'&&r.uid===u&&r.date===date&&r.k===meal)){dup++;continue}
-        const rr=doc(collection(db,'messes',S.cur,'reqs'));
-        bt.set(rr,{type:'mealoff',byRole:'member',uid:u,name:S.me.name,date,k:meal,by:S.me.name,byUid:u,status:'pending',at:serverTimestamp()});
-        req++;
-      }
+      if(canEdit(u,date,meal)){const o=cur(u,date);if(o[meal]===0){skip++;continue}bt.set(doc(db,'messes',S.cur,'meals',date+'_'+u),{uid:u,date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:S.me.name,[meal]:0});off++}
+      else{if(S.rq.some(r=>r.type==='mealoff'&&r.uid===u&&r.date===date&&r.k===meal)){dup++;continue}const rr=doc(collection(db,'messes',S.cur,'reqs'));bt.set(rr,{type:'mealoff',byRole:'member',uid:u,name:S.me.name,date,k:meal,by:S.me.name,byUid:u,status:'pending',at:serverTimestamp()});req++}
     }
     try{await bt.commit()}catch(e){busy(b,false);return toast(errText(e),'err')}
     busy(b,false);
-    toast(`${off} off · ${req} requested${skip?` · ${skip} skipped`:''}${dup?` · ${dup} dup`:''}`,'ok');
+    toast(`${off} off · ${req} req${skip?' · '+skip+' skip':''}`,'ok');
   },
 
   async addm(d,b){
     const k=S.mon,dp=k==='dp',amt=r2(parseFloat(val('ma'))),dt=val('md')||td(),note=val('mo').slice(0,60),x=S.members.find(y=>y.id===val('mu'));
-    if(!(amt>0&&amt<10000000))return msg(L('Valid amount','সঠিক অঙ্ক'));
-    if(dt.slice(0,7)!==S.mk)return msg(L('Date in this month','এই মাসের তারিখ'));
-    if(!x)return msg(L('Choose member','সদস্য বেছে নিন'));
+    if(!(amt>0&&amt<10000000))return msg('Valid amount');
+    if(dt.slice(0,7)!==S.mk)return msg('Date in this month');
+    if(!x)return msg('Choose member');
     busy(b,true);msg('');
     const clr=()=>['ma','mo'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});
+    const paidTo=dp?val('mpt'):null,paidToName=dp?(S.members.find(y=>y.id===paidTo)?.name||''):'';
+    const purpose=dp?val('mpp'):null;
     if(x.id!==S.me.uid){
-      const o={type:dp?'mpay':'mbaz',byRole:'manager',uid:x.id,name:x.name,amt,date:dt,note};if(dp)o.method=val('mm')||'Cash';
-      const ok=await newReq(o);busy(b,false);if(ok){clr();toast(L('Sent for approval','অনুমোদনের জন্য পাঠানো'),'ok')}return;
+      const o={type:dp?'mpay':'mbaz',byRole:'manager',uid:x.id,name:x.name,amt,date:dt,note};
+      if(dp){o.method=val('mm')||'Cash';o.paidTo=paidTo;o.paidToName=paidToName;o.purpose=purpose}
+      const ok=await newReq(o);busy(b,false);if(ok){clr();toast('Sent for approval','ok')}return;
     }
-    const o={amt,date:dt,note,by:S.me.name,at:serverTimestamp(),uid:x.id,name:x.name};if(dp)o.method=val('mm')||'Cash';
-    try{await addDoc(collection(db,'messes',S.cur,dp?'deposits':'bazar'),o);busy(b,false);clr();toast(L('Added','যোগ হয়েছে'),'ok')}
-    catch(e){msg(errText(e));busy(b,false)}
+    const txId=genTxId();
+    const o={amt,date:dt,note,by:S.me.name,at:serverTimestamp(),uid:x.id,name:x.name,txId};
+    if(dp){o.method=val('mm')||'Cash';o.paidTo=paidTo;o.paidToName=paidToName;o.purpose=purpose}
+    try{
+      const bt=writeBatch(db);
+      bt.set(doc(collection(db,'messes',S.cur,dp?'deposits':'bazar')),o);
+      bt.set(doc(db,'messes',S.cur,'tx',txId),{type:dp?'deposit':'bazar',amt,fromUid:x.id,fromName:x.name,toUid:paidTo,toName:paidToName,date:dt,purpose,method:dp?o.method:null,approvedAt:serverTimestamp(),approvedBy:S.me.name});
+      await bt.commit();
+      busy(b,false);clr();toast(`Added ✓ ${txId}`,'ok');
+    }catch(e){msg(errText(e));busy(b,false)}
   },
 
   async mreq(d,b){
     const dp=S.mon==='dp';
     const amt=r2(parseFloat(val('pa')));
     const dt=val('pdt')||td();
-    if(!(amt>0&&amt<10000000))return msg(L('Valid amount','সঠিক অঙ্ক'));
-    if(dt.slice(0,7)!==S.mk)return msg(L('Date in this month','এই মাসের তারিখ'));
+    if(!(amt>0&&amt<10000000))return msg('Valid amount');
+    if(dt.slice(0,7)!==S.mk)return msg('Date in this month');
     busy(b,true);msg('');
     const o={type:dp?'pay':'baz',byRole:'member',uid:S.me.uid,name:S.me.name,amt,date:dt,note:val('pn').slice(0,60)};
-    if(dp)o.method=val('pm')||'Cash';
+    if(dp){o.method=val('pm')||'Cash';const pt=val('ppt');o.paidTo=pt;o.paidToName=S.members.find(y=>y.id===pt)?.name||'';o.purpose=val('ppp')}
     const ok=await newReq(o);
     busy(b,false);
-    if(ok){
-      ['pa','pn'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});
-      toast(L('Sent to manager','ম্যানেজারকে পাঠানো'),'ok');
-    }
+    if(ok){['pa','pn'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('Sent to manager','ok')}
   },
 
-  delm:d=>ask(L('Delete?','মুছবেন?'),L('Totals will update.','মোট বদলাবে।'),L('Delete','মুছুন'),async()=>{try{await deleteDoc(doc(db,'messes',S.cur,d.c,d.v));toast(L('Deleted','মুছে'),'ok')}catch(e){toast(errText(e),'err')}},1),
-  async appr(d){await setStatus(d.v,{status:'approved'});toast(L('Approved','অনুমোদিত'),'ok')},
+  delm:d=>ask('Delete?','Totals will update.','Delete',async()=>{try{await deleteDoc(doc(db,'messes',S.cur,d.c,d.v));toast('Deleted','ok')}catch(e){toast(errText(e),'err')}},1),
+  async appr(d){await setStatus(d.v,{status:'approved'});toast('Approved','ok')},
   async susp(d){const x=S.members.find(y=>y.id===d.v);await setStatus(d.v,{status:x.status==='suspended'?'approved':'suspended'})},
   async role(d){const x=S.members.find(y=>y.id===d.v);await setStatus(d.v,{role:x.role==='manager'?'member':'manager'})},
-  async rej(d){await removeMember(d.v);toast(L('Rejected','বাতিল'),'ok')},
-  rm:d=>ask(L('Remove member?','সদস্য সরাবেন?'),L('They will lose access.','অ্যাক্সেস হারাবেন।'),L('Remove','সরান'),()=>removeMember(d.v),1),
+  async rej(d){await removeMember(d.v);toast('Rejected','ok')},
+  rm:d=>ask('Remove member?','They will lose access.','Remove',()=>removeMember(d.v),1),
 
   async srch(){const on=$('#sr').checked,bt=writeBatch(db),n=S.mess.name;bt.set(doc(db,'messes',S.cur),{searchable:on},{merge:true});if(on)bt.set(doc(db,'directory',S.cur),{name:n,nameLower:n.toLowerCase(),mgr:S.me.name});else bt.delete(doc(db,'directory',S.cur));try{await bt.commit()}catch(e){toast(errText(e),'err');$('#sr').checked=!on}},
 
   delmess(){
     if(S.members.length!==1)return;
-    ask(L('Delete this mess?','মেস মুছবেন?'),L('Cannot be undone.','ফেরানো যাবে না।'),L('Delete','মুছুন'),async()=>{
+    ask('Delete this mess?','Cannot be undone.','Delete',async()=>{
       const u=S.me.uid,id=S.cur,bt=writeBatch(db);
       bt.delete(doc(db,'messes',id,'members',u));bt.delete(doc(db,'directory',id));
       if(S.mess?.code)bt.delete(doc(db,'codes',S.mess.code));
@@ -1183,7 +1299,7 @@ const acts={
   rep(d){
     const u=d.u||val('rpu')||S.me.uid;S.rp=u;
     const r=$('#rp');
-    r.innerHTML=`<div class="rbar np"><button data-a="rpp">${ic('dl','xs')} ${L('Download PDF','PDF নামান')}</button><button class="o" data-a="rpx">${L('Close','বন্ধ')}</button></div>`+repHtml(u);
+    r.innerHTML=`<div class="rbar np"><button data-a="rpp">${ic('dl','xs')} Download PDF</button><button class="o" data-a="rpx">Close</button></div>`+repHtml(u);
     r.style.display='block';r.scrollTop=0;
     if(S.mess?.status==='closed'&&S.me){setDoc(doc(db,'messes',S.cur,'members',S.me.uid),{downloaded:true},{merge:true}).catch(()=>{})}
   },
@@ -1194,7 +1310,7 @@ const acts={
       try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
       catch(e){toast('PDF library failed','err');setTimeout(()=>print(),300);return}
     }
-    toast(L('Creating PDF...','PDF তৈরি হচ্ছে...'),'');
+    toast('Creating PDF...','');
     const wrapper=document.createElement('div');
     wrapper.className='pdf-capture';
     wrapper.style.cssText='position:fixed;left:-9999px;top:0;width:794px;background:#fff;color:#1F1418;--t:#1F1418;--b:#e5e9ec;--m:#6b7c85;--bg:#fff;--c:#fff;--tint:#FFF1F3;--pd:#BE123C;--p:#E11D48;--ok:#0F9D6B;--r:#DC2626;--sh:none';
@@ -1202,14 +1318,8 @@ const acts={
     document.body.appendChild(wrapper);
     try{
       const el=wrapper.querySelector('.rw')||wrapper;
-      await window.html2pdf().set({
-        margin:[8,8,8,8],
-        filename:`MessMate_${(S.mess?.name||'statement').replace(/[^a-z0-9]/gi,'_')}_${S.mk}.pdf`,
-        image:{type:'jpeg',quality:0.95},
-        html2canvas:{scale:2,useCORS:true,backgroundColor:'#fff'},
-        jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
-      }).from(el).save();
-      toast(L('PDF downloaded','PDF ডাউনলোড'),'ok');
+      await window.html2pdf().set({margin:[8,8,8,8],filename:`MessMate_${(S.mess?.name||'statement').replace(/[^a-z0-9]/gi,'_')}_${S.mk}.pdf`,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(el).save();
+      toast('PDF downloaded','ok');
     }catch(e){toast('PDF failed: '+e.message,'err')}
     wrapper.remove();
   },
@@ -1218,136 +1328,232 @@ const acts={
 
   async savecfg(){
     const w=parseFloat(val('bfw')),st=val('st');
-    if(!(w>0&&w<=1))return toast(L('Weight: 0.1-1','ওজন ০.১-১'),'err');
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(st))return toast(L('Pick start date','শুরুর তারিখ'),'err');
+    if(!(w>0&&w<=1))return toast('Weight 0.1-1','err');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(st))return toast('Pick start date','err');
     const bills=[0,1,2,3,4].map(i=>({n:val('bn'+i).slice(0,30),a:Math.max(0,parseFloat(val('ba'+i))||0)})).filter(b=>b.n);
     const cut={b:val('cb')||CUT.b,l:val('cl')||CUT.l,d:val('cd')||CUT.d};
-    try{await setDoc(doc(db,'messes',S.cur),{bf:$('#bf').checked,bfw:w,cut,start:st,bills},{merge:true});toast(L('Saved','সংরক্ষিত'),'ok')}catch(e){toast(errText(e),'err')}
+    try{await setDoc(doc(db,'messes',S.cur),{bf:$('#bf').checked,bfw:w,cut,start:st,bills},{merge:true});toast('Saved','ok')}catch(e){toast(errText(e),'err')}
   },
 
   async greq(d,b){
     const dt=val('gd'),sh=val('gs2'),n=parseInt(val('gn')),mg=isMgr(),u=mg?val('gu'):S.me.uid,x=S.members.find(y=>y.id===u);
-    if(!x)return msg(L('Choose member','সদস্য বেছে নিন'));
-    if(!dt||dt<td()||dt.slice(0,7)!==S.mk)return msg(L('Today or later','আজ বা পরে'));
-    if(!['B','L','D'].includes(sh)||!(n>=1&&n<=20))return msg(L('1-20 guests','১-২০ অতিথি'));
+    if(!x)return msg('Choose member');
+    if(!dt||dt<td()||dt.slice(0,7)!==S.mk)return msg('Today or later');
+    if(!['B','L','D'].includes(sh)||!(n>=1&&n<=20))return msg('1-20 guests');
     busy(b,true);
-    try{await addDoc(collection(db,'messes',S.cur,'guests'),{uid:u,name:x.name,date:dt,shift:sh,count:n,status:'pending',byRole:mg?'manager':'member',by:S.me.name,at:serverTimestamp()});busy(b,false);msg('');toast(mg?L('Sent to member','সদস্যকে পাঠানো'):L('Sent to manager','ম্যানেজারকে পাঠানো'),'ok')}
+    try{await addDoc(collection(db,'messes',S.cur,'guests'),{uid:u,name:x.name,date:dt,shift:sh,count:n,status:'pending',byRole:mg?'manager':'member',by:S.me.name,at:serverTimestamp()});busy(b,false);msg('');toast('Sent','ok')}
     catch(e){msg(errText(e));busy(b,false)}
   },
-  async gdec(d){try{if(d.o){await setDoc(doc(db,'messes',S.cur,'guests',d.v),{status:'approved'},{merge:true});toast(L('Approved','অনুমোদিত'),'ok')}else{await deleteDoc(doc(db,'messes',S.cur,'guests',d.v));toast(L('Rejected','বাতিল'),'ok')}}catch(e){toast(errText(e),'err')}},
+  async gdec(d){try{if(d.o){await setDoc(doc(db,'messes',S.cur,'guests',d.v),{status:'approved'},{merge:true});toast('Approved','ok')}else{await deleteDoc(doc(db,'messes',S.cur,'guests',d.v));toast('Rejected','ok')}}catch(e){toast(errText(e),'err')}},
 
   async ob(d){
     const v=r2(parseFloat(val('ob_'+d.v))),x=S.members.find(y=>y.id===d.v);
-    if(isNaN(v)||!x)return toast(L('Enter amount','অঙ্ক'),'err');
-    if(await newReq({type:'open',byRole:'manager',uid:d.v,name:x.name,amt:v}))toast(L('Sent to member','সদস্যকে পাঠানো'),'ok');
+    if(isNaN(v)||!x)return toast('Enter amount','err');
+    if(await newReq({type:'open',byRole:'manager',uid:d.v,name:x.name,amt:v}))toast('Sent','ok');
   },
 
   async rdec(d){
     const r=S.rq.find(x=>x.id===d.v);if(!r)return;
     const bt=writeBatch(db),R=(...a)=>doc(db,'messes',S.cur,...a);
+    let txId=null;
     if(d.o){
       if(r.type==='meal'){const o=cur(r.uid,r.date);bt.set(R('meals',r.date+'_'+r.uid),{uid:r.uid,date:r.date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:r.by,[r.k]:r.v?1:0})}
       else if(r.type==='mealoff'){const o=cur(r.uid,r.date);bt.set(R('meals',r.date+'_'+r.uid),{uid:r.uid,date:r.date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:r.by,[r.k]:0})}
       else if(r.type==='open')bt.set(R('members',r.uid),{open:r.amt,openReq:r.id},{merge:true});
       else if(r.type==='viewmoney')bt.set(R('members',r.uid),{moneyView:true},{merge:true});
       else if(r.type==='viewreport')bt.set(R('members',r.uid),{reportOk:true},{merge:true});
-      else if(r.type==='pay'||r.type==='mpay')bt.set(doc(collection(db,'messes',S.cur,'deposits')),{amt:r.amt,date:r.date,note:r.note||'',method:r.method||'Cash',uid:r.uid,name:r.name,by:S.me.name,at:serverTimestamp(),reqId:r.id});
-      else if(r.type==='baz'||r.type==='mbaz')bt.set(doc(collection(db,'messes',S.cur,'bazar')),{amt:r.amt,date:r.date,note:r.note||'',uid:r.uid,name:r.name,by:S.me.name,at:serverTimestamp(),reqId:r.id});
+      else if(r.type==='pay'||r.type==='mpay'){
+        txId=genTxId();
+        const dep={amt:r.amt,date:r.date,note:r.note||'',method:r.method||'Cash',uid:r.uid,name:r.name,paidTo:r.paidTo||null,paidToName:r.paidToName||'',purpose:r.purpose||'advance',txId,by:S.me.name,at:serverTimestamp(),reqId:r.id};
+        bt.set(doc(collection(db,'messes',S.cur,'deposits')),dep);
+        bt.set(R('tx',txId),{type:'deposit',amt:r.amt,fromUid:r.uid,fromName:r.name,toUid:r.paidTo||null,toName:r.paidToName||'',date:r.date,purpose:r.purpose||'advance',method:r.method||'Cash',approvedAt:serverTimestamp(),approvedBy:S.me.name});
+      }
+      else if(r.type==='baz'||r.type==='mbaz'){
+        txId=genTxId();
+        const bz={amt:r.amt,date:r.date,note:r.note||'',uid:r.uid,name:r.name,txId,by:S.me.name,at:serverTimestamp(),reqId:r.id};
+        bt.set(doc(collection(db,'messes',S.cur,'bazar')),bz);
+        bt.set(R('tx',txId),{type:'bazar',amt:r.amt,fromUid:r.uid,fromName:r.name,toUid:null,toName:'',date:r.date,approvedAt:serverTimestamp(),approvedBy:S.me.name});
+      }
     }
     bt.delete(R('reqs',r.id));
-    try{await bt.commit();toast(d.o?L('Approved','অনুমোদিত'):L('Rejected','বাতিল'),d.o?'ok':'err')}catch(e){toast(errText(e),'err')}
+    try{await bt.commit();toast(d.o?(txId?`Approved ✓ ${txId}`:'Approved'):'Rejected',d.o?'ok':'err')}catch(e){toast(errText(e),'err')}
   },
 
-  async askmoney(){
-    if(S.rq.some(r=>r.type==='viewmoney'))return toast(L('Already requested','আগেই অনুরোধ'),'err');
-    if(await newReq({type:'viewmoney',byRole:'member',uid:S.me.uid,name:S.me.name}))toast(L('Requested','অনুরোধ'),'ok');
-  },
-  async askreport(){
-    if(S.rq.some(r=>r.type==='viewreport'))return toast(L('Already requested','আগেই অনুরোধ'),'err');
-    if(await newReq({type:'viewreport',byRole:'member',uid:S.me.uid,name:S.me.name}))toast(L('Requested','অনুরোধ'),'ok');
-  },
+  async askmoney(){if(S.rq.some(r=>r.type==='viewmoney'))return toast('Already requested','err');if(await newReq({type:'viewmoney',byRole:'member',uid:S.me.uid,name:S.me.name}))toast('Requested','ok')},
+  async askreport(){if(S.rq.some(r=>r.type==='viewreport'))return toast('Already requested','err');if(await newReq({type:'viewreport',byRole:'member',uid:S.me.uid,name:S.me.name}))toast('Requested','ok')},
 
   closemess(){
     const force=$('#cf')?.checked||false;
-    ask(L('Close mess?','মেস বন্ধ?'),L('Ends mess for everyone. Members download statements. 7-day grace, then your approval needed.','সবার মেস শেষ। ৭ দিন grace, তারপর অনুমতি।'),L('Close','বন্ধ'),async()=>{
-      try{await setDoc(doc(db,'messes',S.cur),{status:'closed',closedAt:serverTimestamp(),closeForce:force,closeGrace:7},{merge:true});toast(L('Mess closed','মেস বন্ধ'),'ok')}catch(e){toast(errText(e),'err')}
+    ask('Close mess?','Ends for everyone. 7-day grace, then approval.','Close',async()=>{
+      try{await setDoc(doc(db,'messes',S.cur),{status:'closed',closedAt:serverTimestamp(),closeForce:force,closeGrace:7},{merge:true});toast('Mess closed','ok')}catch(e){toast(errText(e),'err')}
     },1);
   },
-  reopen(){
-    ask(L('Reopen?','চালু?'),L('Everyone gets access back.','অ্যাক্সেস ফিরবে।'),L('Reopen','চালু'),async()=>{
-      try{await setDoc(doc(db,'messes',S.cur),{status:'active'},{merge:true});toast(L('Reopened','চালু'),'ok')}catch(e){toast(errText(e),'err')}
-    });
+  reopen(){ask('Reopen?','Access restored.','Reopen',async()=>{try{await setDoc(doc(db,'messes',S.cur),{status:'active'},{merge:true});toast('Reopened','ok')}catch(e){toast(errText(e),'err')}})},
+  delmess(){if(S.members.length!==1)return;ask('Delete this mess?','Cannot undo.','Delete',async()=>{const u=S.me.uid,id=S.cur,bt=writeBatch(db);bt.delete(doc(db,'messes',id,'members',u));bt.delete(doc(db,'directory',id));if(S.mess?.code)bt.delete(doc(db,'codes',S.mess.code));bt.delete(doc(db,'users',u,'memberships',id));bt.delete(doc(db,'messes',id));try{await bt.commit();unsubs.forEach(f=>f());unsubs=[];S.view='home';S.cur=null;render()}catch(e){toast(errText(e),'err')}},1)},
+
+  /* THEME */
+  setTheme(d){
+    const c=d.v;
+    applyTheme(c);
+    try{localStorage.setItem('mm_theme',c)}catch(e){}
+    if(S.me)setDoc(doc(db,'users',S.me.uid),{theme:c},{merge:true}).catch(()=>{});
+    render();toast('Theme applied','ok');
+  },
+  colorPick(d){
+    const v=$('#cc_pick')?.value;
+    if($('#cc_hex'))$('#cc_hex').value=v.toUpperCase();
+  },
+  colorHex(d){
+    let v=$('#cc_hex')?.value||'';
+    if(!v.startsWith('#'))v='#'+v;
+    if(/^#[0-9a-fA-F]{6}$/.test(v)&&$('#cc_pick'))$('#cc_pick').value=v;
+  },
+  applyHex(){
+    let v=($('#cc_hex')?.value||'').trim();
+    if(!v.startsWith('#'))v='#'+v;
+    if(!/^#[0-9a-fA-F]{6}$/.test(v))return toast('Invalid hex (e.g. #E11D48)','err');
+    applyTheme(v);
+    try{localStorage.setItem('mm_theme',v)}catch(e){}
+    if(S.me)setDoc(doc(db,'users',S.me.uid),{theme:v},{merge:true}).catch(()=>{});
+    render();toast('Color applied','ok');
   },
 
+  /* PHONE */
+  phoneOpt(d){showPhoneOpts(d.n,d.p)},
+  phCall(d){location.href='tel:'+d.p;closeDlg()},
+  phWa(d){window.open('https://wa.me/'+d.p,'_blank');closeDlg()},
+  async phCopy(d){try{await navigator.clipboard.writeText(d.p);toast('Copied','ok');closeDlg()}catch(e){toast('Copy failed','err')}},
+
+  /* COPY */
+  async copyText(d){try{await navigator.clipboard.writeText(d.v);toast('Copied: '+d.v,'ok')}catch(e){toast('Copy failed','err')}},
+
+  /* PAY ACCOUNTS */
+  payAccDlg(){
+    $('#dl').innerHTML=`<div class="ov"><div class="dg">
+      <h3>${L('Add payment account','পেমেন্ট অ্যাকাউন্ট')}</h3>
+      <label>${L('Type','ধরন')}</label>
+      <select id="pa_type"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="bank">Bank</option><option value="cash">Cash</option></select>
+      <label>${L('Number / Account number','নম্বর')}</label><input id="pa_num" placeholder="01XXXXXXXXX or account no" autocomplete="off">
+      <label>${L('Account holder name','নাম')}</label><input id="pa_name" autocomplete="off">
+      <label>${L('Branch (bank only)','শাখা (ব্যাংক)')}</label><input id="pa_branch" autocomplete="off">
+      <label>${L('Note (optional)','নোট')}</label><input id="pa_note" autocomplete="off">
+      <div class="err" id="err"></div>
+      <div class="g"><button class="o" data-a="dno">${L('Cancel','বাতিল')}</button><button data-a="payAccSave">${L('Add','যোগ')}</button></div>
+    </div></div>`;
+  },
+  async payAccSave(d,b){
+    const type=val('pa_type'),num=val('pa_num'),name=val('pa_name'),branch=val('pa_branch'),note=val('pa_note');
+    if(!num||num.length<6)return msg('Enter valid number');
+    if(!name||name.length<2)return msg('Enter account holder name');
+    if(type==='bank'&&!branch)return msg('Enter branch for bank');
+    busy(b,true);msg('');
+    try{
+      await addDoc(collection(db,'messes',S.cur,'payAccounts'),{type,number:num,accountNumber:num,accountName:name,branch:type==='bank'?branch:'',note,addedBy:S.me.uid,addedAt:serverTimestamp()});
+      busy(b,false);closeDlg();toast('Account added','ok');
+    }catch(e){msg(errText(e));busy(b,false)}
+  },
+  payAccDel(d){ask('Delete this account?','Members will not see it.','Delete',async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'payAccounts',d.v));toast('Deleted','ok')}catch(e){toast(errText(e),'err')}},1)},
+
+  /* STAFF */
+  staffDlg(){
+    $('#dl').innerHTML=`<div class="ov"><div class="dg">
+      <h3>${L('Add staff','কর্মচারী যোগ')}</h3>
+      <label>${L('Name','নাম')}</label><input id="st_n" autocomplete="off">
+      <label>${L('Role','পদ')}</label><select id="st_r"><option value="cook">Cook</option><option value="guard">Guard</option><option value="cleaner">Cleaner</option><option value="other">Other</option></select>
+      <label>${L('Phone','মোবাইল')}</label><input id="st_p" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+      <label>${L('Note (optional)','নোট')}</label><input id="st_note" autocomplete="off">
+      <div class="err" id="err"></div>
+      <div class="g"><button class="o" data-a="dno">${L('Cancel','বাতিল')}</button><button data-a="staffSave">${L('Add','যোগ')}</button></div>
+    </div></div>`;
+  },
+  async staffSave(d,b){
+    const name=val('st_n'),role=val('st_r'),phone=val('st_p'),note=val('st_note');
+    if(name.length<2)return msg('Enter name');
+    if(!okPhone(phone))return msg('Valid 11-digit mobile');
+    busy(b,true);msg('');
+    try{
+      await addDoc(collection(db,'messes',S.cur,'staff'),{name,role,phone,note,addedBy:S.me.uid,addedAt:serverTimestamp()});
+      busy(b,false);closeDlg();toast('Staff added','ok');
+    }catch(e){msg(errText(e));busy(b,false)}
+  },
+  staffDel(d){ask('Remove staff?','','Remove',async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'staff',d.v));toast('Removed','ok')}catch(e){toast(errText(e),'err')}},1)},
+
+  /* TX SEARCH */
+  async txSearch(d,b){
+    const q=val('txq').trim().toUpperCase();
+    if(!q)return toast('Enter transaction ID','err');
+    busy(b,true);
+    try{
+      const s=await getDoc(doc(db,'messes',S.cur,'tx',q));
+      busy(b,false);
+      if(!s.exists()){toast('Not found','err');return}
+      showTxDetails(s.data(),q);
+    }catch(e){busy(b,false);toast(errText(e),'err')}
+  },
+
+  /* ADD MEMBER */
   addmemdlg(){
     $('#dl').innerHTML=`<div class="ov"><div class="dg">
       <h3>${L('Add member','সদস্য যোগ')}</h3>
-      <p>${L('Create login. Share credentials.','নতুন লগইন তৈরি করুন। তথ্য জানান।')}</p>
+      <p>${L('Create login. Share credentials.','লগইন তৈরি করুন। তথ্য জানান।')}</p>
       <label>${L('Name','নাম')}</label><input id="am_n" maxlength="40" autocomplete="off">
       <label>${L('Mobile','মোবাইল')}</label><input id="am_p" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
-      <label>${L('Username','ইউজারনেম')}</label><input id="am_u" autocapitalize="none" autocomplete="off" placeholder="e.g. rahim.45">
-      <label>${L('Password','পাসওয়ার্ড')}</label><input id="am_w" type="text" autocomplete="off" placeholder="${L('Min 6 chars','কমপক্ষে ৬')}">
+      <label>${L('Username','ইউজারনেম')}</label><input id="am_u" autocapitalize="none" autocomplete="off">
+      <label>${L('Password','পাসওয়ার্ড')}</label><input id="am_w" type="text" autocomplete="off" placeholder="Min 6 chars">
       <div class="err" id="err"></div>
       <div class="g"><button class="o" data-a="dno">${L('Cancel','বাতিল')}</button><button data-a="addmem">${L('Add','যোগ')}</button></div>
     </div></div>`;
     setTimeout(()=>$('#am_n')?.focus(),50);
   },
-
   async addmem(d,b){
     const name=val('am_n').slice(0,40),phone=val('am_p'),un=val('am_u').toLowerCase().replace(/\s+/g,''),pw=val('am_w');
-    if(name.length<2)return msg(L('Enter name','নাম'));
-    if(!okPhone(phone))return msg(L('Valid mobile','সঠিক মোবাইল'));
-    if(!/^[a-z0-9._]{3,20}$/.test(un))return msg(L('Username: 3-20 letters','ইউজারনেম ৩-২০'));
-    if(pw.length<6)return msg(L('Password: min 6','পাসওয়ার্ড ৬+'));
-    if(S.members.some(x=>x.username===un))return msg(L('Username taken','ইউজারনেম আছে'));
+    if(name.length<2)return msg('Enter name');
+    if(!okPhone(phone))return msg('Valid mobile');
+    if(!/^[a-z0-9._]{3,20}$/.test(un))return msg('Username 3-20 letters');
+    if(pw.length<6)return msg('Password min 6');
+    if(S.members.some(x=>x.username===un))return msg('Username taken');
     busy(b,true);msg('');
     try{
       const a=getSecAuth();
       const c=await createUserWithEmailAndPassword(a,mail(un),pw);
-      const uid=c.user.uid;
-      await signOut(a);
+      const uid=c.user.uid;await signOut(a);
       const bt=writeBatch(db);
       bt.set(doc(db,'messes',S.cur,'members',uid),{uid,name,phone,role:'member',status:'approved',username:un,joinedAt:serverTimestamp()});
       bt.set(doc(db,'users',uid,'memberships',S.cur),{messName:S.mess.name,role:'member',status:'approved'});
       bt.set(doc(db,'messes',S.cur,'creds',uid),{username:un,password:pw,updatedAt:serverTimestamp()});
       await bt.commit();
-      busy(b,false);
-      closeDlg();
-      toast(L('Member added ✓ Share credentials','সদস্য যোগ ✓ তথ্য জানান'),'ok');
-    }catch(e){busy(b,false);if(String(e.code).includes('email-already-in-use'))msg(L('Username already taken','ইউজারনেম আগেই আছে'));else msg(errText(e))}
+      busy(b,false);closeDlg();
+      toast('Member added ✓ Share credentials','ok');
+    }catch(e){busy(b,false);if(String(e.code).includes('email-already-in-use'))msg('Username already taken');else msg(errText(e))}
   },
-
   resetpw(d){
     const x=S.members.find(y=>y.id===d.v);if(!x)return;
-    askInput(L('Reset password','পাসওয়ার্ড রিসেট'),`${x.name} · ${x.username||''}`,L('New password (min 6)','নতুন পাসওয়ার্ড'),'text',L('Reset','রিসেট'),async(v)=>{
-      if(v.length<6)return toast(L('Min 6 chars','কমপক্ষে ৬'),'err');
+    askInput('Reset password',`${x.name} · ${x.username||''}`,'New password (min 6)','text','Reset',async v=>{
+      if(v.length<6)return toast('Min 6 chars','err');
       try{
         const cs=await getDoc(doc(db,'messes',S.cur,'creds',x.id));
-        if(!cs.exists())return toast(L('No saved creds','তথ্য নেই'),'err');
+        if(!cs.exists())return toast('No saved creds','err');
         const {username,password}=cs.data();
-        const a=getSecAuth();
-        try{await signOut(a)}catch(e){}
+        const a=getSecAuth();try{await signOut(a)}catch(e){}
         const c=await signInWithEmailAndPassword(a,mail(username),password);
-        await updatePassword(c.user,v);
-        await signOut(a);
+        await updatePassword(c.user,v);await signOut(a);
         await setDoc(doc(db,'messes',S.cur,'creds',x.id),{password:v,updatedAt:serverTimestamp()},{merge:true});
-        toast(L('Password reset ✓','পাসওয়ার্ড রিসেট ✓'),'ok');
+        toast('Password reset ✓','ok');
       }catch(e){toast('Failed: '+(e.code||e.message),'err')}
     });
   },
-
   chpw(){
-    askInput(L('Current password','আগের পাসওয়ার্ড'),'','','password',L('Next','পরবর্তী'),async(old)=>{
+    askInput('Current password','','','password','Next',async old=>{
       if(!old)return;
-      askInput(L('New password','নতুন পাসওয়ার্ড'),L('Min 6 chars','কমপক্ষে ৬'),'','password',L('Change','বদলান'),async(nw)=>{
-        if(nw.length<6)return toast(L('Min 6 chars','কমপক্ষে ৬'),'err');
+      askInput('New password','Min 6 chars','','password','Change',async nw=>{
+        if(nw.length<6)return toast('Min 6','err');
         try{
           const u=auth.currentUser;
           const cred=EmailAuthProvider.credential(u.email,old);
           await reauthenticateWithCredential(u,cred);
           await updatePassword(u,nw);
           try{await setDoc(doc(db,'messes',S.cur,'creds',S.me.uid),{password:nw,updatedAt:serverTimestamp()},{merge:true})}catch(e){}
-          toast(L('Password changed ✓','পাসওয়ার্ড বদলেছে ✓'),'ok');
+          toast('Password changed ✓','ok');
         }catch(e){toast(errText(e),'err')}
       });
     });
@@ -1355,61 +1561,57 @@ const acts={
 
   async post(d,b){
     const mg=isMgr(),tx=val('ptx').slice(0,300);let to=val('pto')||'all',ty=mg?(val('pty')||'msg'):'msg';
-    if(!tx)return msg(L('Write a message','বার্তা লিখুন'));
+    if(!tx)return msg('Write a message');
     const active=S.po.filter(x=>x.until>=td()).length;
-    if(active>=30)return msg(L('30 SMS limit. Delete old.','৩০টি সীমা। পুরনো মুছুন।'));
+    if(active>=30)return msg('30 SMS limit. Delete old.');
     if(ty==='alert')to='all';
     const vm=mg&&to==='all'?(val('pvm')||''):'';
     const dd=new Date();dd.setDate(dd.getDate()+(to==='all'?(parseInt(val('pdy'))||3):7)-1);
     busy(b,true);msg('');
     try{
       await addDoc(collection(db,'messes',S.cur,'posts'),{text:tx,to,type:ty,poll:false,until:ymd(dd),by:S.me.name,byUid:S.me.uid,at:serverTimestamp(),...(vm?{viewMode:vm}:{})});
-      busy(b,false);const e=$('#ptx');if(e)e.value='';toast(L('Sent','পাঠানো'),'ok');
+      busy(b,false);const e=$('#ptx');if(e)e.value='';toast('Sent','ok');
     }catch(e){msg(errText(e));busy(b,false)}
   },
-
   popok(d){
-    const key=d.k,p=S.curPop;
-    S.popDone.add(key);
+    const key=d.k,p=S.curPop;S.popDone.add(key);
     if(p&&p.kind==='post'){const v=p.v||{count:0};setDoc(doc(db,'messes',S.cur,'views',p.x.id+'_'+S.me.uid),{post:p.x.id,uid:S.me.uid,count:(v.count||0)+1,lastDate:td()},{merge:true}).catch(()=>{})}
-    S.curPop=null;popBusy=false;$('#pp').innerHTML='';
-    setTimeout(maybeShowPopups,120);
+    S.curPop=null;popBusy=false;$('#pp').innerHTML='';setTimeout(maybeShowPopups,120);
   },
-
-  pdel:d=>ask(L('Delete?','মুছবেন?'),'',L('Delete','মুছুন'),async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'posts',d.v));toast(L('Deleted','মুছে'),'ok')}catch(e){toast(errText(e),'err')}},1),
-  async vote(d){try{await setDoc(doc(db,'messes',S.cur,'votes',d.p+'_'+S.me.uid),{post:d.p,uid:S.me.uid,name:S.me.name,v:d.v,at:serverTimestamp()});toast(L('Voted','ভোট'),'ok')}catch(e){toast(errText(e),'err')}},
+  pdel:d=>ask('Delete?','','Delete',async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'posts',d.v));toast('Deleted','ok')}catch(e){toast(errText(e),'err')}},1),
+  async vote(d){try{await setDoc(doc(db,'messes',S.cur,'votes',d.p+'_'+S.me.uid),{post:d.p,uid:S.me.uid,name:S.me.name,v:d.v,at:serverTimestamp()});toast('Voted','ok')}catch(e){toast(errText(e),'err')}},
 
   async taskadd(d,b){
     const x=S.members.find(y=>y.id===val('tu')),ti=val('tt').slice(0,80),dt=val('tdt'),fi=Math.max(0,Math.min(5000,r2(parseFloat(val('tf'))||0)));
-    if(!x||!ti||!/^\d{4}-\d{2}-\d{2}$/.test(dt))return msg(L('Member, task, date','সদস্য, কাজ, তারিখ'));
+    if(!x||!ti||!/^\d{4}-\d{2}-\d{2}$/.test(dt))return msg('Member, task, date');
     busy(b,true);msg('');
-    try{await addDoc(collection(db,'messes',S.cur,'tasks'),{uid:x.id,name:x.name,title:ti,kind:val('tk')||'other',date:dt,fine:fi,status:'open',by:S.me.name,at:serverTimestamp()});busy(b,false);const e=$('#tt');if(e)e.value='';toast(L('Assigned','কাজ দেওয়া'),'ok')}
+    try{await addDoc(collection(db,'messes',S.cur,'tasks'),{uid:x.id,name:x.name,title:ti,kind:val('tk')||'other',date:dt,fine:fi,status:'open',by:S.me.name,at:serverTimestamp()});busy(b,false);const e=$('#tt');if(e)e.value='';toast('Assigned','ok')}
     catch(e){msg(errText(e));busy(b,false)}
   },
-  async tdone(d){try{await setDoc(doc(db,'messes',S.cur,'tasks',d.v),{status:'done',doneAt:serverTimestamp()},{merge:true});toast(L('Done','সম্পন্ন'),'ok')}catch(e){toast(errText(e),'err')}},
+  async tdone(d){try{await setDoc(doc(db,'messes',S.cur,'tasks',d.v),{status:'done',doneAt:serverTimestamp()},{merge:true});toast('Done','ok')}catch(e){toast(errText(e),'err')}},
   async topen(d){try{await setDoc(doc(db,'messes',S.cur,'tasks',d.v),{status:'open'},{merge:true})}catch(e){toast(errText(e),'err')}},
-  tdel:d=>ask(L('Delete task?','কাজ মুছবেন?'),'',L('Delete','মুছুন'),async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'tasks',d.v))}catch(e){toast(errText(e),'err')}},1),
+  tdel:d=>ask('Delete task?','','Delete',async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'tasks',d.v))}catch(e){toast(errText(e),'err')}},1),
   async tfine(d){
     const t=S.tk.find(x=>x.id===d.v);if(!t)return;
     const bt=writeBatch(db),patch={status:'fined'};
     if(t.fine>0){const fr=doc(collection(db,'messes',S.cur,'fines'));bt.set(fr,{uid:t.uid,name:t.name,amt:t.fine,reason:'Missed: '+t.title,date:td(),by:S.me.name,taskId:t.id,at:serverTimestamp()});patch.fineId=fr.id}
     bt.set(doc(db,'messes',S.cur,'tasks',t.id),patch,{merge:true});
-    try{await bt.commit();toast(L('Done','হয়েছে'),'ok')}catch(e){toast(errText(e),'err')}
+    try{await bt.commit();toast('Done','ok')}catch(e){toast(errText(e),'err')}
   },
   async fineadd(d,b){
     const x=S.members.find(y=>y.id===val('fu')),a=r2(parseFloat(val('fa'))),rs=val('fr').slice(0,120);
-    if(!x||!(a>0&&a<=5000)||!rs)return msg(L('Member, amount (≤5000) & reason','সদস্য, টাকা (≤৫০০০) ও কারণ'));
+    if(!x||!(a>0&&a<=5000)||!rs)return msg('Member, amount ≤5000, reason');
     busy(b,true);msg('');
-    try{await addDoc(collection(db,'messes',S.cur,'fines'),{uid:x.id,name:x.name,amt:a,reason:rs,date:td(),by:S.me.name,at:serverTimestamp()});busy(b,false);['fa','fr'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast(L('Fine added','জরিমানা'),'ok')}
+    try{await addDoc(collection(db,'messes',S.cur,'fines'),{uid:x.id,name:x.name,amt:a,reason:rs,date:td(),by:S.me.name,at:serverTimestamp()});busy(b,false);['fa','fr'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('Fine added','ok')}
     catch(e){msg(errText(e));busy(b,false)}
   },
-  finedel:d=>ask(L('Waive fine?','মওকুফ?'),'',L('Waive','মওকুফ'),async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'fines',d.v))}catch(e){toast(errText(e),'err')}},1),
+  finedel:d=>ask('Waive fine?','','Waive',async()=>{try{await deleteDoc(doc(db,'messes',S.cur,'fines',d.v))}catch(e){toast(errText(e),'err')}},1),
 
-  async copy(){try{await navigator.clipboard.writeText(S.mess.code);toast(L('Copied','কপি'),'ok')}catch(e){toast(esc(S.mess.code))}},
-  wa(){const t=`Join "${S.mess.name}" on MessMate.\nMess Code: ${S.mess.code}\n${location.href.split('#')[0]}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')},
+  async copy(){try{await navigator.clipboard.writeText(S.mess.code);toast('Copied','ok')}catch(e){toast(esc(S.mess.code))}},
+  wa(){const t=`Join "${S.mess.name}" on MessMate.\nCode: ${S.mess.code}\n${location.href.split('#')[0]}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')},
   async install(){
     if(S.canInstall&&deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;S.canInstall=false;render();return}
-    ask(L('Install MessMate','ইনস্টল'),L('Chrome: menu ⋮ → "Add to Home screen". iPhone Safari: Share → "Add to Home Screen".','Chrome: ⋮ → "Add to Home screen"। iPhone: Share → "Add to Home Screen"।'),L('OK','ঠিক আছে'),()=>{});
+    ask('Install MessMate','Chrome: menu ⋮ → "Add to Home screen". iPhone Safari: Share → "Add to Home Screen".','OK',()=>{});
   }
 };
 
@@ -1423,6 +1625,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{
   if(e.target.dataset.a==='srch')acts.srch();
   if(e.target.id==='dt'){const v=e.target.value;if(v&&v.slice(0,7)===S.mk){S.date=v;render()}}
+  if(e.target.id==='cc_pick'){const v=e.target.value.toUpperCase();if($('#cc_hex'))$('#cc_hex').value=v}
 });
 
 let tm;
@@ -1435,7 +1638,7 @@ document.addEventListener('input',e=>{
     try{
       const s=await getDocs(query(collection(db,'directory'),where('nameLower','>=',q),where('nameLower','<=',q+'\uf8ff'),limit(5)));
       if($('#mc')?.value.trim().toLowerCase()!==q)return;
-      sg.innerHTML=s.empty?`<p class="mut">${L('No mess found. Try code.','পাওয়া যায়নি। কোড দিন।')}</p>`:s.docs.map(d=>{const x=d.data();return `<div class="card tap" data-a="pick" data-id="${d.id}" data-n="${esc(x.name)}" data-g="${esc(x.mgr)}" style="margin-bottom:8px;box-shadow:none;border:1.5px solid var(--b)"><b>${esc(x.name)}</b><div class="mut">Manager: ${esc(x.mgr)}</div></div>`}).join('');
+      sg.innerHTML=s.empty?`<p class="mut">No mess found. Try code.</p>`:s.docs.map(d=>{const x=d.data();return `<div class="card tap" data-a="pick" data-id="${d.id}" data-n="${esc(x.name)}" data-g="${esc(x.mgr)}" style="margin-bottom:8px;box-shadow:none;border:1.5px solid var(--b)"><b>${esc(x.name)}</b><div class="mut">Manager: ${esc(x.mgr)}</div></div>`}).join('');
     }catch(err){}
   },300);
 });
@@ -1448,16 +1651,8 @@ addEventListener('popstate',()=>{
   if(S.rp)return rpx();
   if(S.view==='create'||S.view==='join'){S.view='home';S.pick=null;return render()}
   if(S.view==='mess'&&S.tab!=='home'){S.tab=['members','settings'].includes(S.tab)?'more':'home';return render()}
-  ask(L('Exit app?','বের হবেন?'),L('You stay logged in.','লগইন থাকবেন।'),L('Yes','হ্যাঁ'),()=>{S.exiting=true;history.go(-2);setTimeout(()=>{S.exiting=false;window.close()},300)});
+  ask('Exit app?','You stay logged in.','Yes',()=>{S.exiting=true;history.go(-2);setTimeout(()=>{S.exiting=false;window.close()},300)});
 });
-
-/* PWA manifest */
-(function(){try{
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#E11D48"/><text x="96" y="132" font-size="112" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800">M</text></svg>';
-  const icon='data:image/svg+xml,'+encodeURIComponent(svg);
-  const mf={name:'MessMate',short_name:'MessMate',start_url:location.pathname,scope:'./',display:'standalone',background_color:'#FFF9F6',theme_color:'#E11D48',icons:[{src:icon,sizes:'192x192',type:'image/svg+xml',purpose:'any maskable'},{src:icon,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
-  const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(l);
-}catch(e){}})();
 
 let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;S.canInstall=true;if(S.view==='mess')scheduleRender()});
