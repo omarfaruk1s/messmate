@@ -12,23 +12,13 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
 <style>
-:root{
-  --p:#0F766E;--pd:#115E59;--a:#0D9488;--bg:#F4F7F6;--c:#FFFFFF;--t:#0F172A;--m:#5B6B73;
-  --b:#DCE5E2;--tint:#E6F4F1;--r:#DC2626;--ok:#059669;--amb:#FEF3C7;--ambt:#92400E;
-  --sh:0 2px 6px rgba(15,23,42,.04),0 12px 28px -16px rgba(15,23,42,.22)
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    --p:#2DD4BF;--pd:#99F6E4;--bg:#0B1312;--c:#13201E;--t:#F1F5F9;--m:#94A3B8;
-    --b:#223835;--tint:rgba(45,212,191,.14);--r:#FB7185;--ok:#34D399;--amb:rgba(245,158,11,.16);--ambt:#FDE68A;
-    --sh:0 14px 30px -16px rgba(0,0,0,.85)
-  }
-}
+:root{--p:#0F766E;--pd:#115E59;--a:#0D9488;--bg:#F3F6F5;--c:#fff;--t:#0F172A;--m:#5B6B73;--b:#DCE5E2;--tint:#E6F4F1;--r:#DC2626;--ok:#059669;--amb:#FEF3C7;--ambt:#92400E;--sh:0 2px 6px rgba(15,23,42,.05),0 14px 28px -16px rgba(15,23,42,.24)}
+@media(prefers-color-scheme:dark){:root{--p:#2DD4BF;--pd:#99F6E4;--a:#14B8A6;--bg:#0B1312;--c:#13201E;--t:#F1F5F9;--m:#94A3B8;--b:#223835;--tint:rgba(45,212,191,.14);--r:#FB7185;--ok:#34D399;--amb:rgba(245,158,11,.16);--ambt:#FDE68A;--sh:0 14px 30px -16px rgba(0,0,0,.85)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 "Plus Jakarta Sans","Noto Sans Bengali",system-ui,-apple-system,sans-serif}
-#app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:112px}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:116px}
 small{display:block;font-size:11px;font-weight:400;opacity:.78;margin-top:1px}
-.hd{background:linear-gradient(135deg,#0B4F4A 0%,#0F766E 55%,#1D9A8F 100%);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 64px;border-radius:0 0 30px 30px;display:flex;align-items:center;gap:12px}
+.hd{background:linear-gradient(135deg,#0B4F4A 0%,#0F766E 58%,#1D9A8F 100%);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 64px;border-radius:0 0 30px 30px;display:flex;align-items:center;gap:12px}
 .hd.tall{padding-bottom:92px}
 .hd h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .hd .sub{font-size:12.5px;opacity:.88}
@@ -38,7 +28,7 @@ small{display:block;font-size:11px;font-weight:400;opacity:.78;margin-top:1px}
 .card.tap{cursor:pointer;transition:transform .12s}.card.tap:active{transform:scale(.98)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.l{justify-content:flex-start}
 .av{width:40px;height:40px;border-radius:14px;background:var(--tint);color:var(--pd);display:grid;place-items:center;font-weight:800;flex:none}
-input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--b);border-radius:14px;background:var(--bg);color:var(--t);font:inherit;margin:5px 0 11px;outline:0;transition:border-color .15s}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--b);border-radius:14px;background:var(--bg);color:var(--t);font:inherit;margin:5px 0 11px;outline:0}
 input:focus,select:focus,textarea:focus{border-color:var(--p);background:var(--c)}
 label{font-size:12px;color:var(--m);font-weight:700}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 15px;background:var(--p);color:#fff;font-weight:700;width:100%;transition:transform .1s,opacity .15s}
@@ -49,9 +39,11 @@ button.d{background:transparent;color:var(--r);border:1.5px solid var(--r)}
 button.d.s{width:auto;padding:8px 13px;font-size:12.5px}
 button.a{background:linear-gradient(135deg,#0B4F4A,#0F766E);color:#fff}
 button:disabled{opacity:.55;cursor:not-allowed}
-.seg{display:flex;background:var(--bg);border:1px solid var(--b);border-radius:14px;padding:4px;margin-bottom:12px;gap:4px}
-.seg button{background:none;color:var(--m);padding:9px 6px;font-size:13px}
+.seg{display:flex;background:var(--bg);border:1px solid var(--b);border-radius:14px;padding:4px;margin-bottom:12px;gap:4px;overflow-x:auto}
+.seg button{background:none;color:var(--m);padding:9px 8px;font-size:12.5px;white-space:nowrap}
 .seg button.on{background:var(--c);color:var(--pd);box-shadow:var(--sh)}
+.top-bar{position:sticky;top:0;z-index:7;background:rgba(243,246,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--b);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(prefers-color-scheme:dark){.top-bar{background:rgba(11,19,18,.9)}}
 .tabs{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:26px;padding:6px;box-shadow:0 14px 34px -10px rgba(15,23,42,.35);z-index:8}
 .tabs button{background:none;color:var(--m);border-radius:18px;font-size:11px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button.on{color:var(--pd);background:var(--tint)}
@@ -83,8 +75,6 @@ h3{margin:14px 2px 8px;font-size:15px}
 .tg:checked{background:var(--p)}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
 .tg:checked::after{transform:translateX(18px)}
-.bar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin:6px 0}
-.bar>i{display:block;height:100%;background:var(--p)}
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.58);display:grid;place-items:center;padding:20px;z-index:25}
 .dg{background:var(--c);border:1px solid var(--b);border-radius:24px;padding:20px;width:100%;max-width:360px}
 .dg h3{margin:0 0 6px;font-size:17px}.dg p{margin:0 0 14px;color:var(--m)}
@@ -94,12 +84,15 @@ h3{margin:14px 2px 8px;font-size:15px}
 #rp{display:none;position:fixed;inset:0;background:#fff;color:#0f172a;overflow:auto;z-index:40}
 .rbar{display:flex;gap:10px;padding:12px;position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e9ec}
 .rw{max-width:760px;margin:0 auto;padding:14px}
+.rh,.rb,.rbal,.rt th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rh{background:linear-gradient(135deg,#0B4F4A,#14867C);color:#fff;border-radius:18px;padding:18px}
+.r1{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 .rg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .rb{background:#E6F4F1;border-radius:12px;padding:10px}.rb span{display:block;font-size:11px;color:#475569}.rb b{font-size:16px}
 .rbal{font-size:15px;padding:12px;border-radius:12px;background:#E6F4F1}
-.rt{width:100%;border-collapse:collapse;font-size:13px}.rt th{background:#E6F4F1;text-align:left;padding:6px 8px}.rt td{padding:5px 8px;border-bottom:1px solid #e5e9ec}
-@media print{body>*:not(#rp){display:none!important}#rp{position:static;display:block!important}.np{display:none!important}}
+.rt{width:100%;border-collapse:collapse;font-size:13px}.rt th{background:#E6F4F1;text-align:left;padding:6px 8px;font-size:12px}.rt td{padding:5px 8px;border-bottom:1px solid #e5e9ec}
+#rp h4{margin:16px 0 6px;font-size:14px}.rf{font-size:11px;color:#64748b;border-top:1px solid #e5e9ec;padding-top:8px;margin-top:16px}
+@media print{body>*:not(#rp){display:none!important}#rp{position:static;display:block!important;overflow:visible}.np{display:none!important}@page{margin:12mm}}
 </style>
 </head>
 <body>
@@ -125,7 +118,7 @@ const $=s=>document.querySelector(s), A=$('#app');
 const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmt=n=>(n<0?'-':'')+'৳'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const S={
-  po:[],vt:[],tk:[],fn:[],bsub:'msg',rp:null,rq:[],gs:[],meals:[],bz:[],dp:[],
+  po:[],vt:[],tk:[],fn:[],bsub:'msg',smsFilter:'all',rp:null,rq:[],nt:[],gs:[],meals:[],bz:[],dp:[],
   accessReqs:[],resets:[],unlocks:[],
   mon:'bazar',mk:td().slice(0,7),date:td(),pick:null,view:'boot',mode:'login',tab:'home',
   wait:null,me:null,ms:[],cur:null,mess:null,members:[],auto:false,dlg:null,
@@ -149,6 +142,7 @@ let unsubs=[],unMs=null,lastSt=null;
 
 const P={
   home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.7 3.5 2.6 3.5 5"/>',
   meal:'<path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 3c-2.5 2-2.5 7 0 9v9"/>',
   cart:'<path d="M3 4h2l2.5 11h10L20 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
   chat:'<path d="M4 5h16v11H9l-5 4z"/>',
@@ -165,17 +159,17 @@ function closeDlg(){S.dlg=null;$('#dl').innerHTML=''}
 
 function errText(e){
   const c=e?.code||'';
-  if(c.includes('email-already-in-use'))return 'This username is taken. / এই ইউজারনেম আগেই নেওয়া হয়েছে।';
-  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Wrong username or password. / ইউজারনেম বা পাসওয়ার্ড ভুল।';
+  if(c.includes('email-already-in-use'))return 'This username is taken. / এই ইউজারনেম আগেই নেওয়া হয়েছে।';
+  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Wrong username or password. / ইউজারনেম বা পাসওয়ার্ড ভুল।';
   if(c.includes('network'))return 'No internet connection. / ইন্টারনেট সংযোগ নেই।';
   if(c.includes('permission'))return 'Not allowed. / অনুমতি নেই।';
-  return 'Something went wrong. / কিছু একটা ভুল হয়েছে।';
+  return 'Something went wrong. / কিছু একটা ভুল হয়েছে।';
 }
 
 /* Cutoff: Breakfast & Lunch = prev day 21:00 (9 PM); Dinner = same day 15:00 (3 PM) */
 const CUT={b:'21:00',l:'21:00',d:'15:00'}, PREV={b:1,l:1,d:0};
 function deadline(date,k){
-  const c={...CUT,...(S.mess?.cut||{})},[y,m,d]=date.split('-').map(Number),[hh,mi]=c[k].split(':').map(Number);
+  const c={...CUT,...(S.mess?.cut||{})},[y,m,d]=date.split('-').map(Number),[hh,mi]=(c[k]||CUT[k]).split(':').map(Number);
   return new Date(y,m-1,d-PREV[k],hh,mi);
 }
 function canEdit(u,date,k){
@@ -184,8 +178,8 @@ function canEdit(u,date,k){
   return u===S.me.uid && new Date()<deadline(date,k);
 }
 function shiftReason(date,k){
-  if(date<td()) return 'Past date cannot be changed / গত দিনের মিল পরিবর্তন করা যাবে না';
-  return k==='d'?'Dinner cutoff 3:00 PM passed / রাতের মিলের সময় ৩:০০ PM পার হয়েছে':'Breakfast/Lunch cutoff 9:00 PM passed / সকাল-দুপুরের সময় রাত ৯:০০ PM পার হয়েছে';
+  if(date<td()) return 'Past date meal cannot be changed / গত দিনের মিল পরিবর্তন করা যাবে না';
+  return k==='d'?'Dinner cutoff 3:00 PM passed (5 AM prep) / রাতের মিলের সময় ৩:০০ PM পার হয়েছে':'Breakfast/Lunch cutoff 9:00 PM passed / সকাল-দুপুরের সময় রাত ৯:০০ PM পার হয়েছে';
 }
 function enumerateRange(startDate,startShift,endDate,endShift){
   const order={b:0,l:1,d:2}, out=[];
@@ -219,7 +213,7 @@ function calc(){
   S.bz.forEach(x=>{if(x.uid)bazBy[x.uid]=(bazBy[x.uid]||0)+x.amt});
   S.fn.forEach(x=>{finBy[x.uid]=(finBy[x.uid]||0)+x.amt});
   const bz=S.bz.reduce((s,x)=>s+x.amt,0),fixed=(S.mess?.bills||[]).reduce((s,b)=>s+(+b.a||0),0),share=ap.length?fixed/ap.length:0;
-  const tm=ap.reduce((s,x)=>s+(mealsBy[x.id]||0)+(guestBy[x.id]||0),0),rate=tm?bz/tm:0;
+  const tm=ap.reduce((s,x)=>(mealsBy[x.id]||0)+(guestBy[x.id]||0)+s,0),rate=tm?bz/tm:0;
   ap.forEach(x=>{
     const u=x.id,me=(mealsBy[u]||0)+(guestBy[u]||0),op=+x.open||0,mc=me*rate,
     fine=finBy[u]||0,cost=mc+share+fine+Math.max(-op,0),paid=(depBy[u]||0)+(bazBy[u]||0)+Math.max(op,0);
@@ -232,17 +226,18 @@ function maybePopups(){
   if(!S.mess||S.dlg||!S.me) return;
   const u=S.me.uid,t0=td();
   if(!S.alertShown){
-    const al=S.po.find(x=>x.type==='alert'&&(x.to==='all'||x.to===u)&&x.until>=t0&&!(x.dismissedBy||[]).includes(u));
+    const al=S.po.find(x=>x.type==='alert'&&(x.to==='all'||x.to===u)&&x.until>=t0&&!(x.dismissedBy||[]).includes(u)&&(x.views?.[u]||0)<(x.maxViews||99));
     if(al){
-      S.alertShown=true;
-      S.dlg={};
-      $('#dl').innerHTML=`<div class="ov"><div class="dg al"><span class="bd">🚨 EMERGENCY ALERT</span><h3 style="margin-top:8px">${L('Notice','জরুরি সতর্কতা')}</h3><p style="color:#fff;white-space:pre-wrap">${esc(al.text)}</p><button style="background:#fff;color:#991B1B" data-a="ackAl" data-v="${al.id}">${L('OK / Got it','বুঝেছি')}</button></div></div>`;
+      S.alertShown=true;S.dlg={};
+      const nv=(al.views?.[u]||0)+1;
+      updateDoc(doc(db,'messes',S.cur,'posts',al.id),{[`views.${u}`]:nv}).catch(()=>{});
+      $('#dl').innerHTML=`<div class="ov"><div class="dg al"><span class="bd">🚨 EMERGENCY POP-UP</span><h3 style="margin-top:8px">${L('Alert','জরুরি সতর্কতা')}</h3><p style="color:#fff;white-space:pre-wrap">${esc(al.text)}</p><button style="background:#fff;color:#991B1B" data-a="ackAl" data-v="${al.id}">${L('Acknowledge','বুঝেছি')}</button></div></div>`;
       return;
     }
   }
   if(!S.closePromptShown&&isClosed()&&S.mess.forceDownload){
     S.closePromptShown=true;S.dlg={};
-    $('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>${L('Mess Closed','মেস ক্লোজড')}</h3><p>${L('Download your statement and full mess report.','আপনার এবং পুরো মেসের হিসাব ডাউনলোড করুন।')}</p><div class="sw"><button data-a="rep" data-u="${u}">${L('My PDF','আমার হিসাব')}</button><button class="o" data-a="repAll">${L('Full Mess','পুরো মেস')}</button></div><button class="d" style="margin-top:8px" data-a="dno">${L('Close','বন্ধ')}</button></div></div>`;
+    $('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>${L('Mess Closed','মেস ক্লোজড')}</h3><p>${L('Mandatory statement download: personal & full mess.','হিসাব ডাউনলোড বাধ্যতামূলক: নিজের ও পুরো মেসের।')}</p><div class="sw"><button data-a="rep" data-u="${u}">${L('My PDF','আমার PDF')}</button><button class="o" data-a="repAll">${L('Full Mess','পুরো মেস')}</button></div><button class="d" style="margin-top:8px" data-a="dno">${L('Later','পরে')}</button></div></div>`;
   }
 }
 
@@ -293,7 +288,7 @@ function vAuth(){
   <div class="pad"><div class="card">
   <div class="seg"><button class="${reg?'':'on'}" data-a="mode" data-v="login">${L('Login','লগইন')}</button><button class="${reg?'on':''}" data-a="mode" data-v="reg">${L('Register','নিবন্ধন')}</button></div>
   ${reg?`<label>${L('Full name','পুরো নাম')}</label><input id="name" autocomplete="name">`:''}
-  <label>${L('Username','ইউজারনেম')}</label><input id="un" autocapitalize="none" autocomplete="username" placeholder="${reg?'e.g. rahim.45':''}">
+  <label>${L('Username','ইউজারনেম')}</label><input id="un" autocapitalize="none" placeholder="${reg?'e.g. rahim.45':''}">
   ${reg?`<label>${L('Mobile number','মোবাইল নম্বর')}</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">`:''}
   <label>${L('Password','পাসওয়ার্ড')}</label><input id="pw" type="password" placeholder="${reg?'Min 6 characters':''}">
   <div class="err" id="err"></div>
@@ -306,47 +301,60 @@ function vHome(){
   const st={pending:'<span class="bd w">Pending</span>',suspended:'<span class="bd r">Suspended</span>'};
   return `${hd(L('My Messes','আমার মেসগুলো'),esc(S.me?.name||''),'M')}
   <div class="pad">
-  ${S.ms.length?S.ms.map(m=>`<div class="card tap row" data-a="open" data-v="${m.id}"><div class="row l"><div class="av">${ini(m.messName)}</div><div><b>${esc(m.messName)}</b><div class="mut">${m.role==='manager'?'Manager':'Member'}</div></div></div>${st[m.status]||''}</div>`).join(''):`<div class="card" style="text-align:center"><b>${L('No mess yet','এখনও কোনো মেস নেই')}</b><p class="mut">${L('Create your own mess or join one.','নিজের মেস তৈরি করুন বা যোগ দিন।')}</p></div>`}
+  ${S.ms.length?S.ms.map(m=>`<div class="card tap row" data-a="open" data-v="${m.id}"><div class="row l"><div class="av">${ini(m.messName)}</div><div><b>${esc(m.messName)}</b><div class="mut">${m.role==='manager'?'Manager':'Member'}</div></div></div>${st[m.status]||''}</div>`).join(''):`<div class="card" style="text-align:center"><b>${L('No mess yet','এখনও কোনো মেস নেই')}</b><p class="mut">${L('Create or join a mess.','মেস তৈরি করুন বা যোগ দিন।')}</p></div>`}
   <div class="g"><button data-a="go" data-v="create">${L('Create Mess','মেস তৈরি')}</button><button class="o" data-a="go" data-v="join">${L('Join Mess','যোগ দিন')}</button></div>
   <button class="d" data-a="logout" style="margin-top:16px">${L('Logout','লগআউট')}</button></div>`;
 }
 
 function vCreate(){
-  return `${hd(L('Create Mess','মেস তৈরি করুন'),L('You will be Main Manager','আপনি হবেন মূল ম্যানেজার'))}<div class="pad"><div class="card">
+  return `${hd(L('Create Mess','মেস তৈরি করুন'),L('Main Manager','মূল ম্যানেজার'))}<div class="pad"><div class="card">
   <label>${L('Mess name','মেসের নাম')}</label><input id="mn" maxlength="40"><div class="err" id="err"></div>
   <button data-a="create">${L('Create','তৈরি করুন')}</button></div></div>`;
 }
 function vJoin(){
-  return `${hd(L('Join Mess','মেসে যোগ দিন'),L('Search name or enter code','নাম খুঁজুন অথবা কোড দিন'))}<div class="pad"><div class="card">
-  <label>${L('Mess name or code','মেসের নাম অথবা কোড')}</label><input id="mc" placeholder="Name or MESS-XXXX"><div id="sg"></div>
-  <div class="err" id="err"></div><button data-a="join">${L('Send join request','অনুরোধ পাঠান')}</button></div></div>`;
+  return `${hd(L('Join Mess','মেসে যোগ দিন'),L('Search name or code','নাম বা কোড')}<div class="pad"><div class="card">
+  <label>${L('Mess name or code','মেসের নাম বা কোড')}</label><input id="mc" placeholder="Name or MESS-XXXX"><div id="sg"></div>
+  <div class="err" id="err"></div><button data-a="join">${L('Send request','অনুরোধ পাঠান')}</button></div></div>`;
 }
 
 function vMess(){
   const m=my();if(!m){if(S.wait===S.cur)return hd('MessMate','','M')+'<div class="pad"><div class="card mut pulse">Loading… / লোড হচ্ছে…</div></div>';S.view='home';return vHome()}
-  if(m.status!=='approved'){
-    return `${hd(esc(m.messName),'',ini(m.messName))}<div class="pad"><div class="card" style="text-align:center"><b>${L('Waiting for approval','অনুমোদনের অপেক্ষায়')}</b><p class="mut">${L('Contact your manager.','ম্যানেজারের সাথে যোগাযোগ করুন।')}</p></div><button class="o" data-a="go" data-v="home">${L('My Messes','আমার মেসগুলো')}</button></div>`;
-  }
+  if(m.status!=='approved')return `${hd(esc(m.messName),'',ini(m.messName))}<div class="pad"><div class="card" style="text-align:center"><b>${L('Waiting for approval','অনুমোদনের অপেক্ষায়')}</b></div><button class="o" data-a="go" data-v="home">${L('My Messes','আমার মেসগুলো')}</button></div>`;
+
   const mg=isMgr(),c=calc(),u=S.me.uid,appr=c.ap,t0=td();
+  const pendMem=S.members.filter(x=>x.status==='pending').length;
+  const pendReq=S.rq.filter(x=>x.status==='pending').length;
+  const alerts=S.po.filter(x=>x.type==='alert'&&x.until>=t0).length;
+
+  const topBar=`<div class="top-bar">
+    <div class="row l" style="gap:6px;flex-wrap:wrap">
+      ${alerts?`<span class="bd r" style="cursor:pointer" data-a="qa" data-t="board" data-m="msg">🚨 ${alerts} Alert</span>`:''}
+      ${pendReq?`<span class="bd w" style="cursor:pointer" data-a="qa" data-t="money" data-m="dp">💰 ${pendReq} Pending</span>`:''}
+      ${mg&&pendMem?`<span class="bd" style="cursor:pointer" data-a="tab" data-v="members">👤 ${pendMem} Join</span>`:''}
+      ${!alerts&&!pendReq&&!(mg&&pendMem)?`<span class="mut">${L('All caught up','সব আপডেট')}</span>`:''}
+    </div>
+    <button class="s" data-a="qa" data-t="board" data-m="msg">SMS</button>
+  </div>`;
+
   let body='';
   if(S.tab==='home'){
     const mb=c.bal(u),q=(t,mo,i,l)=>`<button class="q" data-a="qa" data-t="${t}" data-m="${mo}"><div class="ib">${ic(i)}</div>${l}</button>`;
-    const pend=S.members.filter(x=>x.status==='pending').length, prq=S.rq.filter(x=>x.status==='pending').length;
-    body=`${isClosed()?`<div class="card nt"><b>🔒 ${L('Mess Closed','মেস ক্লোজড')}</b> — ${inGrace()?L('7-day download window active.','৭ দিন রিপোর্ট ডাউনলোড করা যাবে।'):L('Request manager for 1-time unlock.','রিপোর্টের জন্য ম্যানেজারের অনুমোদন নিন।')}</div>`:''}
+    const mine=S.rq.filter(x=>x.uid===u&&x.byRole==='manager'&&x.status==='pending');
+    body=`${isClosed()?`<div class="card nt"><b>🔒 ${L('Mess Closed','মেস ক্লোজড')}</b> — ${inGrace()?L('7-day download active','৭ দিন ডাউনলোড চালু'):L('1-time unlock required','১-বার আনলক লাগবে')}</div>`:''}
     <div class="card bal"><span>${L('Your balance this month','এই মাসে আপনার ব্যালেন্স')}</span><b class="${mb<0?'neg':'pos'}">${fmt(Math.round(Math.abs(mb)*100)/100)}</b><span>${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</span>
     <div class="st"><div><b>${fmt(Math.round(c.rate*100)/100)}</b><span>${L('Meal Rate','মিল রেট')}</span></div><div><b>${Math.round(c.me(u)*100)/100}</b><span>${L('Your Meals','আপনার মিল')}</span></div><div><b>${fmt(c.bz)}</b><span>${L('Total Bazar','মোট বাজার')}</span></div></div></div>
     <div class="qa">${q('meals','','meal',L('Meals','মিল'))}${q('money','bazar','cart',L('Bazar','বাজার'))}${q('money','dp','bal',L('Deposit','জমা'))}${q('board','tasks','task',L('Tasks','কাজ'))}</div>
-    ${mg&&(pend||prq)?`<div class="card tap nt" data-a="tab" data-v="more"><b>🔔 ${pend+prq} ${L('pending approvals','অনুমোদন অপেক্ষমাণ')}</b></div>`:''}
+    ${mine.map(r=>`<div class="card"><b>${L('Manager request','ম্যানেজারের অনুরোধ')}</b><div class="mut">${esc(r.type)} · ${r.amt?fmt(r.amt):''}</div><div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">${L('Approve','অনুমোদন')}</button><button class="d s" data-a="rdec" data-v="${r.id}">${L('Reject','বাতিল')}</button></div></div>`).join('')}
     <div class="sw"><button class="s" data-a="rep" data-u="${u}">📄 ${L('My report (PDF)','আমার রিপোর্ট')}</button>${(mg||isClosed())?`<button class="s" data-a="repAll">📊 ${L('Full mess','পুরো মেস')}</button>`:''}</div>`;
   }else if(S.tab==='meals'){
     const list=mg?appr:appr.filter(y=>y.id===u), bf=!!S.mess?.bf;
     const ch=(x,k,l)=>{const ok=canEdit(x.id,S.date,k),on=!!cur(x.id,S.date)[k];return `<button class="ch ${on?'on':''}" ${ok?'':'disabled'} data-a="mt" data-u="${x.id}" data-t="${S.date}" data-k="${k}">${l}</button>`};
-    body=`<div class="card"><b>${L('Multi-day Meal OFF (Range)','একসাথে কয়েকদিনের মিল অফ')}</b><div class="mut">${L('Example: 23rd Lunch to 25th Breakfast','উদাহরণ: ২৩ দুপুর থেকে ২৫ সকাল')}</div>
+    body=`<div class="card"><b>${L('Multi-day Meal OFF (Range)','একসাথে কয়েকদিনের মিল অফ')}</b><div class="mut">${L('e.g. 23rd Lunch to 25th Breakfast','যেমন: ২৩ দুপুর থেকে ২৫ সকাল')}</div>
     <div class="g" style="margin-top:8px"><div><label>${L('From','শুরু')}</label><input type="date" id="rf" value="${t0}"></div><div><label>${L('Meal','বেলা')}</label><select id="rfs"><option value="b">Breakfast</option><option value="l" selected>Lunch</option><option value="d">Dinner</option></select></div><div><label>${L('To','শেষ')}</label><input type="date" id="rt" value="${t0}"></div><div><label>${L('Meal','বেলা')}</label><select id="rts"><option value="b">Breakfast</option><option value="l">Lunch</option><option value="d" selected>Dinner</option></select></div></div>
     <button data-a="rangeOff">${L('Turn OFF Range','রেঞ্জ অনুযায়ী অফ করুন')}</button></div>
-    <div class="card"><label>${L('Single Day Date','তারিখ')}</label><input type="date" id="dt" value="${S.date}" style="margin-bottom:0"></div>
+    <div class="card"><label>${L('Date','তারিখ')}</label><input type="date" id="dt" value="${S.date}" style="margin-bottom:0"></div>
     ${list.map(x=>`<div class="card"><div class="row l"><div class="av">${ini(x.name)}</div><b>${esc(x.name)}</b></div><div class="chs">${bf?ch(x,'b',L('Breakfast','সকাল')):''}${ch(x,'l',L('Lunch','দুপুর'))}${ch(x,'d',L('Dinner','রাত'))}</div>
-    ${!isMgr()&&x.id===u?['b','l','d'].filter(k=>(k!=='b'||bf)&&!canEdit(u,S.date,k)).map(k=>`<div class="mut" style="margin-top:6px">${shiftReason(S.date,k)} · <a href="#" data-a="spOff" data-t="${S.date}" data-k="${k}">${L('Apply to manager','অনুমোদন চান')}</a></div>`).join(''):''}</div>`).join('')}`;
+    ${!mg&&x.id===u?['b','l','d'].filter(k=>(k!=='b'||bf)&&!canEdit(u,S.date,k)).map(k=>`<div class="mut" style="margin-top:6px">${shiftReason(S.date,k)} · <a href="#" data-a="spOff" data-t="${S.date}" data-k="${k}">${L('Ask manager','অনুমোদন চান')}</a></div>`).join(''):''}</div>`).join('')}`;
   }else if(S.tab==='money'){
     const dp=S.mon==='dp', list=(dp?S.dp:S.bz).slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
     const prq=S.rq.filter(x=>x.status==='pending'&&(dp?x.type==='pay':x.type==='baz'));
@@ -359,13 +367,14 @@ function vMess(){
     <div class="card">${appr.filter(x=>x.id!==u).map(x=>{const ok=canSeeBal(x.id),rq=S.accessReqs.find(r=>r.requesterUid===u&&r.targetUid===x.id);return `<div class="row" style="padding:8px 0;border-top:1px solid var(--b)"><div><b>${esc(x.name)}</b><div class="mut">${ok?fmt(c.bal(x.id)):'🔒 Hidden'}</div></div>${ok?'<span class="bd">Allowed</span>':rq?.status==='pending'?'<span class="bd w">Pending</span>':`<button class="s" data-a="reqBal" data-v="${x.id}">${L('Request','অনুমতি চান')}</button>`}</div>`}).join('')}</div>`;
   }else if(S.tab==='board'){
     const myCnt=S.po.filter(x=>x.byUid===u).length, b=S.bsub;
-    const feed=S.po.filter(x=>x.until>=t0&&(x.to==='all'||x.to===u||x.byUid===u)).sort(byAt);
-    body=`<div class="seg"><button class="${b==='msg'?'on':''}" data-a="bsub" data-v="msg">${L('Messages','বার্তা')} (${myCnt}/30)</button><button class="${b==='tasks'?'on':''}" data-a="bsub" data-v="tasks">${L('Bazar Cycle','বাজার')}</button></div>
-    ${b==='msg'?`<div class="card"><label>${L('Send to','কাকে')}</label><select id="pto"><option value="all">${L('Everyone','সবাই')}</option>${appr.filter(x=>x.id!==u).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
-    ${mg?`<div class="g"><div><label>${L('Type','ধরন')}</label><select id="pty"><option value="msg">Notice/SMS</option><option value="alert">🚨 Pop-up</option></select></div><div><label>${L('Poll','ভোট')}</label><select id="ppl"><option value="0">No</option><option value="1">Agree/Disagree</option></select></div></div>`:''}
-    <label>${L('Message (max 300 chars)','বার্তা (৩০০ অক্ষর)')}</label><textarea id="ptx" maxlength="300" rows="2"></textarea>
+    const feed=S.po.filter(x=>x.until>=t0&&(S.smsFilter==='all'?(x.to==='all'||x.to===u||x.byUid===u):(x.to===u||x.byUid===u))).sort(byAt);
+    body=`<div class="seg"><button class="${b==='msg'?'on':''}" data-a="bsub" data-v="msg">SMS (${myCnt}/30)</button><button class="${b==='tasks'?'on':''}" data-a="bsub" data-v="tasks">${L('Bazar Cycle','বাজার')}</button></div>
+    ${b==='msg'?`<div class="seg"><button class="${S.smsFilter==='all'?'on':''}" data-a="smsF" data-v="all">${L('Group & DM','সব')}</button><button class="${S.smsFilter==='dm'?'on':''}" data-a="smsF" data-v="dm">${L('Direct SMS','ইনবক্স')}</button></div>
+    <div class="card"><label>${L('Send to','কাকে')}</label><select id="pto"><option value="all">${L('Everyone','সবাই')}</option>${appr.filter(x=>x.id!==u).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+    ${mg?`<div class="g"><div><label>${L('Type','ধরন')}</label><select id="pty"><option value="msg">SMS/Notice</option><option value="alert">🚨 Pop-up</option></select></div><div><label>${L('Views','কতবার')}</label><select id="pmv"><option value="1">1</option><option value="2" selected>2</option><option value="99">All days</option></select></div></div>`:''}
+    <label>${L('Message (max 300)','বার্তা (৩০০)')}</label><textarea id="ptx" maxlength="300" rows="2"></textarea>
     <div class="err" id="err"></div><button data-a="post" ${myCnt>=30?'disabled':''}>${myCnt>=30?L('Limit 30 reached','৩০ লিমিট পূর্ণ'):L('Send','পাঠান')}</button></div>
-    ${feed.map(x=>{const vs=S.vt.filter(v=>v.post===x.id),y=vs.filter(v=>v.v==='yes').length,n=vs.filter(v=>v.v==='no').length,tot=y+n||1;return `<div class="card ${x.type==='alert'?'al':''}"><div class="row"><b>${esc(x.by)}</b><span class="bd">${x.type==='alert'?'🚨 Alert':x.poll?'🗳️ Poll':'SMS'}</span></div><div style="margin:6px 0;white-space:pre-wrap">${esc(x.text)}</div>${x.poll?`<div class="bar"><i style="width:${Math.round(y/tot*100)}%"></i></div><div class="chs"><button class="ch" data-a="vote" data-p="${x.id}" data-v="yes">👍 ${y}</button><button class="ch" data-a="vote" data-p="${x.id}" data-v="no">👎 ${n}</button></div>`:''}<div class="row" style="margin-top:6px"><span class="mut">until ${dm(x.until)}</span>${(x.byUid===u||mg)?`<button class="d s" data-a="pdel" data-v="${x.id}">✕</button>`:''}</div></div>`}).join('')}`
+    ${feed.map(x=>`<div class="card ${x.type==='alert'?'al':''}"><div class="row"><b>${esc(x.by)}${x.to!=='all'?' → '+(x.to===u?'you':esc(nm(x.to))):''}</b><span class="bd">${x.type==='alert'?'🚨 Alert':'SMS'}</span></div><div style="margin:6px 0;white-space:pre-wrap">${esc(x.text)}</div><div class="row" style="margin-top:6px"><span class="mut">until ${dm(x.until)}</span>${(x.byUid===u||mg)?`<button class="d s" data-a="pdel" data-v="${x.id}">✕</button>`:''}</div></div>`).join('')}`
     :`<div class="card"><b>${L('Bazar Summary','বাজারের হিসাব')}</b>${appr.map(mem=>{const ts=S.tk.filter(t=>t.uid===mem.id&&t.kind==='bazar'),done=ts.filter(t=>t.status==='done').length,act=ts.find(t=>t.status==='open'&&t.date<=t0),nxt=ts.find(t=>t.status==='open'&&t.date>t0);return `<div class="row" style="padding:8px 0;border-top:1px solid var(--b)"><div><b>${esc(mem.name)}</b><div class="mut">Done: ${done} times</div></div><span class="bd">${act?'🔄 Running':nxt?'⏳ Next '+dm(nxt.date):'Done'}</span></div>`}).join('')}</div>
     ${mg?`<div class="card"><b>${L('Assign Bazar Cycle','বাজার সাইকেল দিন')}</b><select id="tu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><div class="g"><input type="date" id="tfrom" value="${t0}"><input type="date" id="tto" value="${t0}"></div><button data-a="taskCycle">${L('Assign','এসাইন')}</button></div>`:''}
     ${S.tk.map(t=>`<div class="card row"><div><b>🛒 ${esc(t.name)}</b><div class="mut">${dm(t.date)} · ${t.status}</div></div>${(t.uid===u||mg)&&t.status==='open'?`<button class="s" data-a="tdone" data-v="${t.id}">Done</button>`:''}</div>`).join('')}`}`;
@@ -387,21 +396,36 @@ function vMess(){
     :`<div class="card"><b>${L('Forgot ID/Password?','আইডি/পাসওয়ার্ড ভুলে গেছেন?')}</b><button class="o" data-a="reqRst">${L('Request Reset Code','রিসেট অনুরোধ')}</button></div>`;
   }
   const tb=(k,i,l,cn)=>`<button class="${cn?'cn ':''}${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ic(i)}${cn?'':`<span>${l}</span>`}</button>`;
-  return `${hd(esc(m.messName),(mg?'Manager':'Member')+' · '+S.mk,ini(m.messName),S.tab==='home')}<div class="pad${S.tab==='home'?' up':''}">${body}</div>
+  return `${topBar}${hd(esc(m.messName),(mg?'Manager':'Member')+' · '+S.mk,ini(m.messName),S.tab==='home')}<div class="pad${S.tab==='home'?' up':''}">${body}</div>
   <div class="tabs">${tb('home','home',L('Home','হোম'))}${tb('money','bal',L('Money','টাকা'))}${tb('meals','meal','',1)}${tb('board','chat',L('Board','বোর্ড'))}${tb('more','menu',L('More','আরও'))}</div>`;
 }
 
+function repHtml(uid){
+  const c=calc(),x=S.members.find(y=>y.id===uid)||{name:S.me.name,id:uid},p=c.per[uid]||{meals:0,guest:0,me:0,mc:0,share:0,op:0,dep:0,baz:0,fine:0,cost:0,paid:0,bal:0},bf=!!S.mess?.bf,t=td(),mm={};
+  const ms=S.mess?.start||'',st0=startOf(x),st=ms>st0?ms:st0,r2=n=>Math.round(n*100)/100;
+  S.meals.forEach(y=>mm[y.id]=y);
+  const rows=[];
+  for(let i=1;i<=31;i++){const d=S.mk+'-'+String(i).padStart(2,'0');if(d>t)break;if(d<st)continue;const o=mm[d+'_'+uid]||{l:1,d:1},v=k=>o[k]?'✓':'–';
+    rows.push(`<tr><td>${d.slice(8)}/${d.slice(5,7)}</td>${bf?`<td>${v('b')}</td>`:''}<td>${v('l')}</td><td>${v('d')}</td></tr>`)}
+  const dep=S.dp.filter(y=>y.uid===uid).sort((a,b)=>a.date.localeCompare(b.date));
+  const box=(l,v)=>`<div class="rb"><span>${l}</span><b>${v}</b></div>`,ln=(l,v)=>`<tr><td>${l}</td><td style="text-align:right">${v}</td></tr>`,bal=r2(p.bal);
+  return `<div class="rw"><div class="rh"><div class="r1">${L('Monthly Statement','মাসিক হিসাব')}</div><h2>${esc(S.mess?.name||'')}</h2><div>${esc(x.name)} · ${S.mk}</div></div>
+  <div class="rg">${box(L('Meals','মিল'),r2(p.me))}${box(L('Rate','রেট'),fmt(r2(c.rate)))}${box(L('Meal Cost','মিল খরচ'),fmt(r2(p.mc)))}${box(L('Bill Share','বিল'),fmt(r2(p.share)))}</div>
+  <table class="rt"><tr><th colspan="2">${L('Account','হিসাব')}</th></tr>${ln(L('Opening','পূর্বের জের'),fmt(p.op))}${ln(L('Deposit','জমা'),fmt(p.dep))}${ln(L('Bazar','বাজার'),fmt(p.baz))}${ln(L('Fines','জরিমানা'),fmt(p.fine))}${ln(L('Total cost','মোট খরচ'),fmt(r2(p.cost)))}</table>
+  <div class="rbal" style="margin-top:10px">${bal<0?L('Due','বকেয়া'):L('Remaining','বাকি')}: <b>${fmt(Math.abs(bal))}</b></div>
+  <h4>${L('Daily meals','দৈনিক মিল')}</h4><table class="rt"><tr><th>${L('Date','তারিখ')}</th>${bf?`<th>${L('B','সকাল')}</th>`:''}<th>${L('L','দুপুর')}</th><th>${L('D','রাত')}</th></tr>${rows.join('')}</table>
+  <h4>${L('Deposits','জমা')}</h4>${dep.length?`<table class="rt">${dep.map(y=>`<tr><td>${dm(y.date)}</td><td>${esc(y.method||'')} ${esc(y.note||'')}</td><td style="text-align:right">${fmt(y.amt)}</td></tr>`).join('')}</table>`:'<div class="mut">—</div>'}
+  <div class="rf">Generated ${t} · MessMate</div></div>`;
+}
+
 function render(){
-  const v={
-    boot:()=>`<div style="display:grid;place-items:center;height:100vh;gap:10px;text-align:center"><div><div class="lg pulse" style="background:var(--p);color:#fff;width:62px;height:62px;font-size:28px;margin:0 auto 10px">M</div><b style="font-size:16px">MessMate</b><div class="mut">Connecting…</div></div></div>`,
-    auth:vAuth,home:vHome,create:vCreate,join:vJoin,mess:vMess
-  }[S.view];
+  const v={boot:()=>`<div style="display:grid;place-items:center;height:80vh"><div class="lg pulse" style="background:var(--p);color:#fff;width:64px;height:64px;font-size:28px">M</div></div>`,auth:vAuth,home:vHome,create:vCreate,join:vJoin,mess:vMess}[S.view];
   A.innerHTML=v?v():vAuth();
 }
 
 const acts={
-  mode:d=>{S.mode=d.v;render()},go:d=>{S.view=d.v;render()},tab:d=>{S.tab=d.v;render()},mon:d=>{S.mon=d.v;render()},bsub:d=>{S.bsub=d.v;render()},
-  qa:d=>{S.tab=d.t;if(d.m){if(d.t==='board')S.bsub=d.m;else S.mon=d.m}render()},
+  mode:d=>{S.mode=d.v;render()},go:d=>{S.view=d.v;render()},tab:d=>{S.tab=d.v;render();scrollTo(0,0)},mon:d=>{S.mon=d.v;render()},bsub:d=>{S.bsub=d.v;render()},smsF:d=>{S.smsFilter=d.v;render()},
+  qa:d=>{S.tab=d.t;if(d.m){if(d.t==='board')S.bsub=d.m;else S.mon=d.m}render();scrollTo(0,0)},
   open:d=>enter(d.v),dno:closeDlg,dok:()=>{const f=S.dlg?.cb;closeDlg();f&&f()},
   logout:()=>ask(L('Logout?','লগআউট?'),L('Login again with password.','আবার লগইন করতে পাসওয়ার্ড লাগবে।'),L('Logout','লগআউট'),()=>signOut(auth)),
   async auth(){
@@ -433,7 +457,7 @@ const acts={
   async rangeOff(){
     const items=enumerateRange(val('rf'),val('rfs'),val('rt'),val('rts')),bt=writeBatch(db),u=S.me.uid;let ok=0,sk=0;
     for(const it of items){if(!canEdit(u,it.date,it.shift)){sk++;continue}const o=cur(u,it.date);bt.set(doc(db,'messes',S.cur,'meals',it.date+'_'+u),{uid:u,date:it.date,b:it.shift==='b'?0:(o.b?1:0),l:it.shift==='l'?0:(o.l?1:0),d:it.shift==='d'?0:(o.d?1:0),by:S.me.name},{merge:true});ok++}
-    if(ok)await bt.commit();toast(`${ok} turned OFF${sk?` (${sk} past cutoff)`:''}`);
+    if(ok)await bt.commit();toast(`${ok} OFF${sk?` (${sk} past cutoff)`:''}`);
   },
   async spOff(d){await addDoc(collection(db,'messes',S.cur,'reqs'),{type:'meal',byRole:'member',uid:S.me.uid,name:S.me.name,date:d.t,k:d.k,v:0,status:'pending',byUid:S.me.uid,at:serverTimestamp()});toast('Sent to manager / ম্যানেজারে পাঠানো হয়েছে')},
   async mreq(){const dp=S.mon==='dp',amt=parseFloat(val('pa'));if(!(amt>0))return msg('Valid amount required.');await addDoc(collection(db,'messes',S.cur,'reqs'),{type:dp?'pay':'baz',byRole:'member',uid:S.me.uid,name:S.me.name,amt,method:dp?val('pm'):'',note:val('pn').slice(0,60),date:td(),status:'pending',byUid:S.me.uid,at:serverTimestamp()});toast('Sent for approval')},
@@ -441,7 +465,7 @@ const acts={
   async delm(d){await deleteDoc(doc(db,'messes',S.cur,d.c,d.v))},
   async reqBal(d){await addDoc(collection(db,'messes',S.cur,'accessReqs'),{requesterUid:S.me.uid,targetUid:d.v,status:'pending',at:serverTimestamp()});toast('Requested')},
   async appBal(d){await updateDoc(doc(db,'messes',S.cur,'accessReqs',d.v),{status:'approved'})},
-  async post(){if(S.po.filter(x=>x.byUid===S.me.uid).length>=30)return msg('30 limit reached.');const tx=val('ptx').slice(0,300);if(!tx)return msg('Write message.');const dd=new Date();dd.setDate(dd.getDate()+2);await addDoc(collection(db,'messes',S.cur,'posts'),{text:tx,to:val('pto')||'all',type:isMgr()?(val('pty')||'msg'):'msg',poll:isMgr()&&val('ppl')==='1',dismissedBy:[],until:ymd(dd),by:S.me.name,byUid:S.me.uid,at:serverTimestamp()});$('#ptx').value='';toast('Sent')},
+  async post(){if(S.po.filter(x=>x.byUid===S.me.uid).length>=30)return msg('30 limit reached.');const tx=val('ptx').slice(0,300);if(!tx)return msg('Write message.');const dd=new Date();dd.setDate(dd.getDate()+2);await addDoc(collection(db,'messes',S.cur,'posts'),{text:tx,to:val('pto')||'all',type:isMgr()?(val('pty')||'msg'):'msg',maxViews:isMgr()?(parseInt(val('pmv'))||2):99,views:{},dismissedBy:[],until:ymd(dd),by:S.me.name,byUid:S.me.uid,at:serverTimestamp()});$('#ptx').value='';toast('Sent')},
   async ackAl(d){await updateDoc(doc(db,'messes',S.cur,'posts',d.v),{dismissedBy:[S.me.uid]});closeDlg()},
   async vote(d){await setDoc(doc(db,'messes',S.cur,'votes',d.p+'_'+S.me.uid),{post:d.p,uid:S.me.uid,v:d.v,at:serverTimestamp()})},
   async pdel(d){await deleteDoc(doc(db,'messes',S.cur,'posts',d.v))},
@@ -455,7 +479,7 @@ const acts={
   async reqRst(){await addDoc(collection(db,'messes',S.cur,'resets'),{uid:S.me.uid,username:S.me.username||'',status:'pending',at:serverTimestamp()});toast('Requested')},
   async appRst(d){await updateDoc(doc(db,'messes',S.cur,'resets',d.v),{status:'approved',code:'RST-'+Math.floor(100000+Math.random()*900000)})},
   wa(){window.open('https://wa.me/?text='+encodeURIComponent(`Join "${S.mess.name}" on MessMate.\nCode: ${S.mess.code}`),'_blank')},
-  rep(d){const u=d.u||S.me.uid,c=calc(),p=c.per[u]||{};$('#rp').innerHTML=`<div class="rbar np"><button onclick="print()">Save PDF</button><button class="o" data-a="rpx">Close</button></div><div class="rw"><div class="rh"><h2>${esc(S.mess?.name||'')}</h2><div>${esc(nm(u))} · ${S.mk}</div></div><div class="rg"><div class="rb"><span>Meals</span><b>${p.me||0}</b></div><div class="rb"><span>Rate</span><b>${fmt(c.rate)}</b></div><div class="rb"><span>Deposit</span><b>${fmt(p.dep||0)}</b></div><div class="rb"><span>Balance</span><b>${fmt(p.bal||0)}</b></div></div></div>`;$('#rp').style.display='block'},
+  rep(d){const u=d.u||S.me.uid;$('#rp').innerHTML=`<div class="rbar np"><button onclick="print()">Save PDF</button><button class="o" data-a="rpx">Close</button></div>`+repHtml(u);$('#rp').style.display='block'},
   repAll(){const c=calc();$('#rp').innerHTML=`<div class="rbar np"><button onclick="print()">Save PDF</button><button class="o" data-a="rpx">Close</button></div><div class="rw"><div class="rh"><h2>${esc(S.mess?.name||'')} — Full Report</h2></div><table class="rt"><tr><th>Member</th><th>Meals</th><th>Balance</th></tr>${c.ap.map(x=>`<tr><td>${esc(x.name)}</td><td>${c.me(x.id)}</td><td>${fmt(c.bal(x.id))}</td></tr>`).join('')}</table></div>`;$('#rp').style.display='block'},
   rpx(){$('#rp').style.display='none'}
 };
