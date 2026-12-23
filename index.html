@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#E11D48">
+<meta name="theme-color" content="#2563EB">
 <title>MessMate</title>
 <style>
-:root{--p:#E11D48;--pd:#BE123C;--a:#9F1239;--bg:#FFF9F6;--c:#fff;--t:#1F1418;--m:#8B6F76;--b:#F1E3E1;--tint:#FFE8EC;--gold:#C9A227;--r:#DC2626;--ok:#0F9D6B;--grn:#10B981;--amb:#FFF4DE;--ambt:#7A4A00;--sh-sm:0 1px 3px rgba(120,20,40,.06);--sh:0 10px 30px -18px rgba(190,30,70,.35)}
-@media(prefers-color-scheme:dark){:root{--bg:#140E11;--c:#1E1419;--t:#F8E9EC;--m:#B9949D;--b:#3A2128;--gold:#E5C453;--r:#FB7185;--ok:#34D399;--amb:rgba(226,176,74,.16);--ambt:#F3D58A;--sh-sm:0 1px 3px rgba(0,0,0,.5);--sh:0 12px 28px -16px rgba(0,0,0,.8)}}
+:root{--p:#2563EB;--pd:#1D4ED8;--a:#1E40AF;--btnT:#fff;--bg:#F5F7FB;--c:#fff;--t:#0F172A;--m:#64748B;--b:#BFDBFE;--tint:#EFF6FF;--gold:#F59E0B;--r:#DC2626;--ok:#0F9D6B;--grn:#10B981;--amb:#FEF3C7;--ambt:#92400E;--sh-sm:0 1px 3px rgba(15,23,42,.06);--sh:0 10px 30px -18px rgba(30,64,175,.35)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 #app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:118px}
 small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 .boot{display:grid;place-items:center;height:85vh;gap:14px;text-align:center;padding:24px}
-.boot .logo{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#9F1239,#E11D48 45%,#FB7185);color:#fff;font-weight:800;font-size:30px;display:grid;place-items:center;box-shadow:0 16px 40px -12px rgba(225,29,72,.65);animation:bootPulse 1.6s ease-in-out infinite}
+.boot .logo{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,var(--a),var(--p) 45%,var(--pd));color:#fff;font-weight:800;font-size:30px;display:grid;place-items:center;box-shadow:0 16px 40px -12px var(--p);animation:bootPulse 1.6s ease-in-out infinite}
 .boot-title{font-size:22px;font-weight:800;color:var(--pd)}
 .boot-sub{font-size:13px;color:var(--m);max-width:300px}
 .boot-dots{display:flex;gap:6px}
@@ -33,7 +32,7 @@ small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 .bdg{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#3a2a00;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid var(--p)}
 .pad{padding:0 14px;margin-top:12px;position:relative;z-index:3}
 .pad.up{margin-top:-56px}
-.card{background:var(--c);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--sh-sm);border:1px solid rgba(225,29,72,.05);animation:cardIn .2s ease-out both}
+.card{background:var(--c);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--sh-sm);border:1px solid color-mix(in srgb,var(--p) 10%,transparent);animation:cardIn .2s ease-out both}
 .card.tap{cursor:pointer;transition:transform .12s}.card.tap:active{transform:scale(.985)}
 .card.unread{border-left:3px solid var(--p)}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px)}}
@@ -44,10 +43,10 @@ small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 .av{width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--pd);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
 input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--b);border-radius:12px;background:var(--bg);color:var(--t);font:inherit;margin:4px 0 10px;outline:0;transition:border-color .15s;-webkit-appearance:none;appearance:none}
 textarea{resize:vertical;min-height:60px;font-family:inherit}
-input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(225,29,72,.14);background:var(--c)}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent);background:var(--c)}
 label{font-size:12px;color:var(--m);font-weight:600}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238B6F76' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--p);color:#fff;font-weight:600;width:100%;transition:transform .1s;box-shadow:0 6px 14px -8px var(--p)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2364748B' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--p);color:var(--btnT);font-weight:600;width:100%;transition:transform .1s;box-shadow:0 6px 14px -8px var(--p)}
 button:active{transform:scale(.97)}
 button.s{background:var(--tint);color:var(--pd);width:auto;padding:8px 14px;font-size:13px;box-shadow:none;border-radius:10px}
 button.o{background:transparent;color:var(--p);border:1.5px solid var(--p);box-shadow:none}
@@ -59,7 +58,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .seg::-webkit-scrollbar{display:none}
 .seg button{background:none;color:var(--m);box-shadow:none;padding:9px 10px;font-size:13px;border-radius:9px;white-space:nowrap;flex:1;min-width:fit-content}
 .seg button.on{background:var(--c);color:var(--pd);box-shadow:var(--sh-sm)}
-.tabs{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;background:var(--c);border-radius:24px;padding:6px;box-shadow:0 12px 32px -10px rgba(5,40,36,.45);border:1px solid rgba(225,29,72,.06);z-index:5}
+.tabs{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;background:var(--c);border-radius:24px;padding:6px;box-shadow:0 12px 32px -10px rgba(5,40,36,.45);border:1px solid var(--b);z-index:5}
 .tabs button{background:none;color:var(--m);box-shadow:none;border-radius:16px;font-size:11px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button.on{color:var(--pd);background:var(--tint)}
 .tabs button.cn{width:54px;height:54px;border-radius:50%;margin:-26px auto 0;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;justify-content:center;box-shadow:0 8px 18px -6px var(--p);border:3px solid var(--bg)}
@@ -88,13 +87,14 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 .ch.on{background:var(--grn);color:#fff;border-color:var(--grn)}
 .ch.off-edit{background:var(--bg);color:var(--m);border:1.5px solid var(--b)}
 .ch.green{background:var(--grn);color:#fff;border-color:var(--grn)}
-.ch.redlock{background:rgba(220,38,38,.8);color:#fff;border-color:transparent;opacity:.85}
+.ch.redlock{background:rgba(220,38,38,.85);color:#fff;border-color:transparent;opacity:.9}
 .mcol small{font-size:9.5px;opacity:.7;margin-top:3px;line-height:1.2}
 .chart-wrap{padding:6px 0}
 .chart-title{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--m);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
-.emerg{background:linear-gradient(135deg,#991B1B,#DC2626);color:#fff;padding:9px 14px;border-radius:14px;margin-bottom:10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.emerg{background:linear-gradient(135deg,#B91C1C,#DC2626);color:#fff;padding:9px 14px;border-radius:14px;margin-bottom:10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ruleban{background:linear-gradient(135deg,var(--a),var(--p));color:#fff;padding:9px 14px;border-radius:14px;margin-bottom:10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
 .frozen-banner{background:linear-gradient(135deg,#1F2937,#374151);color:#fff;padding:10px 14px;border-radius:14px;margin-bottom:10px;font-size:13px;display:flex;align-items:center;gap:8px}
-.m-app{background:var(--c);border-radius:20px;box-shadow:var(--sh-sm);border:1px solid rgba(225,29,72,.06);overflow:hidden;margin-bottom:10px}
+.m-app{background:var(--c);border-radius:20px;box-shadow:var(--sh-sm);border:1px solid color-mix(in srgb,var(--p) 10%,transparent);overflow:hidden;margin-bottom:10px}
 .m-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
 .m-head h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .m-icon-btn{width:36px;height:36px;border-radius:50%;padding:0;background:var(--bg);color:var(--t);display:grid;place-items:center;box-shadow:none;border:1px solid var(--b)}
@@ -104,7 +104,7 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 .m-pills{display:flex;gap:8px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none}
 .m-pills::-webkit-scrollbar{display:none}
 .m-pill{width:auto;padding:7px 16px;border-radius:99px;background:var(--bg);color:var(--t);font-size:13px;font-weight:600;box-shadow:none;border:1px solid var(--b);flex:none}
-.m-pill.on{background:rgba(225,29,72,.14);color:var(--pd);border-color:rgba(225,29,72,.35)}
+.m-pill.on{background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--pd);border-color:color-mix(in srgb,var(--p) 35%,transparent)}
 .m-list{padding:0 6px 8px}
 .m-item{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:14px;cursor:pointer;transition:background .12s}
 .m-item:active{background:var(--bg)}
@@ -126,7 +126,7 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 .m-stack .m-av:nth-child(1){left:0;top:0;z-index:2}
 .m-stack .m-av:nth-child(2){right:0;bottom:0;z-index:1}
 .m-stack .m-online{right:0;bottom:0;z-index:3}
-.chat-shell{background:var(--c);border-radius:20px;box-shadow:var(--sh-sm);border:1px solid rgba(225,29,72,.06);overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 180px);min-height:460px}
+.chat-shell{background:var(--c);border-radius:20px;box-shadow:var(--sh-sm);border:1px solid color-mix(in srgb,var(--p) 10%,transparent);overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 180px);min-height:460px}
 .chat-topbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid var(--p);background:var(--c)}
 .chat-topbar .m-av{width:38px;height:38px;font-size:14px}
 .chat-top-title{flex:1;min-width:0}
@@ -163,7 +163,7 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 .tg:checked{background:var(--p)}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
 .tg:checked::after{transform:translateX(18px)}
-.ov{position:fixed;inset:0;background:rgba(20,8,12,.55);display:grid;place-items:center;padding:20px;z-index:30;animation:ovIn .18s;backdrop-filter:blur(3px)}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:20px;z-index:30;animation:ovIn .18s;backdrop-filter:blur(3px)}
 @keyframes ovIn{from{opacity:0}}
 .dg{background:var(--c);border-radius:22px;padding:20px;width:100%;max-width:360px;animation:dgIn .2s cubic-bezier(.2,.9,.3,1.3);max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px -20px rgba(0,0,0,.4)}
 @keyframes dgIn{from{opacity:0;transform:scale(.92) translateY(10px)}}
@@ -182,32 +182,33 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 .theme-dot{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid var(--b);padding:0;box-shadow:none;position:relative;cursor:pointer}
 .theme-dot.on{border-color:var(--t);box-shadow:0 0 0 2px var(--t)}
 .theme-dot.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.custom-color-row{display:flex;gap:8px;align-items:center;margin-top:8px}
-.custom-color-row input[type=color]{width:48px;height:48px;padding:2px;border-radius:12px;border:1.5px solid var(--b);cursor:pointer;margin:0;flex:none}
-.custom-color-row input[type=text]{flex:1;margin:0;padding:12px;text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:.05em}
-.phone-link{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:var(--tint);color:var(--pd);border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid rgba(225,29,72,.2)}
-.payacc{background:linear-gradient(135deg,rgba(225,29,72,.08),var(--c));border:1px solid rgba(225,29,72,.2);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.cust-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--b)}
+.cust-row:last-of-type{border:0}
+.cust-row label{margin:0;font-size:13px;color:var(--t);font-weight:500}
+.cust-row input[type=color]{width:44px;height:36px;padding:2px;border-radius:10px;border:1.5px solid var(--b);cursor:pointer;margin:0;flex:none;background:var(--c)}
+.phone-link{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:var(--tint);color:var(--pd);border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid color-mix(in srgb,var(--p) 20%,transparent)}
+.payacc{background:linear-gradient(135deg,color-mix(in srgb,var(--p) 8%,var(--c)),var(--c));border:1px solid color-mix(in srgb,var(--p) 20%,transparent);border-radius:14px;padding:11px 13px;margin-bottom:8px}
 .payacc .type-badge{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--pd);padding:2px 7px;background:var(--tint);border-radius:6px;display:inline-block;margin-bottom:5px}
 .payacc .num{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--t);font-family:ui-monospace,monospace}
 .payacc .name{font-size:11.5px;color:var(--m);margin-top:2px}
 .tx-card{background:linear-gradient(135deg,rgba(15,157,107,.1),var(--c));border:1.5px solid rgba(15,157,107,.3);border-radius:14px;padding:12px}
-.tx-id{font-family:ui-monospace,monospace;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--pd);background:var(--tint);padding:4px 10px;border-radius:7px;display:inline-block}
-.closed{background:linear-gradient(135deg,#3F1D24,#7A1F2E);color:#fff;border-radius:22px;padding:22px;text-align:center;margin-bottom:12px}
+.tx-id{font-family:ui-monospace,monospace;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--pd);background:var(--tint);padding:3px 9px;border-radius:7px;display:inline-block}
+.closed{background:linear-gradient(135deg,#1E3A8A,#2563EB);color:#fff;border-radius:22px;padding:22px;text-align:center;margin-bottom:12px}
 .closed h2{margin:8px 0 4px;font-size:20px}.closed p{margin:4px 0 0;opacity:.85;font-size:13px}
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.feat{background:var(--c);border-radius:14px;padding:10px 12px;box-shadow:var(--sh-sm);border:1px solid rgba(225,29,72,.05);display:flex;align-items:center;gap:8px}
+.feat{background:var(--c);border-radius:14px;padding:10px 12px;box-shadow:var(--sh-sm);border:1px solid color-mix(in srgb,var(--p) 8%,transparent);display:flex;align-items:center;gap:8px}
 .feat .fic{width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--pd);display:grid;place-items:center;flex:none}
 .feat b{font-size:12.5px;display:block;line-height:1.2}.feat span{font-size:10.5px;color:var(--m)}
-#rp{display:none;position:fixed;inset:0;background:#fff;color:#1F1418;overflow:auto;z-index:50}
-.rbar{display:flex;gap:10px;padding:12px;position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e9ec;z-index:1}
-.rw{max-width:760px;margin:0 auto;padding:14px;color:#1F1418;background:#fff}
-.rh{background:linear-gradient(135deg,#BE123C,#FB7185);color:#fff;border-radius:18px;padding:18px}
+#rp{display:none;position:fixed;inset:0;background:#fff;color:#111827;overflow:auto;z-index:50}
+.rbar{display:flex;gap:10px;padding:12px;position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7eb;z-index:1}
+.rw{max-width:760px;margin:0 auto;padding:14px;color:#111827;background:#fff}
+.rh{background:linear-gradient(135deg,#1E40AF,#2563EB);color:#fff;border-radius:18px;padding:18px}
 .rh h2{margin:2px 0 4px;font-size:22px;color:#fff}.r1{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;color:#fff}
 .rg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.rb{background:#FFF1F3;border-radius:12px;padding:10px;color:#1F1418}.rb span{display:block;font-size:11px;color:#6B5560;font-weight:600}.rb b{font-size:16px;color:#1F1418;font-weight:700}
-.rbal{font-size:15px;padding:12px;border-radius:12px;background:#FFF1F3;color:#1F1418}.rbal b{font-size:20px;font-weight:800}
-.rt{width:100%;border-collapse:collapse;font-size:13px;color:#1F1418}.rt th{background:#FFE9ED;text-align:left;padding:6px 8px;font-size:12px;color:#1F1418;font-weight:700}.rt td{padding:5px 8px;border-bottom:1px solid #e5e9ec;color:#1F1418}
-#rp h4{margin:16px 0 6px;font-size:14px;color:#1F1418;font-weight:700}.rf{font-size:11px;color:#6B5560;border-top:1px solid #e5e9ec;padding-top:8px;margin-top:16px}
+.rb{background:#EFF6FF;border-radius:12px;padding:10px;color:#111827}.rb span{display:block;font-size:11px;color:#4B5563;font-weight:600}.rb b{font-size:16px;color:#111827;font-weight:700}
+.rbal{font-size:15px;padding:12px;border-radius:12px;background:#EFF6FF;color:#111827}.rbal b{font-size:20px;font-weight:800}
+.rt{width:100%;border-collapse:collapse;font-size:13px;color:#111827}.rt th{background:#EFF6FF;text-align:left;padding:6px 8px;font-size:12px;color:#111827;font-weight:700}.rt td{padding:5px 8px;border-bottom:1px solid #e5e7eb;color:#111827}
+#rp h4{margin:16px 0 6px;font-size:14px;color:#111827;font-weight:700}.rf{font-size:11px;color:#4B5563;border-top:1px solid #e5e7eb;padding-top:8px;margin-top:16px}
 @media print{body>*:not(#rp){display:none!important}#rp{position:static;display:block!important;overflow:visible}.np{display:none!important}@page{margin:12mm}}
 .pdf-capture .rw{max-width:none!important;padding:0!important;margin:0!important}
 #pp .ov{z-index:40}
@@ -216,6 +217,8 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 .grp-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--b);cursor:pointer}
 .grp-row:last-child{border:0}
 .grp-row.sel .grp-chk{background:var(--p);border-color:var(--p);color:#fff}
+.sugrow{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 8px}
+.sug{width:auto;padding:5px 12px;border-radius:99px;background:var(--tint);color:var(--pd);font-size:12px;font-weight:600;box-shadow:none;border:1px solid color-mix(in srgb,var(--p) 25%,transparent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -223,23 +226,12 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 <div id="app"><div class="boot"><div class="logo">M</div><div class="boot-title">MessMate</div><div class="boot-dots"><span></span><span></span><span></span></div><div class="boot-sub" id="bootSub">লোড হচ্ছে…</div></div></div>
 <div id="dl"></div><div id="pp"></div><div id="rp"></div>
 <script>
-/* Watchdog: if module/CDN takes too long, show helpful message & retry */
-window.__MM_BOOT_STAGE = 0;
-setTimeout(function(){
-  if(window.__MM_BOOT_STAGE === 0){
-    var s = document.getElementById('bootSub');
-    if(s) s.textContent = 'ইন্টারনেট/CDN ধীর হচ্ছে, Firebase লোড হচ্ছে… একটু অপেক্ষা করুন।';
-  }
-}, 2500);
-setTimeout(function(){
-  if(window.__MM_BOOT_STAGE === 0){
-    var a = document.getElementById('app');
-    if(a) a.innerHTML = '<div class="boot"><div style="color:#DC2626;font-size:30px">!</div><div class="boot-title">সংযোগ ব্যর্থ</div><div class="boot-sub">Firebase লোড হতে পারছে না। ইন্টারনেট চেক করুন অথবা নিচের বাটনে চাপ দিন।</div><button onclick="location.reload()" style="max-width:220px;margin-top:10px">আবার চেষ্টা করুন</button></div>';
-  }
-}, 12000);
+window.__MM_BOOT_STAGE=0;
+setTimeout(function(){if(window.__MM_BOOT_STAGE===0){var s=document.getElementById('bootSub');if(s)s.textContent='ইন্টারনেট/CDN ধীর হচ্ছে, Firebase লোড হচ্ছে… একটু অপেক্ষা করুন।'}},2500);
+setTimeout(function(){if(window.__MM_BOOT_STAGE===0){var a=document.getElementById('app');if(a)a.innerHTML='<div class="boot"><div style="color:#DC2626;font-size:30px">!</div><div class="boot-title">সংযোগ ব্যর্থ</div><div class="boot-sub">Firebase লোড হতে পারছে না। ইন্টারনেট চেক করুন অথবা নিচের বাটনে চাপ দিন।</div><button onclick="location.reload()" style="max-width:220px;margin-top:10px">আবার চেষ্টা করুন</button></div>'}},12000);
 </script>
 <script type="module">
-const $=s=>document.querySelector(s), A=$('#app');
+const $=s=>document.querySelector(s),A=$('#app');
 const bootSub=t=>{const e=$('#bootSub');if(e)e.textContent=t};
 const FBCFG={apiKey:"AIzaSyAf2x5K8ZZInxMwTEo7VEVJX0Y6iffNbH8",authDomain:"mess-app-3cf18.firebaseapp.com",projectId:"mess-app-3cf18",storageBucket:"mess-app-3cf18.firebasestorage.app",messagingSenderId:"1033652861934",appId:"1:1033652861934:web:8363f3520e6a152ad42cff"};
 const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -259,12 +251,14 @@ const byAt=(a,b)=>tms(b)-tms(a);
 const dm=d=>d?d.slice(8)+'/'+d.slice(5,7):'';
 const avCls=s=>{const c=String(s||'A').charCodeAt(0)%5+1;return 'g'+c};
 const relTime=ts=>{const diff=Date.now()-ts;if(diff<60000)return 'now';if(diff<3600000)return Math.floor(diff/60000)+'m';if(diff<86400000)return Math.floor(diff/3600000)+'h';if(diff<7*86400000)return Math.floor(diff/86400000)+'d';return dm(ymd(new Date(ts)))};
+const DEF_CFG={bg:'#F5F7FB',card:'#FFFFFF',text:'#0F172A',muted:'#64748B',primary:'#2563EB',btnText:'#FFFFFF',border:'#BFDBFE'};
 const S={po:[],vt:[],tk:[],fn:[],rp:null,rq:[],nt:[],gs:[],meals:[],bz:[],dp:[],
   payAccs:[],staff:[],customGroups:[],mon:'bazar',mk:td().slice(0,7),date:td(),pick:null,view:'boot',mode:'login',
   tab:'home',wait:null,me:null,ms:[],cur:null,mess:null,members:[],auto:false,dlg:null,idlg:null,
-  views:[],popDone:new Set(),curPop:null,canInstall:false,exiting:false,
-  theme:'#E11D48',mealSub:'menu',moreSub:'main',moreSub2:'tasks',replyTo:null,history:[],histSub:'tx',
-  msgSection:'chat',activeChat:null,msgSearch:'',newGroupSel:new Set()};
+  views:[],popDone:new Set(),curPop:null,canInstall:false,exiting:false,themeCfg:{...DEF_CFG},theme:'#2563EB',
+  mealSub:'menu',moreSub:'main',moreSub2:'tasks',replyTo:null,history:[],histSub:'tx',
+  msgSection:'chat',activeChat:null,msgSearch:'',newGroupSel:new Set(),paySearch:'',
+  rpType:'user',rpData:null};
 const my=()=>S.ms.find(x=>x.id===S.cur);
 const isMgr=()=>{const m=my();return m&&m.role==='manager'&&m.status==='approved'};
 const isFrozen=()=>{const x=S.members.find(y=>y.id===S.me?.uid);return x&&x.frozen===true};
@@ -274,20 +268,28 @@ const hasPerm=type=>{const x=S.members.find(y=>y.id===S.me?.uid);if(!x||!x.permi
 function hexToRgb(h){h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [parseInt(h.slice(0,2),16)||0,parseInt(h.slice(2,4),16)||0,parseInt(h.slice(4,6),16)||0]}
 function rgbToHex(r,g,b){return '#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('')}
 function darken(hex,amt){const [r,g,b]=hexToRgb(hex);return rgbToHex(r*(1-amt),g*(1-amt),b*(1-amt))}
-function lighten(hex,amt){const [r,g,b]=hexToRgb(hex);return rgbToHex(r+(255-r)*amt,g+(255-g)*amt,b+(255-b)*amt)}
-function applyTheme(primary){
-  if(!primary||!/^#[0-9a-fA-F]{6}$/.test(primary))primary='#E11D48';
-  S.theme=primary;
-  const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
-  const [r,g,b]=hexToRgb(primary);
-  const pd=isDark?lighten(primary,0.15):darken(primary,0.18);
-  const a=darken(primary,0.32);
-  const tint=isDark?`rgba(${r},${g},${b},0.18)`:`rgba(${r},${g},${b},0.12)`;
+function applyThemeCfg(cfg){
+  const d={...DEF_CFG,...(cfg||{})};
+  if(!/^#[0-9a-fA-F]{6}$/.test(d.primary))d.primary=DEF_CFG.primary;
+  ['bg','card','text','muted','btnText','border'].forEach(k=>{if(!/^#[0-9a-fA-F]{6}$/.test(d[k]))d[k]=DEF_CFG[k]});
+  S.themeCfg=d;S.theme=d.primary;
+  const [r,g,b]=hexToRgb(d.primary);
   const root=document.documentElement;
-  root.style.setProperty('--p',primary);root.style.setProperty('--pd',pd);root.style.setProperty('--a',a);root.style.setProperty('--tint',tint);
+  root.style.setProperty('--p',d.primary);
+  root.style.setProperty('--pd',darken(d.primary,.15));
+  root.style.setProperty('--a',darken(d.primary,.30));
+  root.style.setProperty('--btnT',d.btnText);
+  root.style.setProperty('--bg',d.bg);
+  root.style.setProperty('--c',d.card);
+  root.style.setProperty('--t',d.text);
+  root.style.setProperty('--m',d.muted);
+  root.style.setProperty('--b',d.border);
+  root.style.setProperty('--tint',`rgba(${r},${g},${b},0.10)`);
+  try{localStorage.setItem('mm_themeCfg',JSON.stringify(d))}catch(e){}
 }
-const THEMES=[{c:'#E11D48',n:'Rose'},{c:'#D81B60',n:'bKash'},{c:'#059669',n:'Emerald'},{c:'#EA580C',n:'Daraz'},{c:'#7C3AED',n:'Purple'},{c:'#0891B2',n:'Ocean'}];
-try{const t=localStorage.getItem('mm_theme');if(t)applyTheme(t)}catch(e){}
+function applyTheme(primary){applyThemeCfg({...S.themeCfg,primary})}
+const THEMES=[{c:'#2563EB',n:'Blue'},{c:'#E11D48',n:'Rose'},{c:'#059669',n:'Emerald'},{c:'#EA580C',n:'Orange'},{c:'#7C3AED',n:'Purple'},{c:'#0891B2',n:'Ocean'}];
+try{const t=localStorage.getItem('mm_themeCfg');if(t)applyThemeCfg(JSON.parse(t))}catch(e){}
 /* ICONS */
 const P={
   home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -320,16 +322,13 @@ const P={
   staff:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>',
-  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
   reply:'<path d="M9 17l-5-5 5-5M4 12h11a5 5 0 0 1 5 5v3"/>',
   freeze:'<path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>',
   apply:'<path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
   history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>'
 };
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
-/* Firebase runtime state */
-let fbApp=null, auth=null, db=null, secAuth=null, unsubs=[], unMs=null, lastSt=null, fbReady=false, authResolved=false;
-/* UI helpers */
+let fbApp=null,auth=null,db=null,secAuth=null,unsubs=[],unMs=null,lastSt=null,fbReady=false,authResolved=false;
 let rafId=0;
 function scheduleRender(){if(rafId)return;rafId=requestAnimationFrame(()=>{rafId=0;render()})}
 function toast(t,type){const e=document.createElement('div');e.className='ts'+(type==='ok'?' ok':type==='err'?' err':'');e.innerHTML=(type==='ok'?'<span class="tick">✓</span>':type==='err'?'<span class="tick">×</span>':'')+`<span>${esc(t)}</span>`;document.body.appendChild(e);setTimeout(()=>{e.style.opacity='0';e.style.transition='opacity .25s';setTimeout(()=>e.remove(),250)},2400)}
@@ -340,12 +339,11 @@ function errText(e){const c=(e&&e.code)||'';
   if(c.includes('email-already-in-use'))return 'ইউজারনেমটি আগেই নেওয়া হয়েছে';
   if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'ইউজারনেম বা পাসওয়ার্ড ভুল';
   if(c.includes('network'))return 'ইন্টারনেট সংযোগ নেই';
-  if(c.includes('permission'))return 'অনুমতি নেই';
+  if(c.includes('permission'))return 'অনুমতি নেই (Rules publish করা আছে তো?)';
   if(c.includes('too-many'))return 'অনেকবার চেষ্টা হয়েছে, একটু পরে করুন';
   if(c.includes('requires-recent-login'))return 'নিরাপত্তার জন্য আবার লগইন করুন';
   return 'কিছু ভুল হয়েছে, আবার চেষ্টা করুন';
 }
-/* CACHE HELPERS */
 function saveCache(){
   try{
     if(S.me)localStorage.setItem('mm_me_'+(S.me.uid||''),JSON.stringify(S.me));
@@ -356,56 +354,29 @@ function saveCache(){
   }catch(e){}
 }
 function loadCache(uid,messId){
-  try{
-    if(!messId)return false;
-    const raw=localStorage.getItem('mm_cache_'+uid+'_'+messId);if(!raw)return false;
-    const d=JSON.parse(raw);
-    Object.assign(S,d);
-    return true;
-  }catch(e){return false}
+  try{if(!messId)return false;const raw=localStorage.getItem('mm_cache_'+uid+'_'+messId);if(!raw)return false;Object.assign(S,JSON.parse(raw));return true}catch(e){return false}
 }
-/* BOOT: Show cached UI immediately */
 setTimeout(function instantBoot(){
   let uid=null;try{uid=localStorage.getItem('mm_uid')}catch(e){}
   if(uid){
     try{
       const me=JSON.parse(localStorage.getItem('mm_me_'+uid)||'null');
       const ms=JSON.parse(localStorage.getItem('mm_ms_'+uid)||'[]');
-      if(me){S.me=me;S.ms=ms||[];if(me.theme)applyTheme(me.theme);
+      if(me){S.me=me;S.ms=ms||[];if(me.themeCfg)applyThemeCfg(me.themeCfg);
         let last=null;try{last=localStorage.getItem('mm_last')}catch(e){}
-        if(last&&S.ms.some(x=>x.id===last)){
-          S.cur=last;S.auto=true;S.view='mess';S.tab='home';
-          loadCache(uid,last);
-          render();
-        }else{
-          S.view='home';render();
-        }
-        window.__MM_BOOT_STAGE=1;
-        return;
+        if(last&&S.ms.some(x=>x.id===last)){S.cur=last;S.auto=true;S.view='mess';S.tab='home';loadCache(uid,last);render()}
+        else{S.view='home';render()}
+        window.__MM_BOOT_STAGE=1;return;
       }
     }catch(e){}
   }
-  S.view='auth';render();
-  window.__MM_BOOT_STAGE=1;
+  S.view='auth';render();window.__MM_BOOT_STAGE=1;
 },0);
-/* LOAD FIREBASE WITH FALLBACK CDNs */
 async function loadFirebase(){
   const sets=[
-    {
-      app:'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js',
-      auth:'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js',
-      fs:'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'
-    },
-    {
-      app:'https://esm.sh/@firebase/app@0.10.5',
-      auth:'https://esm.sh/@firebase/auth@1.7.5',
-      fs:'https://esm.sh/@firebase/firestore@4.6.5'
-    },
-    {
-      app:'https://cdn.jsdelivr.net/npm/@firebase/app@0.10.5/+esm',
-      auth:'https://cdn.jsdelivr.net/npm/@firebase/auth@1.7.5/+esm',
-      fs:'https://cdn.jsdelivr.net/npm/@firebase/firestore@4.6.5/+esm'
-    }
+    {app:'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js',auth:'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js',fs:'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'},
+    {app:'https://esm.sh/@firebase/app@0.10.5',auth:'https://esm.sh/@firebase/auth@1.7.5',fs:'https://esm.sh/@firebase/firestore@4.6.5'},
+    {app:'https://cdn.jsdelivr.net/npm/@firebase/app@0.10.5/+esm',auth:'https://cdn.jsdelivr.net/npm/@firebase/auth@1.7.5/+esm',fs:'https://cdn.jsdelivr.net/npm/@firebase/firestore@4.6.5/+esm'}
   ];
   for(const s of sets){
     try{
@@ -421,59 +392,38 @@ async function loadFirebase(){
 }
 let F=null;
 (async function initFirebase(){
-  try{
-    F=await loadFirebase();
-  }catch(e){
-    bootSub('Firebase লোড হয়নি');
-    if(S.view==='boot'||!S.me)toast('Firebase লোড হয়নি, অফলাইন মোডে চলছে','err');
-    return;
-  }
+  try{F=await loadFirebase()}catch(e){bootSub('Firebase লোড হয়নি');if(S.view==='boot'||!S.me)toast('Firebase লোড হয়নি, অফলাইন মোডে চলছে','err');return}
   try{
     fbApp=F.appM.initializeApp(FBCFG);
     try{
       const SES=(()=>{try{if(new URLSearchParams(location.search).has('s'))sessionStorage.setItem('mm_s','1');return sessionStorage.getItem('mm_s')==='1'}catch(e){return false}})();
       auth=SES?F.authM.initializeAuth(fbApp,{persistence:F.authM.browserSessionPersistence}):F.authM.getAuth(fbApp);
     }catch(e){try{auth=F.authM.getAuth(fbApp)}catch(e2){}}
-    try{
-      db=F.fsM.initializeFirestore(fbApp,{localCache:F.fsM.memoryLocalCache(),experimentalAutoDetectLongPolling:true});
-    }catch(e){
-      try{db=F.fsM.initializeFirestore(fbApp,{localCache:F.fsM.memoryLocalCache()})}
-      catch(e2){try{db=F.fsM.getFirestore(fbApp)}catch(e3){}}
-    }
-    fbReady=true;
-    bindAuth();
+    try{db=F.fsM.initializeFirestore(fbApp,{localCache:F.fsM.memoryLocalCache(),experimentalAutoDetectLongPolling:true})}
+    catch(e){try{db=F.fsM.initializeFirestore(fbApp,{localCache:F.fsM.memoryLocalCache()})}catch(e2){try{db=F.fsM.getFirestore(fbApp)}catch(e3){}}}
+    fbReady=true;bindAuth();
   }catch(e){console.warn('Firebase init err',e)}
 })();
 function bindAuth(){
   if(!auth||!F)return;
-  const onAuth=F.authM.onAuthStateChanged;
-  onAuth(auth,u=>{
+  F.authM.onAuthStateChanged(auth,u=>{
     authResolved=true;
-    if(u){try{localStorage.setItem('mm_uid',u.uid)}catch(e){}}
-    else{try{localStorage.removeItem('mm_uid')}catch(e){}}
+    if(u){try{localStorage.setItem('mm_uid',u.uid)}catch(e){}}else{try{localStorage.removeItem('mm_uid')}catch(e){}}
     unMs&&unMs();unsubs.forEach(f=>f());unsubs=[];
-    if(!u){
-      S.me=null;S.ms=[];S.cur=null;S.auto=false;S.view='auth';render();return;
-    }
-    // preserve cached name if present
+    if(!u){S.me=null;S.ms=[];S.cur=null;S.auto=false;S.view='auth';render();return}
     let cached={};try{cached=JSON.parse(localStorage.getItem('mm_me_'+u.uid)||'{}')}catch(e){}
-    if(!S.me||S.me.uid!==u.uid){
-      S.me={uid:u.uid,name:cached.name||(u.email?u.email.split('@')[0]:'User'),...cached};
-    }
-    if(S.me.theme)applyTheme(S.me.theme);
+    if(!S.me||S.me.uid!==u.uid)S.me={uid:u.uid,name:cached.name||(u.email?u.email.split('@')[0]:'User'),...cached};
+    if(S.me.themeCfg)applyThemeCfg(S.me.themeCfg);
     if(S.view==='auth'||S.view==='boot'){
-      const msC=JSON.parse(localStorage.getItem('mm_ms_'+u.uid)||'[]');
-      S.ms=msC||[];
+      const msC=JSON.parse(localStorage.getItem('mm_ms_'+u.uid)||'[]');S.ms=msC||[];
       let last=null;try{last=localStorage.getItem('mm_last')}catch(e){}
-      if(last&&S.ms.some(x=>x.id===last)){S.cur=last;S.auto=true;S.view='mess';loadCache(u.uid,last);}
+      if(last&&S.ms.some(x=>x.id===last)){S.cur=last;S.auto=true;S.view='mess';loadCache(u.uid,last)}
       else S.view='home';
       render();
     }
-    // profile fetch non-blocking
     F.fsM.getDoc(F.fsM.doc(db,'users',u.uid)).then(s=>{
-      if(s.exists()){S.me={uid:u.uid,...s.data()};saveCache();if(S.me.theme)applyTheme(S.me.theme);scheduleRender()}
+      if(s.exists()){S.me={uid:u.uid,...s.data()};saveCache();if(S.me.themeCfg)applyThemeCfg(S.me.themeCfg);scheduleRender()}
     }).catch(()=>{});
-    // memberships
     unMs=F.fsM.onSnapshot(F.fsM.collection(db,'users',u.uid,'memberships'),s=>{
       S.ms=s.docs.map(d=>({id:d.id,...d.data()}));saveCache();
       if(S.view==='home'&&!S.auto&&S.ms.length){
@@ -486,18 +436,14 @@ function bindAuth(){
       scheduleRender();
     },err=>console.warn('memberships',err));
   });
-  // Fallback if auth hangs
   setTimeout(()=>{
-    if(!authResolved){
-      let uid=null;try{uid=localStorage.getItem('mm_uid')}catch(e){}
-      if(uid&&S.me&&S.me.uid===uid){if(S.view==='auth'||S.view==='boot'){S.view='home';render()}}
-    }
+    if(!authResolved){let uid=null;try{uid=localStorage.getItem('mm_uid')}catch(e){}
+      if(uid&&S.me&&S.me.uid===uid&&(S.view==='auth'||S.view==='boot')){S.view='home';render()}}
   },2200);
 }
-/* ENTER MESS */
 function enter(id,wait){
   S.auto=true;S.cur=id;S.wait=wait?id:null;S.view='mess';S.tab='home';S.popDone=new Set();S.curPop=null;
-  S.mealSub='menu';S.moreSub='main';S.replyTo=null;S.mon='bazar';S.msgSection='chat';S.activeChat=null;S.msgSearch='';
+  S.mealSub='menu';S.moreSub='main';S.replyTo=null;S.mon='bazar';S.msgSection='chat';S.activeChat=null;S.msgSearch='';S.paySearch='';
   try{localStorage.setItem('mm_last',id)}catch(e){}
   loadCache(S.me?.uid,id);
   const m=my();lastSt=m?m.status+m.role:null;
@@ -562,9 +508,10 @@ const SNB={b:'সকালের',l:'দুপুরের',d:'রাতের'}
 const mOrder={b:0,l:1,d:2};
 const mkey=(date,meal)=>parseInt(date.replace(/-/g,''),10)*10+mOrder[meal];
 function mealDeadline(date,k){const c={...CUT,...(S.mess?.cut||{})},[y,m,d]=date.split('-').map(Number),[hh,mi]=c[k].split(':').map(Number);return new Date(y,m-1,d-PREV[k],hh,mi)}
-function canEdit(u,date,k){if(isMgr())return date>=td();if(u!==S.me.uid)return false;return new Date()<mealDeadline(date,k)}
+function canEdit(u,date,k){if(globalOffInfo(date))return false;if(isMgr())return date>=td();if(u!==S.me.uid)return false;return new Date()<mealDeadline(date,k)}
 function deadlineLabel(date,k){const c={...CUT,...(S.mess?.cut||{})},t=c[k],hh=+t.split(':')[0],h12=hh%12||12,ampm=hh>=12?'PM':'AM';return PREV[k]?`${h12} ${ampm} prev night`:`${h12} ${ampm} today`}
-function cur(u,dt){const f=S.meals.find(x=>x.id===dt+'_'+u);if(f)return f;return {b:S.mess?.bf?1:0,l:1,d:1,g:0}}
+function globalOffInfo(date){const r=S.mess?.mealOffRule;if(!r||!r.enabled)return null;if(date>=r.from&&date<=r.to)return r;return null}
+function cur(u,dt){if(globalOffInfo(dt))return {b:0,l:0,d:0,g:0};const f=S.meals.find(x=>x.id===dt+'_'+u);if(f)return f;return {b:S.mess?.bf?1:0,l:1,d:1,g:0}}
 /* CALC */
 function calc(){
   const ap=S.members.filter(x=>x.status==='approved'),mm={},W=S.mess?.bf?(S.mess.bfw??.5):0,t=td();
@@ -573,7 +520,7 @@ function calc(){
   const ms=S.mess?.start||'';
   ap.forEach(x=>{
     let s=0;const st0=startOf(x),st=ms>st0?ms:st0;
-    for(let i=1;i<=31;i++){const d=S.mk+'-'+String(i).padStart(2,'0');if(d>t)break;if(d<st)continue;const o=mm[d+'_'+x.id]||{b:S.mess?.bf?1:0,l:1,d:1};s+=(o.l?1:0)+(o.d?1:0)+(o.b?W:0)}
+    for(let i=1;i<=31;i++){const d=S.mk+'-'+String(i).padStart(2,'0');if(d>t)break;if(d<st)continue;if(globalOffInfo(d))continue;const o=mm[d+'_'+x.id]||{b:S.mess?.bf?1:0,l:1,d:1};s+=(o.l?1:0)+(o.d?1:0)+(o.b?W:0)}
     mealsBy[x.id]=r2(s);
   });
   S.gs.forEach(x=>{if(x.status==='approved'&&x.date<=t)guestBy[x.uid]=(guestBy[x.uid]||0)+(+x.count||0)*(x.shift==='B'?W:1)});
@@ -644,11 +591,13 @@ function buildNotifs(){
   S.gs.forEach(g=>{if(g.status!=='pending')return;if(mg&&g.byRole!=='manager')list.push({id:'g_'+g.id,icon:'meal',text:g.name+' · '+g.count+' × '+SN[g.shift.toLowerCase()],time:tms(g)});else if(!mg&&g.uid===u&&g.byRole==='manager')list.push({id:'g_'+g.id,icon:'meal',text:'Guest meal request',time:tms(g)})});
   if(S.members.length&&S.meals.length>=0){const c=calc(),mb=c.bal(u);if(mb<-0.5)list.push({id:'due_'+t0,icon:'warn',text:'Due: '+fmt(Math.abs(mb)),time:Date.now()})}
   if(S.mess?.status==='closed')list.push({id:'closed',icon:'lock',text:'Mess closed. Download statement.',time:S.mess.closedAt?.toMillis?.()||Date.now()});
+  const gi=globalOffInfo(t0);if(gi)list.push({id:'morule_'+gi.from+'_'+gi.to,icon:'meal',text:'Meal Off: '+(gi.reason||''),time:Date.now()});
   list.sort((a,b)=>b.time-a.time);
   return list.filter(n=>!isDismissed(n.id));
 }
 function computePopups(){
   if(!S.me)return[];const u=S.me.uid,t0=td(),out=[];
+  const gi=globalOffInfo(t0);if(gi)out.push({key:'morule_'+gi.from+'_'+gi.to,kind:'mealrule',x:gi});
   S.po.forEach(x=>{if(x.until<t0)return;if(x.to!=='all'&&x.to!==u)return;
     if(x.type==='alert'){out.push({key:'alert_'+x.id,kind:'alert',x});return}
     if(x.type==='payUpdate'){out.push({key:'pu_'+x.id,kind:'payupdate',x});return}
@@ -665,6 +614,7 @@ function maybeShowPopups(){if(popBusy||S.view!=='mess'||!S.me||S.tab==='notif'||
 function renderPopup(p){S.curPop=p;const pp=$('#pp');
   if(p.kind==='alert'){const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg popal"><div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--r)">${ic('warn')}</div><h3 style="text-align:center">Emergency Alert</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><button class="a" data-a="popok" data-k="${p.key}">বুঝেছি</button></div></div>`}
   else if(p.kind==='payupdate'){pp.innerHTML=`<div class="ov"><div class="dg"><div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--pd)">${ic('card')}</div><h3 style="text-align:center">Payment info updated</h3><p style="text-align:center">ম্যানেজার পেমেন্ট অ্যাকাউন্টের তথ্য আপডেট করেছেন। দেখে নিন।</p><button data-a="popok" data-k="${p.key}">ঠিক আছে</button></div></div>`}
+  else if(p.kind==='mealrule'){const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg" style="text-align:center"><div style="font-size:38px">🍽️</div><h3 style="text-align:center">Mess Meal Off</h3><p style="text-align:center;color:var(--t);font-weight:600">${esc(x.reason||'মেসের সব মিল বন্ধ')}</p><p style="text-align:center">${dm(x.from)} → ${dm(x.to)} পর্যন্ত সব মিল বন্ধ থাকবে।</p><button data-a="popok" data-k="${p.key}">ঠিক আছে</button></div></div>`}
   else{const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg"><h3>Announcement</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><button data-a="popok" data-k="${p.key}">ঠিক আছে</button></div></div>`}
   if(navigator.vibrate)navigator.vibrate([80,40,80]);
 }
@@ -674,10 +624,10 @@ function reqText(r){
   if(r.type==='open')return `Opening balance: ${fmt(r.amt)}`;
   if(r.type==='mpay')return `Manager says you paid ${fmt(r.amt)}`;
   if(r.type==='mbaz')return `Manager wants to add bazar ${fmt(r.amt)}`;
-  if(r.type==='pay'||r.type==='baz')return `${r.name||''} submitted ${r.type==='pay'?'deposit':'bazar'} ${fmt(r.amt)}`;
+  if(r.type==='pay'||r.type==='baz')return `${r.name||''} submitted ${r.type==='pay'?'deposit':'bazar'} ${fmt(r.amt)}${r.method?' ('+r.method+')':''}${r.paidToName?' → '+r.paidToName:''}`;
   if(r.type==='viewmoney')return `${r.name||''} wants to see balances`;
   if(r.type==='viewreport')return `${r.name||''} wants closed report`;
-  if(r.type==='apply')return `Apply: ${r.applyLabel||r.applyType}${r.duration?' ('+r.duration+')':''}`;
+  if(r.type==='apply')return `Apply: ${r.applyLabel||r.applyType}${r.duration?' ('+r.duration+')':''}${r.note?' — '+r.note:''}`;
   return r.type;
 }
 async function newReq(o){
@@ -691,18 +641,30 @@ function mealRow(x,date){
   const cell=(k,l)=>{
     const on=!!o[k],ed=canEdit(x.id,date,k),isPast=date<today;
     if(ed)return `<div class="mcol"><button class="ch ${on?'on':'off-edit'}" data-a="mt" data-u="${x.id}" data-t="${date}" data-k="${k}">${l}</button><small>${deadlineLabel(date,k)}</small></div>`;
-    if(on&&!isPast&&date>=today)return `<div class="mcol"><button class="ch redlock" data-a="moffreq" data-u="${x.id}" data-t="${date}" data-k="${k}">${l}</button><small>ম্যানেজারকে বলুন</small></div>`;
-    return `<div class="mcol"><button class="ch ${on?'green':'redlock'}" disabled>${l}</button><small>${isPast?'আগের':on?'বন্ধ':'বন্ধ'}</small></div>`;
+    return `<div class="mcol"><button class="ch ${on?'redlock':'redlock'}" data-a="mealLockedTap" data-t="${date}" data-k="${k}">${l}</button><small>${isPast?'আগের':'সময় শেষ'}</small></div>`;
   };
   return `<div class="card"><div class="row l"><div class="av">${ini(x.name)}</div><b>${esc(x.name)}</b></div><div class="mgrid">${bf?cell('b','Breakfast'):''}${cell('l','Lunch')}${cell('d','Dinner')}</div></div>`;
+}
+function showMealOffPopup(date,k){
+  const cook=S.staff.find(s=>s.role==='cook');
+  const clean=cook&&cook.phone?cook.phone.replace(/\D/g,''):'';
+  $('#dl').innerHTML=`<div class="ov"><div class="dg" style="text-align:center">
+    <div style="font-size:44px">✅</div>
+    <h3>মিল বন্ধ হয়েছে</h3>
+    <p style="margin:8px 0 12px;color:var(--t)">${SN[k]} · ${dm(date)} বন্ধ করা হয়েছে।<br><b>খালাকে জানাতে কল করুন।</b></p>
+    ${cook?`<div class="card" style="margin:0 0 10px;text-align:center"><b>${esc(cook.name)}</b><div class="mut">Cook</div><div style="font-family:ui-monospace,monospace;font-weight:700;margin-top:4px">${esc(cook.phone||'')}</div></div>
+    ${clean?`<button data-a="phCall" data-p="${esc(clean)}" style="margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px">${ic('phone','sm')} Call ${esc(cook.name)}</button>`:''}`:`<div class="card" style="margin:0 0 10px"><div class="mut">খালার নম্বর Contact Info-তে যোগ করা নেই।</div></div>`}
+    <button class="s" data-a="dno" style="width:100%">ঠিক আছে</button>
+  </div></div>`;
 }
 async function putMeal(u,dt,p){
   if(!fbReady||!db)return toast('ইন্টারনেট নেই','err');
   const k=Object.keys(p)[0];
-  if(!canEdit(u,dt,k))return toast('সময় শেষ হয়ে গেছে। ম্যানেজারকে বলুন।','err');
+  if(globalOffInfo(dt))return toast('পুরো মেসের মিল বন্ধ ঘোষণা করা আছে','err');
+  if(!canEdit(u,dt,k))return toast('মিল অফ করার সময় চলে গেছে। ম্যানেজারকে আবেদন করুন।','err');
   if(isMgr()&&u!==S.me.uid){const x=S.members.find(y=>y.id===u);if(await newReq({type:'meal',byRole:'manager',uid:u,name:x?.name||'',date:dt,k,v:p[k]}))toast('সদস্যকে অনুমোদনের জন্য পাঠানো হয়েছে','ok');return}
   const o=cur(u,dt),n={uid:u,date:dt,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:S.me.name,...p};
-  try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'meals',dt+'_'+u),n)}catch(e){toast(errText(e),'err')}
+  try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'meals',dt+'_'+u),n);if(p[k]===0)showMealOffPopup(dt,k)}catch(e){toast(errText(e),'err')}
 }
 /* GUEST */
 function guestUI(appr,mg,u){
@@ -714,7 +676,7 @@ function guestUI(appr,mg,u){
   <div class="mut" style="margin-top:8px">${mg?'আগে সদস্যকে অনুমোদন দিতে হবে।':'ম্যানেজার অনুমোদন দিলে তবেই যোগ হবে। ডিফল্টে বন্ধ থাকে।'}</div></div>
   ${list.map(x=>`<div class="card row"><div><b>${x.count} × ${SN[x.shift.toLowerCase()]}</b><div class="mut">${esc(x.name)} · ${dm(x.date)}</div></div>${x.status==='pending'?(((mg&&x.byRole!=='manager')||(x.uid===u&&x.byRole==='manager'))?`<div class="row"><button class="s" data-a="gdec" data-v="${x.id}" data-o="1">Approve</button><button class="d s" data-a="gdec" data-v="${x.id}">Reject</button></div>`:'<span class="bd w">Pending</span>'):`<div class="row"><span class="bd g">Approved</span>${((mg&&x.byRole!=='manager')||x.uid===u)?`<button class="d s" data-a="gdec" data-v="${x.id}">×</button>`:''}</div>`}</div>`).join('')}`;
 }
-/* MESSENGER CHAT/GROUP */
+/* CHAT */
 function allGroups(){
   const appr=S.members.filter(x=>x.status==='approved');
   const list=[{id:'all',name:'Mess Group',members:appr.map(x=>x.id),builtin:true}];
@@ -842,8 +804,7 @@ function activeChatView(){
   </div>`;
   return h;
 }
-/* ACTIVITY / CONFIG / PAY / STAFF / REPORT / CLOSED / MEAL OFF / DETAILS / MORE / MESS VIEW */
-/* (same as previous, kept compact & complete) */
+/* ACTIVITY */
 function activityUI(c,mg,u,appr){
   const b=S.moreSub2||'tasks',t0=td();
   const sg=(k,l)=>`<button class="${b===k?'on':''}" data-a="moreSub2" data-v="${k}">${l}</button>`;
@@ -869,6 +830,7 @@ function activityUI(c,mg,u,appr){
   }
   return h;
 }
+/* CONFIG */
 function cfgCard(){
   const c={...CUT,...(S.mess?.cut||{})},bl=S.mess?.bills||[];
   const tm=(id,l,v)=>`<div><label>${l}</label><input type="time" id="${id}" value="${v}"></div>`;
@@ -883,10 +845,23 @@ function cfgCard(){
   <button data-a="savecfg">Save</button></div>`;
 }
 function themeCard(){
-  const cur=S.theme.toUpperCase();
-  return `<div class="card"><b style="font-size:14px">${ic('palette','sm')} Theme</b>
+  const d=S.themeCfg,cur=(d.primary||'#2563EB').toUpperCase();
+  const row=(id,l,v)=>`<div class="cust-row"><label>${l}</label><input type="color" id="${id}" value="${v}"></div>`;
+  return `<div class="card"><b style="font-size:14px">${ic('palette','sm')} Customize App</b>
   <div class="theme-grid">${THEMES.map(t=>`<button class="theme-dot ${t.c.toUpperCase()===cur?'on':''}" style="background:${t.c}" data-a="setTheme" data-v="${t.c}"></button>`).join('')}</div>
-  <div class="custom-color-row"><input type="color" id="cc_pick" value="${cur}"><input type="text" id="cc_hex" value="${cur}" maxlength="7"><button class="s" data-a="applyHex" style="flex:none">Apply</button></div></div>`;
+  <div style="margin-top:6px">
+    ${row('tc_bg','App Background',d.bg)}
+    ${row('tc_card','Card',d.card)}
+    ${row('tc_text','Text',d.text)}
+    ${row('tc_mut','Muted text',d.muted)}
+    ${row('tc_pri','Primary / Button',d.primary)}
+    ${row('tc_btnT','Button text',d.btnText)}
+    ${row('tc_border','Border',d.border)}
+  </div>
+  <div class="g" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+    <button class="o" data-a="resetTheme">Reset</button>
+    <button data-a="applyCfg">Apply</button>
+  </div></div>`;
 }
 function payAccsCard(){
   return `<div class="card"><div class="row"><div><b style="font-size:13.5px">Payment accounts</b><div class="mut">সদস্যরা দেখতে ও কপি করতে পারবে।</div></div><button class="s" data-a="payAccDlg" style="flex:none">${ic('plus','xs')} Add</button></div></div>
@@ -897,6 +872,7 @@ function staffCard(mg){
   ${mg?`<div class="card"><div class="row"><div><b style="font-size:13.5px">Add staff</b><div class="mut">লগইন লাগবে না। শুধু নাম ও মোবাইল নম্বর।</div></div><button class="s" data-a="staffDlg" style="flex:none">${ic('plus','xs')} Add</button></div></div>`:''}
   ${S.staff.length?S.staff.map(s=>`<div class="card"><div class="row"><div class="row" style="justify-content:flex-start;min-width:0"><div class="av">${ini(s.name)}</div><div style="min-width:0"><b>${esc(s.name)}</b><div class="mut" style="text-transform:capitalize">${esc(s.role)}</div></div></div><div class="row" style="gap:6px;flex:none"><button class="phone-link" data-a="phoneOpt" data-n="${esc(s.name)}" data-p="${esc(s.phone||'')}">${ic('phone','xs')} ${esc(s.phone||'—')}</button>${mg?`<button class="d s" data-a="staffDel" data-v="${s.id}">${ic('x','xs')}</button>`:''}</div></div>${s.note?`<div class="mut" style="margin-top:6px">${esc(s.note)}</div>`:''}</div>`).join(''):`<div class="card mut" style="text-align:center">কোনো কর্মচারী যোগ করা হয়নি।</div>`}`;
 }
+/* REPORTS */
 function repHtml(uid){
   const c=calc(),x=S.members.find(y=>y.id===uid)||{name:S.me.name,id:uid};
   const p=c.per[uid]||{meals:0,guest:0,me:0,mc:0,share:0,op:0,dep:0,baz:0,fine:0,cost:0,paid:0,bal:0};
@@ -916,7 +892,19 @@ function repHtml(uid){
   <h4>Deposits</h4>${dep.length?`<table class="rt">${dep.map(y=>`<tr><td>${dm(y.date)}</td><td>${esc(y.method||'')}${y.txId?' · '+y.txId:''}</td><td style="text-align:right">${fmt(y.amt)}</td></tr>`).join('')}</table>`:'<div class="mut">—</div>'}
   <div class="rf">Generated ${t} · MessMate</div></div>`;
 }
+function payReportHtml(d){
+  const rows=(d&&d.rows)||[],filter=(d&&d.filter)||'';
+  const tot=rows.reduce((s,x)=>s+x.amt,0);
+  return `<div class="rw"><div class="rh"><div class="r1">Payment Detail Report</div><h2>${esc(S.mess?.name||'')}</h2><div>${filter?'Search: '+esc(filter)+' · ':''}${rows.length} payments</div></div>
+  <table class="rt"><tr><th>Date</th><th>Payment ID</th><th>Amount</th><th>Method</th><th>Paid to</th><th>By</th></tr>
+  ${rows.length?rows.map(x=>`<tr><td>${dm(x.date)}</td><td>${esc(x.txId||'—')}</td><td style="text-align:right">${fmt(x.amt)}</td><td>${esc(x.method||'—')}</td><td>${esc(x.paidToName||'—')}</td><td>${esc(x.name||'—')}</td></tr>`).join(''):'<tr><td colspan="6">No payments</td></tr>'}
+  </table>
+  <div class="rbal" style="margin-top:10px">Total: <b>${fmt(tot)}</b></div>
+  <div class="rf">Generated ${td()} · MessMate</div></div>`;
+}
+function rpContent(){return S.rpType==='pay'?payReportHtml(S.rpData):repHtml(S.rpData||S.me.uid)}
 function rpx(){S.rp=null;$('#rp').style.display='none';$('#rp').innerHTML=''}
+/* CLOSED */
 function closedView(m){
   const c=calc(),u=S.me.uid,mg=isMgr();
   const closedAt=S.mess.closedAt?.toMillis?.()||Date.now();
@@ -924,7 +912,6 @@ function closedView(m){
   const inGrace=Date.now()<closedAt+grace;
   const canView=mg||inGrace||!!m.reportOk||hasPerm('report');
   const downloaded=!!m.downloaded;const force=!!S.mess.closeForce;
-  const daysLeft=Math.max(0,Math.ceil((closedAt+grace-Date.now())/86400000));
   const p=c.per[u]||{bal:0,me:0};
   let h=`${hd(esc(m.messName),'Mess ended',ini(m.messName))}<div class="pad"><div class="closed"><div style="display:flex;justify-content:center;margin-bottom:8px">${ic('lock')}</div><h2>Mess Closed</h2><p>এই মেস শেষ হয়েছে।</p></div>`;
   if(force&&!downloaded)h+=`<div class="card nt" style="text-align:center"><b>Download required</b></div>`;
@@ -934,16 +921,38 @@ function closedView(m){
   h+=`<button class="s" data-a="go" data-v="home" style="width:100%;margin-top:8px" ${force&&!downloaded?'disabled':''}>My Messes</button><button class="d" data-a="logout" style="margin-top:16px">Logout</button></div>`;
   return h;
 }
+/* MEAL OFF SUB-VIEW */
+function mealRowLocked(date,k,u,mg,labelOn){
+  const reqd=S.rq.some(r=>r.type==='mealoff'&&r.uid===u&&r.date===date&&r.k===k);
+  return `<div class="row" style="margin-top:10px"><div><b>${SN[k]}</b><div class="mut">${deadlineLabel(date,k)}</div></div>
+    <button class="ch redlock" data-a="mealLockedTap" style="width:auto;padding:8px 16px;min-width:96px">${labelOn?'ON':'OFF'} · Locked</button></div>
+    ${!mg?`<div style="text-align:right;margin-top:6px">${reqd?'<span class="bd w">Requested</span>':`<button class="s" data-a="moffApply" data-t="${date}" data-k="${k}" style="font-size:12px">Apply to manager for meal off</button>`}</div>`:''}`;
+}
 function mealOffUI(u){
-  const bf=!!S.mess?.bf,today=td(),tom=tmr();
+  const bf=!!S.mess?.bf,today=td(),tom=tmr(),mg=isMgr();
   let h=`<div class="card"><b style="font-size:14px">Today's Meal Off</b>`;
-  const todayMeals=bf?['b','l','d']:['l','d'];
-  todayMeals.forEach(k=>{const o=cur(u,today),on=!!o[k],ed=new Date()<mealDeadline(today,k);
-    h+=`<div class="row" style="margin-top:10px"><div><b>${SN[k]}</b><div class="mut">${deadlineLabel(today,k)}</div></div>${ed?`<button class="ch green" style="width:auto;padding:8px 16px;min-width:96px" data-a="mt" data-u="${u}" data-t="${today}" data-k="${k}">${on?'ON · Tap':'OFF · Tap'}</button>`:`<button class="ch redlock" style="width:auto;padding:8px 16px;min-width:96px" data-a="moffreq" data-u="${u}" data-t="${today}" data-k="${k}">${on?'LOCKED':'OFF'}</button>`}</div>`});
+  const gToday=globalOffInfo(today),gTom=globalOffInfo(tom);
+  if(gToday){
+    h+=`<div class="nt" style="margin-top:8px">পুরো মেসের মিল বন্ধ: ${esc(gToday.reason||'')} (${dm(gToday.from)}–${dm(gToday.to)})</div>`;
+  } else {
+    (bf?['b','l','d']:['l','d']).forEach(k=>{
+      const o=cur(u,today),on=!!o[k],ed=canEdit(u,today,k);
+      if(ed)h+=`<div class="row" style="margin-top:10px"><div><b>${SN[k]}</b><div class="mut">${deadlineLabel(today,k)}</div></div>
+        <button class="ch ${on?'green':'off-edit'}" style="width:auto;padding:8px 16px;min-width:96px" data-a="mt" data-u="${u}" data-t="${today}" data-k="${k}">${on?'ON · Tap':'OFF · Tap'}</button></div>`;
+      else h+=mealRowLocked(today,k,u,mg,on);
+    });
+  }
   h+=`</div><div class="card"><b style="font-size:14px">Up to 1 day Meal Off</b>`;
-  const tomMeals=bf?['b','l','d']:['l','d'];
-  tomMeals.forEach(k=>{const o=cur(u,tom),on=!!o[k],ed=new Date()<mealDeadline(tom,k);
-    h+=`<div class="row" style="margin-top:10px"><div><b>${SN[k]}</b><div class="mut">${deadlineLabel(tom,k)}</div></div>${ed?`<button class="ch green" style="width:auto;padding:8px 16px;min-width:96px" data-a="mt" data-u="${u}" data-t="${tom}" data-k="${k}">${on?'ON · Tap':'OFF · Tap'}</button>`:`<button class="ch redlock" style="width:auto;padding:8px 16px;min-width:96px" data-a="moffreq" data-u="${u}" data-t="${tom}" data-k="${k}">${on?'LOCKED':'OFF'}</button>`}</div>`});
+  if(gTom){
+    h+=`<div class="nt" style="margin-top:8px">পুরো মেসের মিল বন্ধ: ${esc(gTom.reason||'')}</div>`;
+  } else {
+    (bf?['b','l','d']:['l','d']).forEach(k=>{
+      const o=cur(u,tom),on=!!o[k],ed=canEdit(u,tom,k);
+      if(ed)h+=`<div class="row" style="margin-top:10px"><div><b>${SN[k]}</b><div class="mut">${deadlineLabel(tom,k)}</div></div>
+        <button class="ch ${on?'green':'off-edit'}" style="width:auto;padding:8px 16px;min-width:96px" data-a="mt" data-u="${u}" data-t="${tom}" data-k="${k}">${on?'ON · Tap':'OFF · Tap'}</button></div>`;
+      else h+=mealRowLocked(tom,k,u,mg,on);
+    });
+  }
   h+=`</div><button class="s" data-a="mealBack" style="width:100%;padding:8px;font-size:12px">← Back</button>`;
   return h;
 }
@@ -960,6 +969,7 @@ function mealDetailsUI(mg,c,u,appr){
   <button class="s" data-a="mealBack" style="width:100%;padding:8px;font-size:12px">← Back</button>`;
   return h;
 }
+/* MESS VIEW */
 function vMess(){
   const m=my();
   if(!m){
@@ -979,6 +989,7 @@ function vMess(){
   const bell=S.tab==='notif'?`<button class="bell" data-a="tab" data-v="home">${ic('chev','sm')}</button>`:`<button class="bell" data-a="notif">${ic('bell','sm')}${unread?`<span class="bdg">${unread>9?'9+':unread}</span>`:''}</button>`;
   const frozen=isFrozen();
   let body='';
+
   if(S.tab==='notif'){
     const rd=getRead();
     body=`<div class="row" style="margin-bottom:10px"><button class="s" data-a="tab" data-v="home">${ic('chev','xs')} Back</button><button class="s" data-a="dismissAll">Clear all</button></div>`+
@@ -991,17 +1002,19 @@ function vMess(){
     const pp=S.rq.filter(x=>['pay','baz','viewmoney','viewreport'].includes(x.type)&&x.byRole==='member');
     const alerts=S.po.filter(x=>x.type==='alert'&&x.to==='all'&&x.until>=t0).sort(byAt);
     const emerg=S.po.filter(x=>x.type==='emerg'&&x.to==='all').sort(byAt)[0];
+    const gi=globalOffInfo(t0);
     const last7=[];
-    for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=ymd(d);const o=S.meals.find(x=>x.id===ds+'_'+u)||{b:S.mess?.bf?1:0,l:1,d:1};last7.push({v:(o.l||0)+(o.d||0)+(S.mess?.bf&&o.b?(S.mess.bfw??.5):0),l:ds.slice(8)})}
+    for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=ymd(d);const o=(S.meals.find(x=>x.id===ds+'_'+u))||(globalOffInfo(ds)?{b:0,l:0,d:0}:{b:S.mess?.bf?1:0,l:1,d:1});last7.push({v:(o.l||0)+(o.d||0)+(S.mess?.bf&&o.b?(S.mess.bfw??.5):0),l:ds.slice(8)})}
     body=`${frozen?`<div class="frozen-banner">${ic('freeze','sm')} <span>অ্যাকাউন্ট ফ্রোজ করা হয়েছে। শুধু পেমেন্ট করতে পারবেন।</span></div>`:''}
+    ${gi?`<div class="ruleban">${ic('meal','xs')} <span>Meal Off: ${esc(gi.reason||'')} (${dm(gi.from)}–${dm(gi.to)})</span></div>`:''}
     ${emerg?`<div class="emerg">${ic('warn','xs')} <span>${esc(emerg.text)}</span></div>`:''}
     ${alerts.length?`<div style="display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory">${alerts.map(x=>`<div style="flex:none;width:82%;max-width:320px;scroll-snap-align:start;background:linear-gradient(135deg,#991B1B,#DC2626);color:#fff;border-radius:16px;padding:12px"><div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;opacity:.85;margin-bottom:6px">${ic('warn','xs')} Emergency</div><div style="font-size:13.5px;white-space:pre-wrap">${esc(x.text)}</div></div>`).join('')}</div>`:''}
     <div class="card bal"><div class="row" style="align-items:flex-start"><div><div class="bal-label">${mb<0?'Due Balance':'Current Balance'}</div><div class="bal-amount ${mb<0?'neg':'pos'}">${fmt(r2(Math.abs(mb)))}</div><div class="bal-sub">${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</div></div><div style="text-align:right;flex:none;opacity:.9"><div class="bal-label" style="font-size:10px">${new Date().toLocaleString('en',{month:'short',year:'numeric'})}</div></div></div>
     <div class="bal-stats"><div><b>${fmt(r2(c.rate))}</b><span>Rate</span></div><div><b>${r2(c.me(u))}</b><span>Meals</span></div><div><b>${fmt(c.bz)}</b><span>Bazar</span></div></div></div>
-    <div class="qa">${q('meals','','meal','rgba(225,29,72,.14)','var(--p)','Meals')}${q('money','bazar','cart','rgba(168,29,128,.14)','#A81D80','Bazar')}${q('money','dp','bal','rgba(190,18,60,.14)','#BE123C','Deposit')}${q('board','msg','chat','rgba(219,39,119,.14)','#DB2777','Messages')}</div>
+    <div class="qa">${q('meals','','meal','rgba(37,99,235,.14)','var(--p)','Meals')}${q('money','bazar','cart','rgba(168,29,128,.14)','#A81D80','Bazar')}${q('money','dp','bal','rgba(190,18,60,.14)','#BE123C','Deposit')}${q('board','msg','chat','rgba(219,39,119,.14)','#DB2777','Messages')}</div>
     <div class="card"><div class="chart-title"><span>Last 7 days meals</span><span class="bd">${last7.reduce((s,d)=>s+d.v,0).toFixed(1)}</span></div>${barChart(last7,{h:90,pad:10})}</div>
     ${mine.map(r=>`<div class="card"><b>Manager request</b><div class="mut">${reqText(r)}</div><div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">Approve</button><button class="d s" data-a="rdec" data-v="${r.id}">Reject</button></div></div>`).join('')}
-    ${mg&&pend.length?`<div class="card tap nt" data-a="tab" data-v="more"><b>${pend.length} member request</b></div>`:''}
+    ${mg&&pend.length?`<div class="card tap nt" data-a="tab" data-v="more"><b>${pend.length} member join request</b></div>`:''}
     ${mg&&pp.length?`<div class="card tap nt" data-a="tab" data-v="money"><b>${pp.length} member requests</b></div>`:''}
     <button class="s" data-a="rep" data-u="${u}" style="width:100%;margin-top:8px">${ic('dl','xs')} My report (PDF)</button>`;
   }
@@ -1022,16 +1035,32 @@ function vMess(){
     const allList=(dp?S.dp:S.bz).slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
     const tot=allList.reduce((s,x)=>s+x.amt,0);
     const list=canSeeAll?allList:allList.filter(x=>x.uid===u);
-    const inbox=S.rq.filter(x=>mg?(x.type===typ&&x.byRole==='member'):(x.uid===u&&x.byRole==='manager'&&x.type===mtp));
-    const sent=S.rq.filter(x=>mg?x.type===mtp:(x.uid===u&&x.byRole==='member'&&x.type===typ));
+    const inbox=mg?S.rq.filter(x=>x.byRole==='member'&&['pay','baz'].includes(x.type)):S.rq.filter(x=>x.uid===u&&x.byRole==='manager'&&x.type===mtp);
+    const sent=mg?S.rq.filter(x=>['mpay','mbaz'].includes(x.type)):S.rq.filter(x=>x.uid===u&&x.byRole==='member'&&x.type===typ);
+
     if(pay){
-      const purposes=[{k:'advance',l:'Advance'},{k:'meal',l:'Meal payment'},{k:'bazar',l:'Bazar'}];
-      const depList=S.dp.filter(x=>x.uid===u);const bazList=S.bz.filter(x=>x.uid===u);
-      const catList=kk=>kk==='bazar'?bazList:depList.filter(x=>(x.purpose||'advance')===kk);
+      const payList=(mg?S.dp:S.dp.filter(x=>x.uid===u)).slice().sort((a,b)=>(b.date+(b.txId||b.id)).localeCompare(a.date+(a.txId||a.id)));
+      const q=(S.paySearch||'').toLowerCase().trim();
+      const fields=x=>[x.txId,x.method,x.paidToName,x.name,x.date,String(x.amt)].map(v=>String(v||'').toLowerCase());
+      const filtered=!q?payList:payList.filter(x=>fields(x).some(v=>v.includes(q)));
+      const tokens=Array.from(new Set(payList.flatMap(x=>[x.method,x.paidToName,mg?x.name:'',x.date,x.txId]).filter(Boolean)));
+      const sugg=q?tokens.filter(t=>String(t).toLowerCase().includes(q)&&String(t).toLowerCase()!==q).slice(0,6):[];
+      const rc=r=>`<div class="card"><div class="row" style="align-items:flex-start"><div style="min-width:0"><div class="tx-id">${esc(r.txId||'—')}</div><div style="font-size:19px;font-weight:800;margin-top:6px">${fmt(r.amt)}</div><div class="mut" style="margin-top:4px">${esc(r.method||'—')} · ${dm(r.date)}</div></div><div style="text-align:right"><div class="mut">Paid to</div><b>${esc(r.paidToName||'—')}</b>${mg?`<div class="mut" style="margin-top:4px">By ${esc(r.name||'—')}</div>`:''}</div></div>${r.purpose?`<div class="mut" style="margin-top:6px">${esc(r.purpose)}</div>`:''}</div>`;
       body=`<div class="seg"><button data-a="mon" data-v="bazar">Bazar</button><button data-a="mon" data-v="dp">Deposit</button><button class="on" data-a="mon" data-v="pay">Payment</button><button data-a="mon" data-v="hist">History</button></div>
       ${S.payAccs.length?`${sec('card','Pay to')}${S.payAccs.map(p=>`<div class="payacc"><div class="row"><div style="min-width:0"><span class="type-badge">${esc(p.type)}</span><div class="num" style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||'')}">${esc(p.number||'—')}</div><div class="name">${esc(p.accountName||'')}${p.branch?' · '+esc(p.branch):''}</div></div><button class="s" data-a="copyText" data-v="${esc(p.number||'')}" style="flex:none">${ic('copy','xs')}</button></div></div>`).join('')}`:''}
-      <div class="card"><b style="font-size:13.5px">Search by Transaction ID</b><div class="mut" style="margin-bottom:8px">তথ্য ৫০ দিন পর্যন্ত সংরক্ষিত থাকবে।</div><input id="txq" placeholder="MM261222A7F3" style="text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:.05em"><button data-a="txSearch">Search</button></div>
-      ${purposes.map(p=>{const cl=catList(p.k),tt=cl.reduce((s,x)=>s+x.amt,0);return `${sec('info',p.l+' ('+cl.length+')')}<div class="card"><div class="moneyrow"><span class="mut">${p.l} total</span><b>${fmt(tt)}</b></div>${cl.length?cl.slice(0,10).map(x=>`<div class="moneyrow" style="padding:6px 0;font-size:12.5px"><span class="mut">${dm(x.date)}${x.method?' · '+esc(x.method):''}${x.paidToName?' · '+esc(x.paidToName):''}</span><b>${fmt(x.amt)}</b></div>`).join(''):'<div class="mut" style="text-align:center;padding:8px;font-size:12px">কোনো এন্ট্রি নেই</div>'}</div>`}).join('')}`;
+      ${!mg?`<div class="card"><b style="font-size:14px">Make Payment</b><div class="mut">পেমেন্ট করে ম্যানেজারকে জানান।</div>
+        <label style="display:block;margin-top:8px">Amount</label><input id="pa" inputmode="decimal" placeholder="0">
+        <label>Paid to</label><select id="ppt">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+        <label>Purpose</label><select id="ppp"><option value="advance">Advance</option><option value="meal">Meal payment</option><option value="bazar">Bazar</option></select>
+        <label>Method</label><select id="pm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>
+        <label>Note</label><input id="pn" maxlength="60">
+        <label>Date</label><input type="date" id="pdt" value="${td()}" min="${S.mk}-01" max="${S.mk}-31">
+        <div class="err" id="err"></div><button data-a="mreq">Send Payment</button></div>`:''}
+      <div class="card"><div class="row" style="margin-bottom:6px"><b style="font-size:13.5px">Payment History</b><button class="s" data-a="payReport" style="flex:none">${ic('dl','xs')} Report</button></div>
+        <div class="m-search-box" style="background:var(--bg)">${ic('search','sm')}<input id="paySearchInp" placeholder="Search date / method / name" value="${esc(S.paySearch)}"></div>
+        ${sugg.length?`<div class="sugrow">${sugg.map(t=>`<button class="sug" data-a="paySug" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
+      </div>
+      ${filtered.length?filtered.map(rc).join(''):`<div class="card mut" style="text-align:center;padding:20px">কোনো পেমেন্ট পাওয়া যায়নি</div>`}`;
     } else if(hist){
       const mb=c.bal(u),p=c.per[u]||{me:0,mc:0,share:0,fine:0,cost:0,paid:0,dep:0,baz:0,op:0};
       body=`<div class="seg"><button data-a="mon" data-v="bazar">Bazar</button><button data-a="mon" data-v="dp">Deposit</button><button data-a="mon" data-v="pay">Payment</button><button class="on" data-a="mon" data-v="hist">History</button></div>
@@ -1051,7 +1080,7 @@ function vMess(){
     } else {
       const dayMap={};allList.forEach(x=>{dayMap[x.date.slice(8)]=(dayMap[x.date.slice(8)]||0)+x.amt});
       const sparkVals=[];const maxDay=+today.slice(8);for(let i=1;i<=maxDay;i++)sparkVals.push(dayMap[String(i).padStart(2,'0')]||0);
-      const rc=(r,dec)=>`<div class="card"><b>${fmt(r.amt)}</b> · ${esc(r.name)}<div class="mut">${esc(r.method||'')} ${esc(r.note||'')} · ${dm(r.date)}${r.paidToName?' · '+esc(r.paidToName):''}</div>${dec?`<div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">Approve</button><button class="d s" data-a="rdec" data-v="${r.id}">Reject</button></div>`:`<span class="bd w">Waiting</span>`}</div>`;
+      const rc=(r,dec)=>`<div class="card"><b>${fmt(r.amt)}</b> · ${esc(r.name)} <span class="bd ${r.type==='pay'?'g':''}">${r.type==='pay'||r.type==='mpay'?'Deposit':'Bazar'}</span><div class="mut">${esc(r.method||'')} ${esc(r.note||'')} · ${dm(r.date)}${r.paidToName?' · → '+esc(r.paidToName):''}</div>${dec?`<div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">Approve</button><button class="d s" data-a="rdec" data-v="${r.id}">Reject</button></div>`:`<span class="bd w">Waiting</span>`}</div>`;
       let formHtml='';
       if(mg){
         formHtml=`<div class="card"><b style="font-size:14px">${dp?'Add deposit':'Add bazar'}</b><label style="display:block;margin-top:8px">Amount</label><input id="ma" inputmode="decimal" placeholder="0"><label>${dp?'Member':'Bought by'}</label><select id="mu">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>${dp?`<label>Paid to</label><select id="mpt">${appr.map(x=>`<option value="${x.id}" ${x.id===u?'selected':''}>${esc(x.name)}</option>`).join('')}</select><label>Purpose</label><select id="mpp"><option value="advance">Advance</option><option value="meal">Meal payment</option><option value="bazar">Bazar</option></select><label>Method</label><select id="mm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>`:''}<label>Note</label><input id="mo" maxlength="60"><label>Date</label><input type="date" id="md" value="${td()}" min="${S.mk}-01" max="${S.mk}-31"><div class="err" id="err"></div><button class="a" data-a="addm">Add</button></div>`;
@@ -1074,7 +1103,8 @@ function vMess(){
   else if(S.tab==='more'){
     body=moreUI(mg,c,u,appr,code);
   }
-  const tb=(k,i,l,cn)=>{const on=k==='more'?['more','members','settings','activity','apply','payment','contacts','history','reports','share','approve','emergency','payedit'].includes(S.tab):S.tab===k;return `<button class="${cn?'cn ':''}${on?'on':''}" data-a="tab" data-v="${k}">${ic(i,cn?'':'sm')}${cn?'':`<span>${l}</span>`}</button>`};
+
+  const tb=(k,i,l,cn)=>{const on=k==='more'?['more','members','settings','activity','apply','payment','contacts','history','reports','share','approve','emergency','payedit','mealoffrule','theme'].includes(S.tab):S.tab===k;return `<button class="${cn?'cn ':''}${on?'on':''}" data-a="tab" data-v="${k}">${ic(i,cn?'':'sm')}${cn?'':`<span>${l}</span>`}</button>`};
   const isHome=S.tab==='home';
   return `${hd(esc(m.messName),new Date().toLocaleString('en',{month:'long',year:'numeric'})+' · '+esc(S.me?.name||''),ini(m.messName),isHome?1:0,bell)}<div class="pad${isHome?' up':''}">${body}</div>
   <div class="tabs">${tb('home','home','Home')}${tb('money','bal','Money')}${tb('meals','meal','',1)}${tb('board','chat','Messages')}${tb('more','menu','More')}</div>`;
@@ -1085,6 +1115,7 @@ function moreUI(mg,c,u,appr,code){
     let h=`<div class="card"><input id="msearch" placeholder="Search..." style="margin:0"></div>`;
     const items=[{t:'payment',i:'card',l:'Payment'},{t:'contacts',i:'users',l:'Contact Info'},{t:'history',i:'history',l:'History'},{t:'reports',i:'dl',l:'All Reports'},{t:'theme',i:'palette',l:'Customize App'},{t:'share',i:'share',l:'Share'},{t:'apply',i:'apply',l:'Apply'}];
     if(mg)items.unshift({t:'approve',i:'check',l:'Approve'});
+    if(mg)items.unshift({t:'mealoffrule',i:'meal',l:'Meal Off Rule'});
     if(mg)items.unshift({t:'emergency',i:'warn',l:'Emergency Notice'});
     if(mg)items.unshift({t:'activity',i:'task',l:'Activity & Punishment'});
     h+=`<div class="card" style="padding:0">${items.map(it=>`<div class="card tap row" data-a="moreGo" data-v="${it.t}" style="margin:0;border-radius:0;box-shadow:none;border:0;border-bottom:1px solid var(--b);padding:14px"><div class="row" style="justify-content:flex-start"><span style="color:var(--pd)">${ic(it.i,'sm')}</span><b style="font-size:14px">${it.l}</b></div><span class="mut">${ic('chev','xs')}</span></div>`).join('')}</div>`;
@@ -1096,7 +1127,9 @@ function moreUI(mg,c,u,appr,code){
   if(S.moreSub==='payment')return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`+payAccsCard();
   if(S.moreSub==='contacts'){
     const main=S.mess?.createdBy;
+    const pend=S.members.filter(x=>x.status==='pending');
     let h=`<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`;
+    if(mg&&pend.length)h+=`${sec('bell','Pending Join Requests')}`+pend.map(x=>`<div class="card"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div style="min-width:0"><b>${esc(x.name)}</b><div class="mut">${esc(x.phone||'—')}</div></div></div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">Approve</button><button class="d s" data-a="rej" data-v="${x.id}">Reject</button></div></div>`).join('');
     h+=`${sec('users','Members')}<div class="card"><div class="row"><b style="font-size:13.5px">Add member</b><button class="s" data-a="addmemdlg">${ic('plus','xs')} Add</button></div></div>`;
     h+=S.members.filter(x=>x.status!=='pending').map(x=>`<div class="card"><div class="row"><div class="row" style="justify-content:flex-start;min-width:0"><div class="av">${ini(x.name)}</div><div style="min-width:0"><b>${esc(x.name)}</b><div class="mut">${esc(x.phone||'—')}</div></div></div><div class="row" style="gap:4px;flex:none"><button class="phone-link" data-a="phoneOpt" data-n="${esc(x.name)}" data-p="${esc(x.phone||'')}">${ic('phone','xs')}</button>${mg&&x.id!==u?`<button class="s" data-a="editMem" data-v="${x.id}">${ic('set','xs')}</button>`:''}</div></div><span class="bd ${x.status==='suspended'?'r':x.id===main?'g':''}" style="margin-top:8px;display:inline-block">${x.id===main?'Main Manager':x.role==='manager'?'Manager':x.status==='suspended'?'Suspended':'Member'}</span>${mg&&x.id!==main&&x.id!==u?`<div class="sw"><button class="s" data-a="role" data-v="${x.id}">${x.role==='manager'?'Member':'Manager'}</button><button class="s" data-a="susp" data-v="${x.id}">${x.status==='suspended'?'Activate':'Suspend'}</button><button class="s" data-a="resetpw" data-v="${x.id}">Reset pw</button><button class="d s" data-a="rm" data-v="${x.id}">Remove</button></div>`:''}</div>`).join('');
     h+=staffCard(mg);return h;
@@ -1109,7 +1142,7 @@ function moreUI(mg,c,u,appr,code){
       h+=txs.length?txs.map(x=>`<div class="card tap" data-a="txDetail" data-id="${x.txId}"><div class="row"><div><b>${fmt(x.amt)}</b><div class="mut">${esc(x.name||'')} · ${dm(x.date)} · ${x.typ}</div></div><div class="tx-id">${esc(x.txId)}</div></div></div>`).join(''):`<div class="card mut" style="text-align:center">কোনো লেনদেন নেই</div>`;
     } else if(t==='app'){
       const hist=S.history.filter(x=>x.type==='approve'||x.type==='reject').sort(byAt);
-      h+=hist.length?hist.map(x=>`<div class="card"><div class="row"><div><b class="${x.type==='approve'?'pos':'neg'}">${x.type==='approve'?'Approved':'Rejected'}</b><div class="mut">${esc(x.summary||'')}</div></div><div class="mut">${new Date(tms(x)).toLocaleString()}</div></div></div>`).join(''):`<div class="card mut" style="text-align:center">কোনো ইতিহাস নেই</div>`;
+      h+=hist.length?hist.map(x=>`<div class="card"><div class="row"><div><b class="${x.type==='approve'?'pos':'neg'}">${x.type==='approve'?'Approved':'Rejected'}</b><div class="mut">${esc(x.summary||'')}</div>${x.reason?`<div class="mut">Reason: ${esc(x.reason)}</div>`:''}</div><div class="mut">${new Date(tms(x)).toLocaleString()}</div></div></div>`).join(''):`<div class="card mut" style="text-align:center">কোনো ইতিহাস নেই</div>`;
     } else {
       const hist=S.history.filter(x=>x.type==='download').sort(byAt);
       h+=hist.length?hist.map(x=>`<div class="card row"><div><b>Report downloaded</b><div class="mut">${esc(x.who||'')} · ${esc(x.forName||'')}</div></div><div class="mut">${new Date(tms(x)).toLocaleString()}</div></div>`).join(''):`<div class="card mut" style="text-align:center">কোনো ডাউনলোড নেই</div>`;
@@ -1118,21 +1151,35 @@ function moreUI(mg,c,u,appr,code){
   }
   if(S.moreSub==='reports')return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button><div class="card"><b style="font-size:13.5px">Choose report</b><label style="display:block;margin-top:8px">For</label><select id="rpu">${appr.map(x=>`<option value="${x.id}" ${x.id===u?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="o" data-a="rep">${ic('dl','xs')} Download PDF</button></div>`;
   if(S.moreSub==='theme')return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`+themeCard();
-  if(S.moreSub==='share')return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button><div class="card"><b style="font-size:14px">Share</b><div class="card" style="margin-top:10px"><label>Mess Code</label><div class="row"><div class="big" style="font-size:18px">${esc(code)}</div><button class="s" data-a="copyText" data-v="${esc(code)}">${ic('copy','xs')}</button></div></div><div class="card"><label>Mess Name</label><div class="row"><b>${esc(S.mess?.name||'')}</b><button class="s" data-a="copyText" data-v="${esc(S.mess?.name||'')}">${ic('copy','xs')}</button></div></div><div class="card"><button class="s" data-a="install" style="width:100%">Install App</button></div><div class="card"><button class="s" data-a="feedback" style="width:100%">Report & Feedback</button></div></div>`;
+  if(S.moreSub==='share'){
+    const link=location.origin+location.pathname;
+    return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button><div class="card"><b style="font-size:14px">Share</b>
+    <div class="card" style="margin-top:10px"><label>Mess Code</label><div class="row"><div class="big" style="font-size:18px">${esc(code)}</div><button class="s" data-a="copyText" data-v="${esc(code)}">${ic('copy','xs')}</button></div></div>
+    <div class="card"><label>Mess Name</label><div class="row"><b>${esc(S.mess?.name||'')}</b><button class="s" data-a="copyText" data-v="${esc(S.mess?.name||'')}">${ic('copy','xs')}</button></div></div>
+    <div class="card"><label>App link</label><div class="mut" style="word-break:break-all;margin:4px 0 8px">${esc(link)}</div><div class="row" style="gap:8px"><button class="s" data-a="copyText" data-v="${esc(link)}">${ic('copy','xs')} Copy</button><button class="s" data-a="waApp">${ic('wa','xs')} WhatsApp</button></div></div>
+    <div class="card"><button class="s" data-a="install" style="width:100%">Install App</button></div>
+    <div class="card"><button class="s" data-a="feedback" style="width:100%">Report & Feedback</button></div></div>`;
+  }
   if(S.moreSub==='apply'){
-    const applyTypes=[{k:'report',l:'Previous Report Download'},{k:'advance',l:'Advance Permission'},{k:'bazarDelay',l:'Bazar Duty Delay'},{k:'fullMealReport',l:'Full Meal Report View'}];
+    const applyTypes=[{k:'report',l:'Previous Report Download'},{k:'advance',l:'Advance Permission'},{k:'bazarDelay',l:'Bazar Duty Delay'},{k:'fullMealReport',l:'Full Meal Report View'},{k:'other',l:'Other'}];
     let h=`<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`;
-    h+=`<div class="card"><b style="font-size:13.5px">Apply for permission</b><div class="mut">ম্যানেজার অনুমোদন দিলে আপনি ব্যবহার করতে পারবেন।</div><label style="display:block;margin-top:8px">Type</label><select id="ap_type">${applyTypes.map(a=>`<option value="${a.k}">${a.l}</option>`).join('')}</select><label>Duration</label><select id="ap_dur"><option value="once">One time</option><option value="1d">1 day</option><option value="2d">2 days</option><option value="7d">7 days</option></select><label>Note</label><input id="ap_note" maxlength="100"><div class="err" id="err"></div><button data-a="applySubmit">Send Application</button></div>`;
+    h+=`<div class="card"><b style="font-size:13.5px">Apply for permission</b><div class="mut">ম্যানেজার অনুমোদন দিলে আপনি ব্যবহার করতে পারবেন।</div><label style="display:block;margin-top:8px">Type</label><select id="ap_type">${applyTypes.map(a=>`<option value="${a.k}">${a.l}</option>`).join('')}</select><label>Duration</label><select id="ap_dur"><option value="once">One time</option><option value="1d">1 day</option><option value="2d">2 days</option><option value="7d">7 days</option></select><label>Reason / Note</label><textarea id="ap_note" maxlength="150" placeholder="Other হলে কারণ লিখুন"></textarea><div class="err" id="err"></div><button data-a="applySubmit">Send Application</button></div>`;
     const mine=S.rq.filter(x=>x.type==='apply'&&x.uid===u).sort(byAt);
-    if(mine.length)h+=`${sec('clock','My applications')}`+mine.map(r=>`<div class="card row"><div><b>${esc(r.applyLabel||r.applyType)}</b><div class="mut">${r.duration||''} · ${dm(r.date||td())}</div></div><span class="bd ${r.status==='approved'?'g':''}">${r.status||'pending'}</span></div>`).join('');
+    if(mine.length)h+=`${sec('clock','My pending applications')}`+mine.map(r=>`<div class="card row"><div><b>${esc(r.applyLabel||r.applyType)}</b><div class="mut">${r.duration||''}${r.note?' · '+esc(r.note):''} · ${dm(r.date||td())}</div></div><span class="bd w">pending</span></div>`).join('');
+    const res=S.history.filter(x=>x.uid===u&&x.applyType&&['approve','reject'].includes(x.type)).sort(byAt).slice(0,10);
+    if(res.length)h+=`${sec('history','My application results')}`+res.map(x=>`<div class="card row"><div><b>${esc(x.applyLabel||x.applyType)}</b><div class="mut">${x.type==='reject'?'Rejected':'Approved'}${x.reason?' — '+esc(x.reason):''}</div></div><span class="bd ${x.type==='approve'?'g':'r'}">${x.type}</span></div>`).join('');
     return h;
   }
   if(S.moreSub==='approve'){
     const pending=S.rq.filter(x=>x.status==='pending');
-    let h=`<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>${sec('bell','Pending Approvals')}`;
-    h+=pending.length?pending.map(r=>`<div class="card"><div class="row"><b style="font-size:13.5px">${reqText(r)}</b><span class="bd w">Pending</span></div>${r.type==='apply'?`<div class="mut" style="margin-top:4px">Duration: ${r.duration||'once'}</div>`:''}<div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">Approve</button><button class="d s" data-a="rdec" data-v="${r.id}">Reject</button></div></div>`).join(''):`<div class="card mut" style="text-align:center">অপেক্ষমাণ কোনো অনুরোধ নেই</div>`;
+    const pendM=S.members.filter(x=>x.status==='pending');
+    let h=`<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`;
+    h+=`${sec('users','Pending Join Requests')}`;
+    h+=pendM.length?pendM.map(x=>`<div class="card"><div class="row" style="justify-content:flex-start"><div class="av">${ini(x.name)}</div><div style="min-width:0"><b>${esc(x.name)}</b><div class="mut">${esc(x.phone||'—')}</div></div></div><div class="sw"><button class="s" data-a="appr" data-v="${x.id}">Approve</button><button class="d s" data-a="rej" data-v="${x.id}">Reject</button></div></div>`).join(''):`<div class="card mut" style="text-align:center">কোনো join request নেই</div>`;
+    h+=`${sec('bell','Pending Approvals')}`;
+    h+=pending.length?pending.map(r=>`<div class="card"><div class="row"><b style="font-size:13.5px">${reqText(r)}</b><span class="bd w">Pending</span></div>${r.type==='apply'?`<div class="mut" style="margin-top:4px">Duration: ${r.duration||'once'}${r.note?' · '+esc(r.note):''}</div>`:''}<div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">Approve</button><button class="d s" data-a="rdec" data-v="${r.id}">Reject</button></div></div>`).join(''):`<div class="card mut" style="text-align:center">অপেক্ষমাণ কোনো অনুরোধ নেই</div>`;
     const hist=S.history.filter(x=>x.type==='approve'||x.type==='reject').sort(byAt).slice(0,20);
-    h+=`${sec('history','Recent History')}`+(hist.length?hist.map(x=>`<div class="card row"><div><b class="${x.type==='approve'?'pos':'neg'}">${x.type==='approve'?'Approved':'Rejected'}</b><div class="mut">${esc(x.summary||'')}</div></div><div class="mut">${new Date(tms(x)).toLocaleDateString()}</div></div>`).join(''):`<div class="card mut" style="text-align:center">কোনো ইতিহাস নেই</div>`);
+    h+=`${sec('history','Recent History')}`+(hist.length?hist.map(x=>`<div class="card row"><div><b class="${x.type==='approve'?'pos':'neg'}">${x.type==='approve'?'Approved':'Rejected'}</b><div class="mut">${esc(x.summary||'')}</div>${x.reason?`<div class="mut">Reason: ${esc(x.reason)}</div>`:''}</div><div class="mut">${new Date(tms(x)).toLocaleDateString()}</div></div>`).join(''):`<div class="card mut" style="text-align:center">কোনো ইতিহাস নেই</div>`);
     return h;
   }
   if(S.moreSub==='emergency'){
@@ -1142,11 +1189,61 @@ function moreUI(mg,c,u,appr,code){
     h+=em.length?`${sec('info','Active')}`+em.map(x=>`<div class="card al"><div class="row"><b>${esc(x.text)}</b><button class="d s" data-a="emergDel" data-v="${x.id}" style="background:rgba(255,255,255,.2);color:#fff;border-color:#fff">${ic('x','xs')}</button></div><div class="mut" style="color:#fff;opacity:.8">${new Date(tms(x)).toLocaleString()}</div></div>`).join(''):'';
     return h;
   }
+  if(S.moreSub==='mealoffrule'){
+    const r=S.mess?.mealOffRule||{};
+    let h=`<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`;
+    h+=`<div class="card"><b style="font-size:14px">Meal Off Rule</b><div class="mut">পুরো মেসের সব মিল নির্দিষ্ট সময়ের জন্য বন্ধ রাখুন (যেমন ছুটির দিন)। সবাইকে অ্যালার্ট ও পপআপ যাবে।</div>
+    <label style="display:block;margin-top:8px">From</label><input type="date" id="mr_from" value="${r.from||td()}">
+    <label>To</label><input type="date" id="mr_to" value="${r.to||td()}">
+    <label>Reason</label><input id="mr_reason" maxlength="120" value="${esc(r.reason||'')}" placeholder="e.g. Weekend / Eid holiday">
+    <div class="err" id="err"></div><button class="a" data-a="saveMorule">Save Rule</button>
+    ${r.enabled?`<button class="d" data-a="clearMorule" style="margin-top:8px">Clear Rule</button>`:''}</div>`;
+    if(r.enabled)h+=`<div class="card nt">Active: ${dm(r.from)} → ${dm(r.to)} · ${esc(r.reason||'')}</div>`;
+    return h;
+  }
   if(S.moreSub==='activity')return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">${ic('chev','xs')} Back</button>`+activityUI(c,mg,u,appr);
   return moreUI(mg,c,u,appr,code);
 }
 const genCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='MESS-';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
 const busy=(b,on)=>{if(!b)return;b.disabled=on;if(on){b._h=b.innerHTML;b.textContent='…'}else if(b._h)b.innerHTML=b._h};
+function getSecAuth(){if(secAuth)return secAuth;try{if(!F)return null;const secApp=F.appM.initializeApp(FBCFG,'sec');secAuth=F.authM.initializeAuth(secApp,{persistence:F.authM.inMemoryPersistence})}catch(e){try{secAuth=F.authM.getAuth()}catch(e2){}}return secAuth}
+function showPhoneOpts(name,phone){
+  if(!phone){toast('মোবাইল নম্বর নেই','err');return}
+  const clean=phone.replace(/\D/g,'');const wa=clean.startsWith('0')?'880'+clean.slice(1):clean;
+  $('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>${esc(name)}</h3><p style="font-size:20px;font-weight:700;letter-spacing:.05em;color:var(--t);text-align:center;margin:14px 0 20px;font-family:ui-monospace,monospace">${esc(phone)}</p><div style="display:grid;gap:8px">
+    <button data-a="phCall" data-p="${esc(clean)}" style="display:flex;align-items:center;justify-content:center;gap:8px">${ic('phone','sm')} Call</button>
+    <button class="o" data-a="phWa" data-p="${esc(wa)}" style="display:flex;align-items:center;justify-content:center;gap:8px">${ic('wa','sm')} WhatsApp</button>
+    <button class="s" data-a="phCopy" data-p="${esc(phone)}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%">${ic('copy','sm')} Copy</button></div></div></div>`;
+}
+function showTxDetails(t,txId){
+  const age=t.approvedAt&&t.approvedAt.toMillis?(Date.now()-t.approvedAt.toMillis())/86400000:0;
+  const expired=age>50;
+  $('#dl').innerHTML=`<div class="ov"><div class="dg"><div class="tx-card" style="margin-bottom:14px"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--m);margin-bottom:5px">Payment ID</div><div class="tx-id">${esc(txId)}</div><div style="margin-top:12px;font-size:22px;font-weight:800">${fmt(t.amt)}</div><div class="bd ${t.type==='deposit'?'g':'w'}" style="margin-top:6px">${t.type==='deposit'?'DEPOSIT':'BAZAR'}</div></div>
+    <div class="moneyrow"><span class="mut">From</span><b>${esc(t.fromName||'—')}</b></div><div class="moneyrow"><span class="mut">To</span><b>${esc(t.toName||'—')}</b></div><div class="moneyrow"><span class="mut">Date</span><b>${esc(t.date||'—')}</b></div><div class="moneyrow"><span class="mut">Method</span><b>${esc(t.method||'—')}</b></div>${t.purpose?`<div class="moneyrow"><span class="mut">Purpose</span><b>${esc(t.purpose)}</b></div>`:''}<div class="moneyrow"><span class="mut">Approved by</span><b>${esc(t.approvedBy||'—')}</b></div><div class="moneyrow"><span class="mut">Age</span><b>${Math.floor(age)} দিন${expired?' (backup শেষ)':''}</b></div><button style="margin-top:12px" data-a="dno">বন্ধ করুন</button></div></div>`;
+}
+async function doRdec(d,rejectReason){
+  const r=S.rq.find(x=>x.id===d.v);if(!r)return;
+  if(!fbReady||!db)return toast('ইন্টারনেট নেই','err');
+  const fs=F.fsM;const bt=fs.writeBatch(db),R=(...a)=>fs.doc(db,'messes',S.cur,...a);let txId=null,summary=r.type;
+  if(d.o){
+    if(r.type==='meal'){const o=cur(r.uid,r.date);bt.set(R('meals',r.date+'_'+r.uid),{uid:r.uid,date:r.date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:r.by,[r.k]:r.v?1:0})}
+    else if(r.type==='mealoff'){const o=cur(r.uid,r.date);bt.set(R('meals',r.date+'_'+r.uid),{uid:r.uid,date:r.date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:r.by,[r.k]:0})}
+    else if(r.type==='open')bt.set(R('members',r.uid),{open:r.amt,openReq:r.id},{merge:true});
+    else if(r.type==='viewmoney')bt.set(R('members',r.uid),{moneyView:true},{merge:true});
+    else if(r.type==='viewreport')bt.set(R('members',r.uid),{reportOk:true},{merge:true});
+    else if(r.type==='apply'){let until=null;if(r.duration==='1d')until=Date.now()+86400000;else if(r.duration==='2d')until=Date.now()+2*86400000;else if(r.duration==='7d')until=Date.now()+7*86400000;const perms={};perms[r.applyType||'other']={until,once:r.duration==='once'};bt.set(R('members',r.uid),{permissions:perms},{merge:true});summary=`${r.applyType} approved for ${r.name}`}
+    else if(r.type==='pay'||r.type==='mpay'){txId=genTxId();const dep={amt:r.amt,date:r.date,note:r.note||'',method:r.method||'Cash',uid:r.uid,name:r.name,paidTo:r.paidTo||null,paidToName:r.paidToName||'',purpose:r.purpose||'advance',txId,by:S.me.name,at:fs.serverTimestamp(),reqId:r.id};bt.set(fs.doc(fs.collection(db,'messes',S.cur,'deposits')),dep);bt.set(R('tx',txId),{type:'deposit',amt:r.amt,fromUid:r.uid,fromName:r.name,toUid:r.paidTo||null,toName:r.paidToName||'',date:r.date,purpose:r.purpose||'advance',method:r.method||'Cash',approvedAt:fs.serverTimestamp(),approvedBy:S.me.name});summary=`deposit ${fmt(r.amt)} for ${r.name}`}
+    else if(r.type==='baz'||r.type==='mbaz'){txId=genTxId();const bz={amt:r.amt,date:r.date,note:r.note||'',uid:r.uid,name:r.name,txId,by:S.me.name,at:fs.serverTimestamp(),reqId:r.id};bt.set(fs.doc(fs.collection(db,'messes',S.cur,'bazar')),bz);bt.set(R('tx',txId),{type:'bazar',amt:r.amt,fromUid:r.uid,fromName:r.name,toUid:null,toName:'',date:r.date,approvedAt:fs.serverTimestamp(),approvedBy:S.me.name});summary=`bazar ${fmt(r.amt)} for ${r.name}`}
+    bt.set(fs.doc(fs.collection(db,'messes',S.cur,'history')),{type:'approve',summary,who:S.me.name,uid:r.uid||'',applyType:r.type==='apply'?r.applyType:'',applyLabel:r.type==='apply'?(r.applyLabel||r.applyType):'',at:fs.serverTimestamp()});
+  } else {
+    const reason=rejectReason||'';
+    bt.set(fs.doc(fs.collection(db,'messes',S.cur,'history')),{type:'reject',summary:r.type==='apply'?('Application rejected: '+(r.applyLabel||'')):(r.type+' rejected'),reason,who:S.me.name,uid:r.uid||'',applyType:r.type==='apply'?r.applyType:'',applyLabel:r.type==='apply'?(r.applyLabel||r.applyType):'',at:fs.serverTimestamp()});
+  }
+  bt.delete(R('reqs',r.id));
+  try{await bt.commit();toast(d.o?(txId?'অনুমোদিত ✓ '+txId:'অনুমোদিত'):'বাতিল করা হয়েছে',d.o?'ok':'err')}catch(e){console.error(e);toast(errText(e),'err')}
+}
+async function setStatus(uid,patch){const x=S.members.find(y=>y.id===uid),m=my();if(!x)return;try{const bt=F.fsM.writeBatch(db);bt.set(F.fsM.doc(db,'messes',S.cur,'members',uid),patch,{merge:true});bt.set(F.fsM.doc(db,'users',uid,'memberships',S.cur),{messName:m.messName,role:patch.role||x.role,status:patch.status||x.status},{merge:true});await bt.commit()}catch(e){console.error(e);toast(errText(e),'err')}}
+async function removeMember(uid){try{const bt=F.fsM.writeBatch(db);bt.delete(F.fsM.doc(db,'messes',S.cur,'members',uid));bt.delete(F.fsM.doc(db,'users',uid,'memberships',S.cur));await bt.commit()}catch(e){toast(errText(e),'err')}}
 /* ACTIONS */
 const acts={
   mode:d=>{S.mode=d.v;render()},
@@ -1186,11 +1283,8 @@ const acts={
     if(reg&&name.length<2)return msg('নাম লিখুন');
     if(reg&&!okPhone(phone))return msg('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');
     busy(b,true);msg('');
-    try{
-      const am=F.authM;
-      if(reg){const c=await am.createUserWithEmailAndPassword(auth,mail(un),pw);await F.fsM.setDoc(F.fsM.doc(db,'users',c.user.uid),{name,phone,username:un,createdAt:F.fsM.serverTimestamp()})}
-      else await am.signInWithEmailAndPassword(auth,mail(un),pw);
-    }catch(e){msg(errText(e));busy(b,false)}
+    try{const am=F.authM;if(reg){const c=await am.createUserWithEmailAndPassword(auth,mail(un),pw);await F.fsM.setDoc(F.fsM.doc(db,'users',c.user.uid),{name,phone,username:un,createdAt:F.fsM.serverTimestamp()})}else await am.signInWithEmailAndPassword(auth,mail(un),pw)}
+    catch(e){msg(errText(e));busy(b,false)}
   },
   async create(d,b){
     if(!fbReady||!db)return msg('ইন্টারনেট নেই');
@@ -1203,8 +1297,7 @@ const acts={
       bt.set(fs.doc(db,'codes',code),{messId:id,name:n,createdBy:u});
       bt.set(fs.doc(db,'messes',id,'members',u),{uid:u,name:S.me.name,phone:S.me.phone,role:'manager',status:'approved',joinedAt:fs.serverTimestamp()});
       bt.set(fs.doc(db,'users',u,'memberships',id),{messName:n,role:'manager',status:'approved'});
-      try{await bt.commit();enter(id,true);return}
-      catch(e){if(i===5||!String(e.code).includes('permission')){msg(errText(e));busy(b,false);return}}
+      try{await bt.commit();enter(id,true);return}catch(e){if(i===5||!String(e.code).includes('permission')){msg(errText(e));busy(b,false);return}}
     }
   },
   async join(d,b){
@@ -1227,7 +1320,8 @@ const acts={
   mon:d=>{S.mon=d.v;render()},
   qa:d=>{S.tab=d.t;if(d.t==='money')S.mon=(d.m&&['bazar','dp','pay','hist'].includes(d.m))?d.m:'bazar';if(d.t==='meals')S.mealSub='menu';if(d.t==='board'){S.msgSection='chat';S.activeChat=null;S.replyTo=null}render();scrollTo(0,0)},
   mt:d=>putMeal(d.u,d.t,{[d.k]:cur(d.u,d.t)[d.k]?0:1}),
-  moffreq(d){const x=S.members.find(y=>y.id===d.u);if(!x)return;if(S.rq.some(r=>r.type==='mealoff'&&r.uid===d.u&&r.date===d.t&&r.k===d.k))return toast('আগেই অনুরোধ করা হয়েছে','err');newReq({type:'mealoff',byRole:'member',uid:d.u,name:x.name,date:d.t,k:d.k}).then(ok=>{if(ok)toast('অনুরোধ পাঠানো হয়েছে','ok')})},
+  mealLockedTap(){toast('মিল অফ করার সময় চলে গেছে। নিচের বাটনে চাপ দিয়ে ম্যানেজারকে আবেদন করুন।','err')},
+  async moffApply(d){if(S.rq.some(r=>r.type==='mealoff'&&r.uid===S.me.uid&&r.date===d.t&&r.k===d.k))return toast('আগেই আবেদন করা হয়েছে','err');if(await newReq({type:'mealoff',byRole:'member',uid:S.me.uid,name:S.me.name,date:d.t,k:d.k}))toast('ম্যানেজারের কাছে আবেদন পাঠানো হয়েছে','ok')},
   async addm(d,b){
     if(!fbReady||!db)return msg('ইন্টারনেট নেই');
     const k=S.mon,dp=k==='dp',amt=r2(parseFloat(val('ma'))),dt=val('md')||td(),note=val('mo').slice(0,60),x=S.members.find(y=>y.id===val('mu'));
@@ -1241,11 +1335,23 @@ const acts={
   },
   async mreq(d,b){
     if(!fbReady||!db)return msg('ইন্টারনেট নেই');
-    const dp=S.mon==='dp',amt=r2(parseFloat(val('pa'))),dt=val('pdt')||td();
+    const dp=S.mon==='dp'||S.mon==='pay',amt=r2(parseFloat(val('pa'))),dt=val('pdt')||td();
     if(!(amt>0&&amt<10000000))return msg('সঠিক টাকার পরিমাণ লিখুন');
     busy(b,true);msg('');const o={type:dp?'pay':'baz',byRole:'member',uid:S.me.uid,name:S.me.name,amt,date:dt,note:val('pn').slice(0,60)};
     if(dp){o.method=val('pm')||'Cash';const pt=val('ppt');o.paidTo=pt;o.paidToName=S.members.find(y=>y.id===pt)?.name||'';o.purpose=val('ppp')}
     const ok=await newReq(o);busy(b,false);if(ok){['pa','pn'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('ম্যানেজারকে জানানো হয়েছে','ok')}
+  },
+  paySug(d){S.paySearch=d.v;render()},
+  payReport(){
+    const mg=isMgr(),u=S.me.uid;
+    const payList=(mg?S.dp:S.dp.filter(x=>x.uid===u)).slice().sort((a,b)=>(b.date+(b.txId||b.id)).localeCompare(a.date+(a.txId||a.id)));
+    const q=(S.paySearch||'').toLowerCase().trim();
+    const fields=x=>[x.txId,x.method,x.paidToName,x.name,x.date,String(x.amt)].map(v=>String(v||'').toLowerCase());
+    const rows=!q?payList:payList.filter(x=>fields(x).some(v=>v.includes(q)));
+    S.rpType='pay';S.rpData={rows,filter:S.paySearch||''};
+    const r=$('#rp');
+    r.innerHTML=`<div class="rbar np"><button data-a="rpp">${ic('dl','xs')} Download PDF</button><button class="o" data-a="rpx">Close</button></div>`+payReportHtml(S.rpData);
+    r.style.display='block';r.scrollTop=0;
   },
   delm:d=>ask('Delete?','','Delete',async()=>{try{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,d.c,d.v));toast('মুছে ফেলা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1),
   async appr(d){await setStatus(d.v,{status:'approved'});toast('অনুমোদিত','ok')},
@@ -1255,37 +1361,39 @@ const acts={
   rm:d=>ask('Remove member?','তিনি অ্যাক্সেস হারাবেন।','Remove',()=>removeMember(d.v),1),
   async srch(){const on=$('#sr').checked,bt=F.fsM.writeBatch(db),n=S.mess.name;bt.set(F.fsM.doc(db,'messes',S.cur),{searchable:on},{merge:true});if(on)bt.set(F.fsM.doc(db,'directory',S.cur),{name:n,nameLower:n.toLowerCase(),mgr:S.me.name});else bt.delete(F.fsM.doc(db,'directory',S.cur));try{await bt.commit()}catch(e){toast(errText(e),'err');$('#sr').checked=!on}},
   delmess(){if(S.members.length!==1)return;ask('Delete this mess?','ফেরানো যাবে না।','Delete',async()=>{const u=S.me.uid,id=S.cur,bt=F.fsM.writeBatch(db);bt.delete(F.fsM.doc(db,'messes',id,'members',u));bt.delete(F.fsM.doc(db,'directory',id));if(S.mess?.code)bt.delete(F.fsM.doc(db,'codes',S.mess.code));bt.delete(F.fsM.doc(db,'users',u,'memberships',id));bt.delete(F.fsM.doc(db,'messes',id));try{await bt.commit();unsubs.forEach(f=>f());unsubs=[];S.view='home';S.cur=null;render()}catch(e){toast(errText(e),'err')}},1)},
-  rep(d){const u=d.u||val('rpu')||S.me.uid;S.rp=u;const r=$('#rp');r.innerHTML=`<div class="rbar np"><button data-a="rpp">${ic('dl','xs')} Download PDF</button><button class="o" data-a="rpx">Close</button></div>`+repHtml(u);r.style.display='block';r.scrollTop=0;try{F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'history'),{type:'download',who:S.me.name,forName:S.members.find(x=>x.id===u)?.name||'',at:F.fsM.serverTimestamp()})}catch(e){}if(S.mess?.status==='closed'&&S.me){F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'members',S.me.uid),{downloaded:true},{merge:true}).catch(()=>{})}},
-  async rpp(){const u=S.rp||S.me.uid;if(!window.html2pdf){try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}catch(e){toast('PDF লাইব্রেরি লোড হয়নি','err');setTimeout(()=>print(),300);return}}toast('PDF তৈরি হচ্ছে…','');const wrapper=document.createElement('div');wrapper.className='pdf-capture';wrapper.style.cssText='position:fixed;left:-9999px;top:0;width:794px;background:#fff;color:#1F1418';wrapper.innerHTML=repHtml(u);document.body.appendChild(wrapper);try{const el=wrapper.querySelector('.rw')||wrapper;await window.html2pdf().set({margin:[8,8,8,8],filename:`MessMate_${(S.mess?.name||'statement').replace(/[^a-z0-9]/gi,'_')}_${S.mk}.pdf`,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(el).save();toast('PDF ডাউনলোড হয়েছে','ok')}catch(e){toast('PDF তৈরি করা যায়নি','err')}wrapper.remove()},
+  rep(d){const u=d.u||val('rpu')||S.me.uid;S.rpType='user';S.rpData=u;const r=$('#rp');r.innerHTML=`<div class="rbar np"><button data-a="rpp">${ic('dl','xs')} Download PDF</button><button class="o" data-a="rpx">Close</button></div>`+repHtml(u);r.style.display='block';r.scrollTop=0;try{F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'history'),{type:'download',who:S.me.name,forName:S.members.find(x=>x.id===u)?.name||'',at:F.fsM.serverTimestamp()})}catch(e){}if(S.mess?.status==='closed'&&S.me){F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'members',S.me.uid),{downloaded:true},{merge:true}).catch(()=>{})}},
+  async rpp(){
+    if(!window.html2pdf){try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}catch(e){toast('PDF লাইব্রেরি লোড হয়নি','err');setTimeout(()=>print(),300);return}}
+    toast('PDF তৈরি হচ্ছে…','');
+    const wrapper=document.createElement('div');wrapper.className='pdf-capture';wrapper.style.cssText='position:fixed;left:-9999px;top:0;width:794px;background:#fff;color:#111827';
+    wrapper.innerHTML=rpContent();document.body.appendChild(wrapper);
+    try{const el=wrapper.querySelector('.rw')||wrapper;await window.html2pdf().set({margin:[8,8,8,8],filename:`MessMate_${S.rpType==='pay'?'payments':(S.mess?.name||'statement').replace(/[^a-z0-9]/gi,'_')}_${S.mk}.pdf`,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(el).save();toast('PDF ডাউনলোড হয়েছে','ok')}catch(e){toast('PDF তৈরি করা যায়নি','err')}
+    wrapper.remove();
+  },
   rpx,
   async savecfg(){const w=parseFloat(val('bfw')),st=val('st');if(!(w>0&&w<=1))return toast('ওজন ০.১ থেকে ১ হতে হবে','err');const bills=[0,1,2,3,4].map(i=>({n:val('bn'+i).slice(0,30),a:Math.max(0,parseFloat(val('ba'+i))||0)})).filter(b=>b.n);const cut={b:val('cb')||CUT.b,l:val('cl')||CUT.l,d:val('cd')||CUT.d};try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{bf:$('#bf').checked,bfw:w,cut,start:st,bills},{merge:true});toast('সংরক্ষিত হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
   async greq(d,b){const dt=val('gd'),sh=val('gs2'),n=parseInt(val('gn')),mg=isMgr(),u=mg?val('gu'):S.me.uid,x=S.members.find(y=>y.id===u);if(!x)return msg('সদস্য নির্বাচন করুন');if(!dt||dt<td())return msg('তারিখ নির্বাচন করুন');if(!['B','L','D'].includes(sh)||!(n>=1&&n<=20))return msg('১ থেকে ২০ জন অতিথির সংখ্যা দিন');busy(b,true);try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'guests'),{uid:u,name:x.name,date:dt,shift:sh,count:n,status:'pending',byRole:mg?'manager':'member',by:S.me.name,at:F.fsM.serverTimestamp()});busy(b,false);msg('');toast('অনুমোদনের জন্য পাঠানো হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
   async gdec(d){try{if(d.o){await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'guests',d.v),{status:'approved'},{merge:true});toast('অনুমোদিত','ok')}else{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'guests',d.v));toast('বাতিল করা হয়েছে','ok')}}catch(e){toast(errText(e),'err')}},
   async ob(d){const v=r2(parseFloat(val('ob_'+d.v))),x=S.members.find(y=>y.id===d.v);if(isNaN(v)||!x)return toast('টাকার পরিমাণ লিখুন','err');if(await newReq({type:'open',byRole:'manager',uid:d.v,name:x.name,amt:v}))toast('সদস্যকে পাঠানো হয়েছে','ok')},
-  async rdec(d){
-    const r=S.rq.find(x=>x.id===d.v);if(!r)return;const fs=F.fsM;const bt=fs.writeBatch(db),R=(...a)=>fs.doc(db,'messes',S.cur,...a);let txId=null,summary=r.type;
-    if(d.o){
-      if(r.type==='meal'){const o=cur(r.uid,r.date);bt.set(R('meals',r.date+'_'+r.uid),{uid:r.uid,date:r.date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:r.by,[r.k]:r.v?1:0})}
-      else if(r.type==='mealoff'){const o=cur(r.uid,r.date);bt.set(R('meals',r.date+'_'+r.uid),{uid:r.uid,date:r.date,b:o.b?1:0,l:o.l?1:0,d:o.d?1:0,by:r.by,[r.k]:0})}
-      else if(r.type==='open')bt.set(R('members',r.uid),{open:r.amt,openReq:r.id},{merge:true});
-      else if(r.type==='viewmoney')bt.set(R('members',r.uid),{moneyView:true},{merge:true});
-      else if(r.type==='viewreport')bt.set(R('members',r.uid),{reportOk:true},{merge:true});
-      else if(r.type==='apply'){let until=null;if(r.duration==='1d')until=Date.now()+86400000;else if(r.duration==='2d')until=Date.now()+2*86400000;else if(r.duration==='7d')until=Date.now()+7*86400000;const perms={};perms[r.applyType]={until,once:r.duration==='once'};bt.set(R('members',r.uid),{permissions:perms},{merge:true});summary=`${r.applyType} for ${r.name}`}
-      else if(r.type==='pay'||r.type==='mpay'){txId=genTxId();const dep={amt:r.amt,date:r.date,note:r.note||'',method:r.method||'Cash',uid:r.uid,name:r.name,paidTo:r.paidTo||null,paidToName:r.paidToName||'',purpose:r.purpose||'advance',txId,by:S.me.name,at:fs.serverTimestamp(),reqId:r.id};bt.set(fs.doc(fs.collection(db,'messes',S.cur,'deposits')),dep);bt.set(R('tx',txId),{type:'deposit',amt:r.amt,fromUid:r.uid,fromName:r.name,toUid:r.paidTo||null,toName:r.paidToName||'',date:r.date,purpose:r.purpose||'advance',method:r.method||'Cash',approvedAt:fs.serverTimestamp(),approvedBy:S.me.name});summary=`deposit ${fmt(r.amt)} for ${r.name}`}
-      else if(r.type==='baz'||r.type==='mbaz'){txId=genTxId();const bz={amt:r.amt,date:r.date,note:r.note||'',uid:r.uid,name:r.name,txId,by:S.me.name,at:fs.serverTimestamp(),reqId:r.id};bt.set(fs.doc(fs.collection(db,'messes',S.cur,'bazar')),bz);bt.set(R('tx',txId),{type:'bazar',amt:r.amt,fromUid:r.uid,fromName:r.name,toUid:null,toName:'',date:r.date,approvedAt:fs.serverTimestamp(),approvedBy:S.me.name});summary=`bazar ${fmt(r.amt)} for ${r.name}`}
-      bt.set(fs.doc(fs.collection(db,'messes',S.cur,'history')),{type:'approve',summary,who:S.me.name,at:fs.serverTimestamp()});
-    } else {bt.set(fs.doc(fs.collection(db,'messes',S.cur,'history')),{type:'reject',summary:`${r.type} rejected`,who:S.me.name,at:fs.serverTimestamp()})}
-    bt.delete(R('reqs',r.id));
-    try{await bt.commit();toast(d.o?(txId?'অনুমোদিত ✓ '+txId:'অনুমোদিত'):'বাতিল করা হয়েছে',d.o?'ok':'err')}catch(e){toast(errText(e),'err')}
-  },
+  rdec(d){const r=S.rq.find(x=>x.id===d.v);if(!r)return;if(!d.o&&r.type==='apply'){askInput('Reject reason','কারণ ছাড়া বাতিল করা যাবে না','কারণ লিখুন','text','Reject',(v)=>{if(!v||v.trim().length<2){toast('কারণ লিখুন','err');return}doRdec(d,v.trim())});return}doRdec(d)},
   async askmoney(){if(S.rq.some(r=>r.type==='viewmoney'))return toast('আগেই অনুরোধ করা হয়েছে','err');if(await newReq({type:'viewmoney',byRole:'member',uid:S.me.uid,name:S.me.name}))toast('অনুরোধ পাঠানো হয়েছে','ok')},
   async askreport(){if(S.rq.some(r=>r.type==='viewreport'))return toast('আগেই অনুরোধ করা হয়েছে','err');if(await newReq({type:'viewreport',byRole:'member',uid:S.me.uid,name:S.me.name}))toast('অনুরোধ পাঠানো হয়েছে','ok')},
-  applyDlg(){const applyTypes=[{k:'report',l:'Previous Report Download'},{k:'advance',l:'Advance Permission'},{k:'bazarDelay',l:'Bazar Duty Delay'},{k:'fullMealReport',l:'Full Meal Report View'}];$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Apply</h3><label>Type</label><select id="ap_type">${applyTypes.map(a=>`<option value="${a.k}">${a.l}</option>`).join('')}</select><label>Duration</label><select id="ap_dur"><option value="once">Once</option><option value="1d">1 day</option><option value="2d">2 days</option><option value="7d">7 days</option></select><label>Note</label><input id="ap_note" maxlength="100"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="applySubmit">Send</button></div></div></div>`},
-  async applySubmit(d,b){const applyType=val('ap_type'),duration=val('ap_dur'),note=val('ap_note');if(!applyType)return msg('ধরন নির্বাচন করুন');const labels={report:'Previous Report',advance:'Advance',bazarDelay:'Bazar Delay',fullMealReport:'Full Meal Report'};busy(b,true);msg('');const ok=await newReq({type:'apply',byRole:'member',uid:S.me.uid,name:S.me.name,applyType,applyLabel:labels[applyType],duration,note});busy(b,false);if(ok){closeDlg();toast('আবেদন পাঠানো হয়েছে','ok')}},
-  async freezeAdd(d,b){const uid=val('fz_u'),x=S.members.find(y=>y.id===uid);if(!x)return toast('সদস্য নির্বাচন করুন','err');ask('Freeze account?',`${x.name} শুধু পেমেন্ট করতে পারবে।`,'Freeze',async()=>{try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'members',uid),{frozen:true,frozenAt:F.fsM.serverTimestamp()},{merge:true});toast('ফ্রোজ করা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1)},
+  applyDlg(){const applyTypes=[{k:'report',l:'Previous Report Download'},{k:'advance',l:'Advance Permission'},{k:'bazarDelay',l:'Bazar Duty Delay'},{k:'fullMealReport',l:'Full Meal Report View'},{k:'other',l:'Other'}];$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Apply</h3><label>Type</label><select id="ap_type">${applyTypes.map(a=>`<option value="${a.k}">${a.l}</option>`).join('')}</select><label>Duration</label><select id="ap_dur"><option value="once">Once</option><option value="1d">1 day</option><option value="2d">2 days</option><option value="7d">7 days</option></select><label>Reason / Note</label><textarea id="ap_note" maxlength="150"></textarea><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="applySubmit">Send</button></div></div></div>`},
+  async applySubmit(d,b){
+    const applyType=val('ap_type'),duration=val('ap_dur'),note=val('ap_note');
+    if(!applyType)return msg('ধরন নির্বাচন করুন');
+    if(applyType==='other'&&note.trim().length<2)return msg('কী কারণে আবেদন করছেন লিখুন');
+    const labels={report:'Previous Report',advance:'Advance',bazarDelay:'Bazar Delay',fullMealReport:'Full Meal Report',other:'Other'};
+    busy(b,true);msg('');
+    const ok=await newReq({type:'apply',byRole:'member',uid:S.me.uid,name:S.me.name,applyType,applyLabel:labels[applyType]||applyType,duration,note:note.slice(0,150)});
+    busy(b,false);if(ok){closeDlg();toast('আবেদন পাঠানো হয়েছে','ok')}
+  },
+  async freezeAdd(){const uid=val('fz_u'),x=S.members.find(y=>y.id===uid);if(!x)return toast('সদস্য নির্বাচন করুন','err');ask('Freeze account?',`${x.name} শুধু পেমেন্ট করতে পারবে।`,'Freeze',async()=>{try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'members',uid),{frozen:true,frozenAt:F.fsM.serverTimestamp()},{merge:true});toast('ফ্রোজ করা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1)},
   async unfreeze(d){try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'members',d.v),{frozen:false},{merge:true});toast('আনফ্রোজ করা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
   async emergPost(d,b){const tx=val('em_tx').slice(0,200);if(!tx)return msg('বার্তা লিখুন');busy(b,true);msg('');try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'posts'),{text:tx,type:'emerg',to:'all',poll:false,until:'9999-12-31',by:S.me.name,byUid:S.me.uid,at:F.fsM.serverTimestamp()});busy(b,false);const e=$('#em_tx');if(e)e.value='';toast('প্রকাশিত হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
   emergDel(d){ask('Delete emergency?','','Delete',async()=>{try{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'posts',d.v));toast('মুছে ফেলা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1)},
+  async saveMorule(d,b){const from=val('mr_from'),to=val('mr_to'),reason=val('mr_reason').slice(0,120);if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to))return msg('সঠিক তারিখ দিন');if(from>to)return msg('শেষ তারিখ শুরুর আগে হতে পারে না');busy(b,true);msg('');try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{mealOffRule:{enabled:true,from,to,reason}},{merge:true});busy(b,false);toast('Meal Off Rule সেভ হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
+  async clearMorule(){ask('Clear Meal Off Rule?','সব মিল আবার চালু হবে।','Clear',async()=>{try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{mealOffRule:{enabled:false}},{merge:true});toast('ক্লিয়ার হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1)},
   async taskadd(d,b){const x=S.members.find(y=>y.id===val('tu')),ti=val('tt').slice(0,80),dt=val('tdt'),fi=Math.max(0,Math.min(5000,r2(parseFloat(val('tf'))||0)));if(!x||!ti)return msg('সদস্য ও কাজ লিখুন');busy(b,true);msg('');try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'tasks'),{uid:x.id,name:x.name,title:ti,kind:val('tk')||'other',date:dt,fine:fi,status:'open',by:S.me.name,at:F.fsM.serverTimestamp()});busy(b,false);const e=$('#tt');if(e)e.value='';toast('কাজ দেওয়া হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
   async tdone(d){try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'tasks',d.v),{status:'done',doneAt:F.fsM.serverTimestamp()},{merge:true});toast('সম্পন্ন হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
   async topen(d){try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'tasks',d.v),{status:'open'},{merge:true})}catch(e){toast(errText(e),'err')}},
@@ -1295,10 +1403,12 @@ const acts={
   finedel:d=>ask('Waive fine?','','Waive',async()=>{try{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'fines',d.v))}catch(e){toast(errText(e),'err')}},1),
   async copy(){try{await navigator.clipboard.writeText(S.mess.code);toast('কপি হয়েছে','ok')}catch(e){toast(S.mess.code)}},
   wa(){const t=`Join "${S.mess.name}" on MessMate.\nCode: ${S.mess.code}\n${location.href.split('#')[0]}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')},
+  waApp(){const t=`MessMate অ্যাপে যোগ দিন!\n${location.origin+location.pathname}\nMess Code: ${S.mess?.code||''}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')},
   async install(){if(S.canInstall&&deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;S.canInstall=false;render();return}ask('Install','Chrome: menu → Add to Home screen. iPhone: Safari Share → Add to Home Screen.','OK',()=>{})},
   feedback(){toast('ফিডব্যাক পাঠানো হয়েছে','ok')},
-  setTheme(d){const c=d.v;applyTheme(c);try{localStorage.setItem('mm_theme',c)}catch(e){}if(S.me&&fbReady)F.fsM.setDoc(F.fsM.doc(db,'users',S.me.uid),{theme:c},{merge:true}).catch(()=>{});render();toast('প্রয়োগ হয়েছে','ok')},
-  applyHex(){let v=($('#cc_hex')?.value||'').trim();if(!v.startsWith('#'))v='#'+v;if(!/^#[0-9a-fA-F]{6}$/.test(v))return toast('সঠিক হেক্স কালার দিন','err');applyTheme(v);try{localStorage.setItem('mm_theme',v)}catch(e){}if(S.me&&fbReady)F.fsM.setDoc(F.fsM.doc(db,'users',S.me.uid),{theme:v},{merge:true}).catch(()=>{});render();toast('প্রয়োগ হয়েছে','ok')},
+  setTheme(d){applyTheme(d.v);if(S.me&&fbReady)F.fsM.setDoc(F.fsM.doc(db,'users',S.me.uid),{themeCfg:S.themeCfg},{merge:true}).catch(()=>{});render();toast('প্রয়োগ হয়েছে','ok')},
+  applyCfg(){const cfg={bg:val('tc_bg'),card:val('tc_card'),text:val('tc_text'),muted:val('tc_mut'),primary:val('tc_pri'),btnText:val('tc_btnT'),border:val('tc_border')};applyThemeCfg(cfg);if(S.me&&fbReady)F.fsM.setDoc(F.fsM.doc(db,'users',S.me.uid),{themeCfg:S.themeCfg},{merge:true}).catch(()=>{});render();toast('প্রয়োগ হয়েছে','ok')},
+  resetTheme(){applyThemeCfg({...DEF_CFG});if(S.me&&fbReady)F.fsM.setDoc(F.fsM.doc(db,'users',S.me.uid),{themeCfg:S.themeCfg},{merge:true}).catch(()=>{});render();toast('রিসেট হয়েছে','ok')},
   phoneOpt:d=>showPhoneOpts(d.n,d.p),
   phCall:d=>{location.href='tel:'+d.p;closeDlg()},
   phWa:d=>{window.open('https://wa.me/'+d.p,'_blank');closeDlg()},
@@ -1311,7 +1421,7 @@ const acts={
   staffDlg(){$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Add staff</h3><label>Name</label><input id="st_n"><label>Role</label><select id="st_r"><option value="cook">Cook</option><option value="guard">Guard</option><option value="cleaner">Cleaner</option><option value="other">Other</option></select><label>Phone</label><input id="st_p" inputmode="numeric" maxlength="11"><label>Note</label><input id="st_note"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="staffSave">Add</button></div></div></div>`},
   async staffSave(d,b){const name=val('st_n'),role=val('st_r'),phone=val('st_p'),note=val('st_note');if(name.length<2)return msg('নাম লিখুন');if(!okPhone(phone))return msg('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');busy(b,true);msg('');try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'staff'),{name,role,phone,note,addedBy:S.me.uid,addedAt:F.fsM.serverTimestamp()});busy(b,false);closeDlg();toast('যোগ হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
   staffDel:d=>ask('Remove?','','Remove',async()=>{try{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'staff',d.v));toast('সরানো হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1),
-  async txSearch(d,b){const q=val('txq').trim().toUpperCase();if(!q)return toast('ট্রানজেকশন আইডি লিখুন','err');busy(b,true);try{const s=await F.fsM.getDoc(F.fsM.doc(db,'messes',S.cur,'tx',q));busy(b,false);if(!s.exists())return toast('খুঁজে পাওয়া যায়নি','err');showTxDetails(s.data(),q)}catch(e){busy(b,false);toast(errText(e),'err')}},
+  async txSearch(d,b){const q=val('txq').trim().toUpperCase();if(!q)return toast('Payment ID লিখুন','err');busy(b,true);try{const s=await F.fsM.getDoc(F.fsM.doc(db,'messes',S.cur,'tx',q));busy(b,false);if(!s.exists())return toast('খুঁজে পাওয়া যায়নি','err');showTxDetails(s.data(),q)}catch(e){busy(b,false);toast(errText(e),'err')}},
   async txDetail(d){try{const s=await F.fsM.getDoc(F.fsM.doc(db,'messes',S.cur,'tx',d.id));if(s.exists())showTxDetails(s.data(),d.id)}catch(e){toast(errText(e),'err')}},
   addmemdlg(){$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Add member</h3><label>Name</label><input id="am_n" maxlength="40"><label>Mobile</label><input id="am_p" inputmode="numeric" maxlength="11"><label>Username</label><input id="am_u" autocapitalize="none"><label>Password</label><input id="am_w" type="text" placeholder="Min 6"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="addmem">Add</button></div></div></div>`},
   async addmem(d,b){const name=val('am_n').slice(0,40),phone=val('am_p'),un=val('am_u').toLowerCase().replace(/\s+/g,''),pw=val('am_w');if(name.length<2)return msg('নাম লিখুন');if(!okPhone(phone))return msg('সঠিক মোবাইল নম্বর দিন');if(!/^[a-z0-9._]{3,20}$/.test(un))return msg('ইউজারনেম ৩ থেকে ২০ অক্ষরের হতে হবে');if(pw.length<6)return msg('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');busy(b,true);msg('');try{const a=getSecAuth();const c=await F.authM.createUserWithEmailAndPassword(a,mail(un),pw);const uid=c.user.uid;await F.authM.signOut(a);const bt=F.fsM.writeBatch(db);bt.set(F.fsM.doc(db,'messes',S.cur,'members',uid),{uid,name,phone,role:'member',status:'approved',username:un,joinedAt:F.fsM.serverTimestamp()});bt.set(F.fsM.doc(db,'users',uid,'memberships',S.cur),{messName:S.mess.name,role:'member',status:'approved'});bt.set(F.fsM.doc(db,'messes',S.cur,'creds',uid),{username:un,password:pw,updatedAt:F.fsM.serverTimestamp()});await bt.commit();busy(b,false);closeDlg();toast('সদস্য যোগ হয়েছে ✓','ok')}catch(e){busy(b,false);if(String(e.code).includes('email-already-in-use'))msg('ইউজারনেমটি আগেই নেওয়া হয়েছে');else msg(errText(e))}},
@@ -1320,30 +1430,22 @@ const acts={
   resetpw(d){const x=S.members.find(y=>y.id===d.v);if(!x)return;askInput('Reset password',`${x.name} · ${x.username||''}`,'নতুন পাসওয়ার্ড (৬+)','text','Reset',async v=>{if(v.length<6)return toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','err');try{const cs=await F.fsM.getDoc(F.fsM.doc(db,'messes',S.cur,'creds',x.id));if(!cs.exists())return toast('সেভ করা তথ্য নেই','err');const {username,password}=cs.data();const a=getSecAuth();try{await F.authM.signOut(a)}catch(e){}const c=await F.authM.signInWithEmailAndPassword(a,mail(username),password);await F.authM.updatePassword(c.user,v);await F.authM.signOut(a);await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'creds',x.id),{password:v,updatedAt:F.fsM.serverTimestamp()},{merge:true});toast('পাসওয়ার্ড রিসেট হয়েছে ✓','ok')}catch(e){toast('রিসেট করা যায়নি','err')}})},
   chpw(){askInput('Current password','','','password','Next',async old=>{if(!old)return;askInput('New password','কমপক্ষে ৬ অক্ষর','','password','Change',async nw=>{if(nw.length<6)return toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','err');try{const u=auth.currentUser;const cred=F.authM.EmailAuthProvider.credential(u.email,old);await F.authM.reauthenticateWithCredential(u,cred);await F.authM.updatePassword(u,nw);try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'creds',S.me.uid),{password:nw,updatedAt:F.fsM.serverTimestamp()},{merge:true})}catch(e){}toast('পাসওয়ার্ড বদলেছে ✓','ok')}catch(e){toast(errText(e),'err')}})})}
 };
-function getSecAuth(){if(secAuth)return secAuth;try{if(!F)return null;const secApp=F.appM.initializeApp(FBCFG,'sec');secAuth=F.authM.initializeAuth(secApp,{persistence:F.authM.inMemoryPersistence})}catch(e){try{secAuth=F.authM.getAuth()}catch(e2){}}return secAuth}
-async function setStatus(uid,patch){const x=S.members.find(y=>y.id===uid),m=my();try{const bt=F.fsM.writeBatch(db);bt.set(F.fsM.doc(db,'messes',S.cur,'members',uid),patch,{merge:true});bt.set(F.fsM.doc(db,'users',uid,'memberships',S.cur),{messName:m.messName,role:patch.role||x.role,status:patch.status||x.status},{merge:true});await bt.commit()}catch(e){toast(errText(e),'err')}}
-async function removeMember(uid){try{const bt=F.fsM.writeBatch(db);bt.delete(F.fsM.doc(db,'messes',S.cur,'members',uid));bt.delete(F.fsM.doc(db,'users',uid,'memberships',S.cur));await bt.commit()}catch(e){toast(errText(e),'err')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT'||b.tagName==='TEXTAREA')return;acts[b.dataset.a]?.(b.dataset,b)});
 document.addEventListener('change',e=>{
   if(e.target.dataset.a==='srch')acts.srch();
   if(e.target.id==='dt'){const v=e.target.value;if(v&&v.slice(0,7)===S.mk){S.date=v;render()}}
-  if(e.target.id==='cc_pick'){const v=e.target.value.toUpperCase();if($('#cc_hex'))$('#cc_hex').value=v}
 });
 let tm;
 document.addEventListener('input',e=>{
   if(e.target.id==='msgSearchInp'){S.msgSearch=e.target.value;scheduleRender();return}
+  if(e.target.id==='paySearchInp'){S.paySearch=e.target.value;scheduleRender();return}
   if(e.target.id!=='mc')return;
   S.pick=null;clearTimeout(tm);
   const q=e.target.value.trim().toLowerCase(),sg=$('#sg');
   if(q.length<2||q.startsWith('mess-')){sg.innerHTML='';return}
   tm=setTimeout(async()=>{
     if(!fbReady||!db)return;
-    try{
-      const fs=F.fsM;
-      const s=await fs.getDocs(fs.query(fs.collection(db,'directory'),fs.where('nameLower','>=',q),fs.where('nameLower','<=',q+'\uf8ff'),fs.limit(5)));
-      if($('#mc')?.value.trim().toLowerCase()!==q)return;
-      sg.innerHTML=s.empty?`<p class="mut">খুঁজে পাওয়া যায়নি</p>`:s.docs.map(d=>{const x=d.data();return `<div class="card tap" data-a="pick" data-id="${d.id}" data-n="${esc(x.name)}" data-g="${esc(x.mgr)}" style="margin-bottom:8px;box-shadow:none;border:1.5px solid var(--b)"><b>${esc(x.name)}</b><div class="mut">Manager: ${esc(x.mgr)}</div></div>`}).join('');
-    }catch(err){}
+    try{const fs=F.fsM;const s=await fs.getDocs(fs.query(fs.collection(db,'directory'),fs.where('nameLower','>=',q),fs.where('nameLower','<=',q+'\uf8ff'),fs.limit(5)));if($('#mc')?.value.trim().toLowerCase()!==q)return;sg.innerHTML=s.empty?`<p class="mut">খুঁজে পাওয়া যায়নি</p>`:s.docs.map(d=>{const x=d.data();return `<div class="card tap" data-a="pick" data-id="${d.id}" data-n="${esc(x.name)}" data-g="${esc(x.mgr)}" style="margin-bottom:8px;box-shadow:none;border:1.5px solid var(--b)"><b>${esc(x.name)}</b><div class="mut">Manager: ${esc(x.mgr)}</div></div>`}).join('')}catch(err){}
   },300);
 });
 history.replaceState({b:0},'');history.pushState({b:1},'');
@@ -1360,19 +1462,19 @@ addEventListener('popstate',()=>{
 });
 let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;S.canInstall=true;if(S.view==='mess')scheduleRender()});
-/* RENDER */
 function render(){
   const v={boot:()=>`<div class="boot"><div class="logo">M</div><div class="boot-title">MessMate</div><div class="boot-dots"><span></span><span></span><span></span></div></div>`,auth:vAuth,home:vHome,create:vCreate,join:vJoin,mess:vMess}[S.view]||vAuth;
   const keep={};A.querySelectorAll('input[id],select[id],textarea[id]').forEach(i=>keep[i.id]=i.value);
   const fi=document.activeElement?.id;
   A.innerHTML=v();
   for(const k in keep){const e=$('#'+k);if(e&&e.type!=='checkbox'&&keep[k]&&(e.tagName==='SELECT'||e.tagName==='TEXTAREA'||!e.value))e.value=keep[k]}
-  if(fi){const e=$('#'+fi);e&&e.focus&&e.focus()}
+  if(fi){const e=$('#'+fi);if(e&&e.focus){e.focus();if(e.setSelectionRange&&e.type!=='date'&&e.type!=='color'){try{e.setSelectionRange(e.value.length,e.value.length)}catch(err){}}}}
   if(S.view==='mess'){
     setTimeout(maybeShowPopups,60);
     if(S.tab==='board'&&S.activeChat){setTimeout(()=>{const el=$('#chatMsgs');if(el)el.scrollTop=el.scrollHeight},40)}
   }
 }
+render();
 </script>
 </body>
 </html>
