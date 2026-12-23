@@ -226,6 +226,9 @@ svg.i.sm{width:16px;height:16px}svg.i.xs{width:14px;height:14px}
 .hd{background:var(--header)}.tabs{background:var(--nav)}.tabs button:not(.on):not(.cn){color:var(--navText)}input,select,textarea{background-color:var(--input)}
 .noanim,.noanim *{animation:none!important}
 .rw,.rw *{background:#fff!important;color:#000!important}
+.fab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;padding:0;z-index:40;animation:float 2.5s ease-in-out infinite!important}
+@keyframes float{50%{transform:translateY(-6px)}}
+.dg{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}}
 </style>
 </head>
 <body>
@@ -337,7 +340,7 @@ const P={
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 let fbApp=null,auth=null,db=null,secAuth=null,unsubs=[],unMs=null,lastSt=null,fbReady=false,authResolved=false;
 let rafId=0;
-function scheduleRender(){clearTimeout(rafId);rafId=setTimeout(()=>{if(!$('#cf')?.innerHTML)render()},150)}
+function scheduleRender(){clearTimeout(rafId);rafId=setTimeout(()=>{if(S.view==='mess'&&S.mess&&S.sub!==pFrom())subMess();if(!$('#cf')?.innerHTML)render()},150)}
 function toast(t,type){const e=document.createElement('div');e.className='ts'+(type==='ok'?' ok':type==='err'?' err':'');e.innerHTML=(type==='ok'?'<span class="tick">✓</span>':type==='err'?'<span class="tick">×</span>':'')+`<span>${esc(t)}</span>`;document.body.appendChild(e);setTimeout(()=>{e.style.opacity='0';e.style.transition='opacity .25s';setTimeout(()=>e.remove(),250)},2400)}
 function ask(t,b,ok,cb,bad){S.dlg={cb};$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>${t}</h3><p>${b}</p><div class="g"><button class="o" data-a="dno">না</button><button class="${bad?'d':''}" style="${bad?'background:var(--r);color:#fff;border:0':''}" data-a="dok">${ok}</button></div></div></div>`}
 function askInput(t,sub,ph,type,ok,cb){S.idlg={cb};$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>${t}</h3>${sub?`<p>${sub}</p>`:''}<input id="idlg_in" type="${type||'text'}" placeholder="${esc(ph||'')}" autocomplete="off"><div class="g"><button class="o" data-a="dno">বাতিল</button><button data-a="idok">${ok||'OK'}</button></div></div></div>`;setTimeout(()=>$('#idlg_in')?.focus(),50)}
@@ -458,6 +461,7 @@ function enter(id,wait){
   subMess();render();scrollTo(0,0);
 }
 function subMess(){
+  S.sub=pFrom();
   unsubs.forEach(f=>f());unsubs=[];
   if(!fbReady||!db)return;
   const fs=F.fsM;
@@ -467,7 +471,7 @@ function subMess(){
   const cid=S.cur;
   if(m.role==='manager')fs.getDocs(fs.collection(db,'messes',cid,'creds')).then(q=>q.docs.forEach(d=>fs.deleteDoc(fs.doc(db,'messes',cid,'creds',d.id)))).catch(()=>{});
   const on=(r,k)=>unsubs.push(fs.onSnapshot(r,s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));saveCache();if(S.view==='mess'&&S.cur===cid)scheduleRender()},err=>console.warn('snap '+k,err)));
-  const mo=n=>fs.query(fs.collection(db,'messes',cid,n),fs.where('date','>=',S.mk+'-01'),fs.where('date','<=',S.mk+'-31'));
+  const mo=n=>fs.query(fs.collection(db,'messes',cid,n),fs.where('date','>=',pFrom()),fs.where('date','<=','9999-12-31'));
   unsubs.push(fs.onSnapshot(fs.doc(db,'messes',cid),s=>{S.mess=s.data();saveCache();if(S.view==='mess'&&S.cur===cid)scheduleRender()},err=>console.warn('mess',err)));
   on(fs.collection(db,'messes',cid,'members'),'members');
   on(mo('meals'),'meals');on(mo('bazar'),'bz');on(mo('deposits'),'dp');
@@ -481,7 +485,7 @@ function subMess(){
   );
   setTimeout(()=>{
     if(S.cur!==cid||S.view!=='mess')return;
-    const mo2=n=>fs.query(fs.collection(db,'messes',cid,n),fs.where('date','>=',S.mk+'-01'),fs.where('date','<=',S.mk+'-31'));
+    const mo2=n=>fs.query(fs.collection(db,'messes',cid,n),fs.where('date','>=',pFrom()),fs.where('date','<=','9999-12-31'));
     on(mo2('guests'),'gs');on(fs.collection(db,'messes',cid,'payAccounts'),'payAccs');on(fs.collection(db,'messes',cid,'staff'),'staff');
     on(fs.collection(db,'users',S.me.uid,'groups'),'customGroups');on(fs.collection(db,'messes',cid,'votes'),'vt');
     on(fs.collection(db,'messes',cid,'tasks'),'tk');on(mo2('fines'),'fn');on(fs.collection(db,'messes',cid,'views'),'views');
@@ -521,32 +525,39 @@ function mealDeadline(date,k){const c={...CUT,...(S.mess?.cut||{})},[y,m,d]=date
 function canEdit(u,date,k){if(globalOffInfo(date))return false;if(isMgr()&&u!==S.me.uid)return date>=td();if(u!==S.me.uid)return false;return new Date()<mealDeadline(date,k)}
 function deadlineLabel(date,k){const c={...CUT,...(S.mess?.cut||{})},t=c[k],hh=+t.split(':')[0],h12=hh%12||12,ampm=hh>=12?'PM':'AM';return prevOf(k)?`${h12} ${ampm} prev night`:`${h12} ${ampm} today`}
 function globalOffInfo(date){const r=S.mess?.mealOffRule;if(!r||!r.enabled)return null;if(date>=r.from&&date<=r.to)return r;return null}
-function cur(u,dt){if(globalOffInfo(dt))return {b:0,l:0,d:0,g:0};const f=S.meals.find(x=>x.id===dt+'_'+u);if(f)return f;return {b:S.mess?.bf?1:0,l:1,d:1,g:0}}
+function cur(u,dt){if(globalOffInfo(dt))return {b:0,l:0,d:0,g:0};const f=S.meals.find(x=>x.id===dt+'_'+u);if(f)return {...f,b:hasBf(u,dt)?f.b:0};return {b:hasBf(u,dt)?1:0,l:1,d:1,g:0}}
 /* CALC */
+const pFrom=()=>S.mess?.period?.from||S.mk+'-01';
+const addDay=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return ymd(x)};
+const span=end=>{const a=[];for(let d=pFrom();d<=end&&a.length<93;d=addDay(d,1))a.push(d);return a};
+function dueCard(u){const m=S.mess||{},sum=a=>a.filter(x=>x.uid===u).reduce((n,x)=>n+x.amt,0),rem=r2(-(m.carry?.[u]||0)-sum(S.dp)-sum(S.bz)),L=m.last,rows=L?L.rows.filter(x=>isMgr()||x.uid===u):[];
+return (rem>0?`<div class="card tap" data-a="tab" data-v="money" style="border:2px solid #DC2626;color:#DC2626"><b>আগের মাসের বকেয়া ${fmt(rem)}</b><div>${m.dueMap?.[u]||m.dueBy?dm(m.dueMap?.[u]||m.dueBy)+' এর মধ্যে ':''}বকেয়া শোধ করুন</div></div>`:'')+(L?`<details class="card"><summary>আগের মাস: ${dm(L.from)} – ${dm(L.to)}</summary>${rows.map(x=>`<p><b>${esc(x.name)}</b><br>মিল ${x.meals}, খরচ ${fmt(x.cost)}, জমা ${fmt(x.paid)}, ${x.bal<0?'বকেয়া':'অগ্রিম'} ${fmt(Math.abs(x.bal))}</p>`).join('')}</details>`:'')}
+const hasBf=(u,d)=>!!S.mess?.bf||(S.members.find(x=>x.id===u)?.bfp||[]).some(p=>p.f<=d&&(!p.t||d<=p.t));
+const anyBf=()=>!!S.mess?.bf||S.members.some(x=>x.bfp?.length);
 function calc(){
-  const ap=S.members.filter(x=>x.status==='approved'),mm={},W=S.mess?.bf?(S.mess.bfw??.5):0,t=td();
+  const ap=S.members.filter(x=>x.status==='approved'),mm={},W=S.mess?.bfw??.5,t=S.end||td(),upto=a=>a.filter(x=>!x.date||x.date<=t),DP=upto(S.dp),BZ=upto(S.bz),FN=upto(S.fn);
   const mealsBy={},guestBy={},depBy={},bazBy={},per={};
   S.meals.forEach(x=>mm[x.id]=x);
   const ms=S.mess?.start||'';
   ap.forEach(x=>{
     let s=0;const st0=startOf(x),st=ms>st0?ms:st0;
-    for(let i=1;i<=31;i++){const d=S.mk+'-'+String(i).padStart(2,'0');if(d>t)break;if(d<st)continue;if(globalOffInfo(d))continue;const o=mm[d+'_'+x.id]||{b:S.mess?.bf?1:0,l:1,d:1};s+=(o.l?1:0)+(o.d?1:0)+(o.b?W:0)}
+    for(const d of span(t)){if(d<st||globalOffInfo(d))continue;const o=mm[d+'_'+x.id]||{b:hasBf(x.id,d)?1:0,l:1,d:1};s+=(o.l?1:0)+(o.d?1:0)+(o.b&&hasBf(x.id,d)?W:0)}
     mealsBy[x.id]=r2(s);
   });
   S.gs.forEach(x=>{if(x.status==='approved'&&x.date<=t)guestBy[x.uid]=(guestBy[x.uid]||0)+(+x.count||0)*(x.shift==='B'?W:1)});
-  S.dp.forEach(x=>{depBy[x.uid]=(depBy[x.uid]||0)+x.amt});
-  S.bz.forEach(x=>{if(x.uid)bazBy[x.uid]=(bazBy[x.uid]||0)+x.amt});
-  const finBy={};S.fn.forEach(x=>{finBy[x.uid]=(finBy[x.uid]||0)+x.amt});
-  const bz=S.bz.reduce((s,x)=>s+x.amt,0),fixed=(S.mess?.bills||[]).reduce((s,b)=>s+(+b.a||0),0),share=ap.length?fixed/ap.length:0;
+  DP.forEach(x=>{depBy[x.uid]=(depBy[x.uid]||0)+x.amt});
+  BZ.forEach(x=>{if(x.uid)bazBy[x.uid]=(bazBy[x.uid]||0)+x.amt});
+  const finBy={};FN.forEach(x=>{finBy[x.uid]=(finBy[x.uid]||0)+x.amt});
+  const bz=BZ.reduce((s,x)=>s+x.amt,0),fixed=(S.mess?.bills||[]).reduce((s,b)=>s+(+b.a||0),0),share=ap.length?fixed/ap.length:0;
   const tm=ap.reduce((s,x)=>s+(mealsBy[x.id]||0)+(guestBy[x.id]||0),0),rate=tm?bz/tm:0;
   ap.forEach(x=>{
-    const u=x.id,me=(mealsBy[u]||0)+(guestBy[u]||0),op=+x.open||0,mc=me*rate,fine=finBy[u]||0,
+    const u=x.id,me=(mealsBy[u]||0)+(guestBy[u]||0),op=+(S.mess?.carry?.[u]??x.open)||0,mc=me*rate,fine=finBy[u]||0,
       cost=mc+share+fine+Math.max(-op,0),paid=(depBy[u]||0)+(bazBy[u]||0)+Math.max(op,0);
     per[u]={meals:mealsBy[u]||0,guest:guestBy[u]||0,me,mc,share,op,dep:depBy[u]||0,baz:bazBy[u]||0,fine,cost,paid,bal:paid-cost};
   });
   return {ap,mealsBy,guestBy,depBy,bz,tm,rate,fixed,share,per,me:u=>(mealsBy[u]||0)+(guestBy[u]||0),bal:u=>per[u]?per[u].bal:0};
 }
-const startOf=x=>{const j=x.joinedAt&&x.joinedAt.toDate?ymd(x.joinedAt.toDate()):'',m=S.mk+'-01';return j>m?j:m};
+const startOf=x=>{const j=x.joinedAt&&x.joinedAt.toDate?ymd(x.joinedAt.toDate()):'',m=pFrom();return j>m?j:m};
 /* VIEWS */
 const hd=(t,sub='',av='',tall=0,right='')=>`<div class="hd${tall?' tall':''}">${av?`<div class="lg">${av}</div>`:''}<div style="flex:1;min-width:0"><h1>${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>${right}</div>`;
 const sec=(icon,l)=>`<h3 class="sec">${ic(icon,'xs')}${l}</h3>`;
@@ -608,7 +619,8 @@ function buildNotifs(){
 }
 function computePopups(){
   if(!S.me)return[];const u=S.me.uid,t0=td(),out=[];
-  const nw=S.po.filter(x=>x.gid==='moff'&&x.byUid!==u&&Date.now()-tms(x)<3*86400000&&!isDismissed('p_'+x.id));if(nw.length)out.push({key:'mo_'+nw.map(x=>x.id).join(),kind:'moff',list:nw});
+  const nw=S.po.filter(x=>x.gid==='moff'&&x.byUid!==u&&Date.now()-tms(x)<3*86400000&&!isDismissed('p_'+x.id));const L=S.mess?.last;if(L&&L.rows.some(x=>x.uid===u)&&!isDismissed('rep_'+L.to))out.push({key:'rep_'+L.to,kind:'close',L});
+  if(nw.length)out.push({key:'mo_'+nw.map(x=>x.id).join(),kind:'moff',list:nw});
   const mr=S.mess?.mealOffRule,gi=mr?.enabled&&mr.to>=t0?mr:null;if(gi)out.push({key:'morule_'+gi.from+'_'+gi.to,kind:'mealrule',x:gi});
   S.po.forEach(x=>{if(x.until<t0)return;if(x.to!=='all'&&x.to!==u)return;
     if(x.type==='alert'){out.push({key:'alert_'+x.id,kind:'alert',x});return}
@@ -622,13 +634,14 @@ function computePopups(){
   });return out;
 }
 let popBusy=false;
-function maybeShowPopups(){if(popBusy||S.view!=='mess'||!S.me||S.tab==='notif'||S.rp||S.activeChat)return;const pp=$('#pp');if(pp.innerHTML)return;const list=computePopups().filter(p=>!S.popDone.has(p.key));if(!list.length)return;popBusy=true;renderPopup(list[0])}
+function maybeShowPopups(){if(popBusy||S.view!=='mess'||!S.me||S.tab==='notif'||S.rp||S.activeChat)return;const pp=$('#pp');if(pp.innerHTML)return;const list=computePopups().filter(p=>!S.popDone.has(p.key)&&!isDismissed('k_'+p.key));if(!list.length)return;popBusy=true;renderPopup(list[0])}
 function renderPopup(p){S.curPop=p;const pp=$('#pp');
-  if(p.kind==='moff'){S.moSeen=p.list.map(x=>x.id);pp.innerHTML=`<div class="ov"><div class="dg"><h3>নতুন আপডেট</h3>${p.list.map(x=>`<p>${esc(x.text)}</p>`).join('')}<button data-a="moSeen">বন্ধ করুন</button></div></div>`}
+  if(p.kind==='close'){pp.innerHTML=`<div class="ov"><div class="dg"><h3>মাস ক্লোজ হয়েছে</h3><p>${dm(p.L.from)} – ${dm(p.L.to)}</p><button data-a="lastRep">রিপোর্ট ডাউনলোড</button></div></div>`}
+  else if(p.kind==='moff'){S.moSeen=p.list.map(x=>x.id);pp.innerHTML=`<div class="ov"><div class="dg"><h3>নতুন আপডেট</h3>${p.list.map(x=>`<p>${esc(x.text)}</p>`).join('')}<button data-a="moSeen">বন্ধ করুন</button></div></div>`}
   else if(p.kind==='alert'){const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg popal"><div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--r)">${ic('warn')}</div><h3 style="text-align:center">Emergency Alert</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><button class="a" data-a="popok" data-k="${p.key}">বুঝেছি</button></div></div>`}
-  else if(p.kind==='payupdate'){pp.innerHTML=`<div class="ov"><div class="dg"><div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--pd)">${ic('card')}</div><h3 style="text-align:center">Payment info updated</h3><p style="text-align:center">ম্যানেজার পেমেন্ট অ্যাকাউন্টের তথ্য আপডেট করেছেন। দেখে নিন।</p><button data-a="popok" data-k="${p.key}">ঠিক আছে</button></div></div>`}
-  else if(p.kind==='mealrule'){const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg" style="text-align:center"><div style="font-size:38px">🍽️</div><h3 style="text-align:center">Mess Meal Off</h3><p style="text-align:center;color:var(--t);font-weight:600">${esc(x.reason||'মেসের সব মিল বন্ধ')}</p><p style="text-align:center">${dm(x.from)} → ${dm(x.to)} পর্যন্ত সব মিল বন্ধ থাকবে।</p><button data-a="popok" data-k="${p.key}">ঠিক আছে</button></div></div>`}
-  else{const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg"><h3>Announcement</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><button data-a="popok" data-k="${p.key}">ঠিক আছে</button></div></div>`}
+  else if(p.kind==='payupdate'){pp.innerHTML=`<div class="ov"><div class="dg"><div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--pd)">${ic('card')}</div><h3 style="text-align:center">Payment info updated</h3><p style="text-align:center">ম্যানেজার পেমেন্ট অ্যাকাউন্টের তথ্য আপডেট করেছেন। দেখে নিন।</p><button data-a="popok" data-k="${p.key}">Close</button></div></div>`}
+  else if(p.kind==='mealrule'){const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg" style="text-align:center"><div style="font-size:38px">🍽️</div><h3 style="text-align:center">Mess Meal Off</h3><p style="text-align:center;color:var(--t);font-weight:600">${esc(x.reason||'মেসের সব মিল বন্ধ')}</p><p style="text-align:center">${dm(x.from)} → ${dm(x.to)} পর্যন্ত সব মিল বন্ধ থাকবে।</p><button data-a="popok" data-k="${p.key}">Close</button></div></div>`}
+  else{const x=p.x;pp.innerHTML=`<div class="ov"><div class="dg"><h3>Announcement</h3><p style="white-space:pre-wrap">${esc(x.text)}</p><button data-a="popok" data-k="${p.key}">Close</button></div></div>`}
   if(navigator.vibrate)navigator.vibrate([80,40,80]);
 }
 function reqText(r){
@@ -651,7 +664,7 @@ async function newReq(o){
 }
 /* MEAL ROW */
 function mealRow(x,date){
-  const o=cur(x.id,date),bf=!!S.mess?.bf,today=td();
+  const o=cur(x.id,date),bf=anyBf(),today=td();
   const cell=(k,l)=>{
     const on=!!o[k],ed=canEdit(x.id,date,k),isPast=date<today;
     if(ed)return `<div class="mcol"><button class="ch ${on?'on':'off-edit'}" data-a="mt" data-u="${x.id}" data-t="${date}" data-k="${k}">${l}</button><small>${deadlineLabel(date,k)}</small></div>`;
@@ -880,7 +893,7 @@ function themeCard(){
 }
 function payAccsCard(){
   return `<div class="card"><div class="row"><div><b style="font-size:13.5px">Payment accounts</b><div class="mut">সদস্যরা দেখতে ও কপি করতে পারবে।</div></div><button class="s" data-a="payAccDlg" style="flex:none">${ic('plus','xs')} Add</button></div></div>
-  ${S.payAccs.length?S.payAccs.map(p=>`<div class="payacc"><div class="row"><div style="min-width:0"><span class="type-badge">${esc(p.type)}</span><div class="num" style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||'')}">${esc(p.number||'—')}</div><div class="name">${esc(p.accountName||'')}${p.branch?' · '+esc(p.branch):''}</div></div><div class="row" style="gap:6px;flex:none"><button class="s" data-a="payAccEdit" data-v="${p.id}">${ic('set','xs')}</button><button class="d s" data-a="payAccDel" data-v="${p.id}">${ic('trash','xs')}</button></div></div></div>`).join(''):`<div class="card mut" style="text-align:center">এখনো কোনো অ্যাকাউন্ট যোগ করা হয়নি।</div>`}`;
+  ${S.payAccs.length?S.payAccs.map(p=>`<div class="payacc"><div class="row"><div style="min-width:0"><span class="type-badge">${esc(p.type)}</span><div class="num" style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||'')}">${esc(p.number||'—')}</div><div class="name">${esc(p.accountName||'')}${p.branch?' · '+esc(p.branch):''}${p.note?'<br>'+esc(p.note):''}</div></div><div class="row" style="gap:6px;flex:none"><button class="s" data-a="payAccEdit" data-v="${p.id}">${ic('set','xs')}</button><button class="d s" data-a="payAccDel" data-v="${p.id}">${ic('trash','xs')}</button></div></div></div>`).join(''):`<div class="card mut" style="text-align:center">এখনো কোনো অ্যাকাউন্ট যোগ করা হয়নি।</div>`}`;
 }
 function staffCard(mg){
   return `${sec('staff','Staff')}
@@ -891,19 +904,19 @@ function staffCard(mg){
 function repHtml(uid){
   const c=calc(),x=S.members.find(y=>y.id===uid)||{name:S.me.name,id:uid};
   const p=c.per[uid]||{meals:0,guest:0,me:0,mc:0,share:0,op:0,dep:0,baz:0,fine:0,cost:0,paid:0,bal:0};
-  const bf=!!S.mess?.bf,t=td(),mm={},ms=S.mess?.start||'',st0=startOf(x),st=ms>st0?ms:st0;
+  const bf=anyBf(),t=td(),mm={},ms=S.mess?.start||'',st0=startOf(x),st=ms>st0?ms:st0;
   S.meals.forEach(y=>mm[y.id]=y);
   const rows=[];
-  for(let i=1;i<=31;i++){const d=S.mk+'-'+String(i).padStart(2,'0');if(d>t)break;if(d<st)continue;const o=mm[d+'_'+uid]||{b:S.mess?.bf?1:0,l:1,d:1},v=k=>o[k]?'Yes':'No';rows.push(`<tr><td>${d.slice(8)}/${d.slice(5,7)}</td>${bf?`<td>${v('b')}</td>`:''}<td>${v('l')}</td><td>${v('d')}</td></tr>`)}
+  for(const d of span(t)){if(d<st)continue;const o=mm[d+'_'+uid]||{b:hasBf(uid,d)?1:0,l:1,d:1},v=k=>globalOffInfo(d)||!o[k]?'off':1;rows.push(`<tr><td>${d.slice(8)}/${d.slice(5,7)}</td>${bf?`<td>${v('b')}</td>`:''}<td>${v('l')}</td><td>${v('d')}</td></tr>`)}
   const dep=S.dp.filter(y=>y.uid===uid).sort((a,b)=>a.date.localeCompare(b.date));
   const box=(l,v)=>`<div class="rb"><span>${l}</span><b>${v}</b></div>`;
   const ln=(l,v)=>`<tr><td>${l}</td><td style="text-align:right">${v}</td></tr>`;
   const bal=r2(p.bal);
-  return `<div class="rw"><div class="rh"><div class="r1">Monthly Statement</div><h2>${esc(S.mess?.name||'')}</h2><div>${esc(x.name)} · ${new Date(S.mk+'-01').toLocaleString('en',{month:'long',year:'numeric'})}</div></div>
+  return `<div class="rw"><div class="rh"><div class="r1">Monthly Statement</div><h2>${esc(S.mess?.name||'')}</h2><div>${esc(x.name)} · ${dm(pFrom())} – ${dm(td())}</div></div>
   <div class="rg">${box('Total Meals',r2(p.me))}${box('Meal Rate',fmt(r2(c.rate)))}${box('Meal Cost',fmt(r2(p.mc)))}${box('Bill Share',fmt(r2(p.share)))}</div>
   <table class="rt"><tr><th colspan="2">Account</th></tr>${ln('Opening',fmt(p.op))}${ln('Deposit',fmt(p.dep))}${ln('Bazar',fmt(p.baz))}${ln('Total paid',fmt(r2(p.paid)))}${p.fine?ln('Fines',fmt(p.fine)):''}${ln('Total cost',fmt(r2(p.cost)))}</table>
   <div class="rbal" style="margin-top:10px">${bal<0?'Due':'Remaining'}: <b style="color:${bal<0?'#DC2626':'#0F9D6B'}">${fmt(Math.abs(bal))}</b></div>
-  <h4>Daily meals</h4><table class="rt"><tr><th>Date</th>${bf?'<th>Breakfast</th>':''}<th>Lunch</th><th>Dinner</th></tr>${rows.join('')}</table>
+  <h4>Daily meals (মোট দিন: ${rows.length})</h4><table class="rt"><tr><th>Date</th>${bf?'<th>Breakfast</th>':''}<th>Lunch</th><th>Dinner</th></tr>${rows.join('')}</table>
   <h4>Deposits</h4>${dep.length?`<table class="rt">${dep.map(y=>`<tr><td>${dm(y.date)}</td><td>${esc(y.method||'')}${y.txId?' · '+y.txId:''}</td><td style="text-align:right">${fmt(y.amt)}</td></tr>`).join('')}</table>`:'<div class="mut">—</div>'}
   <div class="rf">Generated ${t} · MessMate</div></div>`;
 }
@@ -944,8 +957,9 @@ function mealRowLocked(date,k,u,mg,labelOn){
     ${!mg?`<div style="text-align:right;margin-top:6px">${reqd?'<span class="bd w">Requested</span>':`<button class="s" data-a="moffApply" data-t="${date}" data-k="${k}" style="font-size:12px">Apply to manager for meal off</button>`}</div>`:''}`;
 }
 function mealOffUI(u){
-  const bf=!!S.mess?.bf,today=td(),tom=tmr(),mg=isMgr();
-  let h=`<div class="card"><b style="font-size:14px">Today's Meal Off</b>`;
+  const bf=hasBf(u,tmr())||hasBf(u,td()),today=td(),tom=tmr(),mg=isMgr();
+  const on=S.members.find(x=>x.id===u)?.bfp?.some(p=>!p.t);
+  let h=`${S.mess?.bf?'':`<button class="${on?'s':''}" data-a="bfToggle" style="width:100%;margin-bottom:10px">${on?'Breakfast বন্ধ করুন':'+ Add Breakfast'}</button>`}<div class="card"><b style="font-size:14px">Today's Meal Off</b>`;
   const gToday=globalOffInfo(today),gTom=globalOffInfo(tom);
   if(gToday){
     h+=`<div class="nt" style="margin-top:8px">পুরো মেসের মিল বন্ধ: ${esc(gToday.reason||'')} (${dm(gToday.from)}–${dm(gToday.to)})</div>`;
@@ -957,18 +971,7 @@ function mealOffUI(u){
       else h+=mealRowLocked(today,k,u,mg,on);
     });
   }
-  h+=`</div><div class="card"><b style="font-size:14px">Up to 1 day Meal Off</b>`;
-  if(gTom){
-    h+=`<div class="nt" style="margin-top:8px">পুরো মেসের মিল বন্ধ: ${esc(gTom.reason||'')}</div>`;
-  } else {
-    (bf?['b','l','d']:['l','d']).forEach(k=>{
-      const o=cur(u,tom),on=!!o[k],ed=canEdit(u,tom,k);
-      if(ed)h+=`<div class="row" style="margin-top:10px"><div><b>${SN[k]}</b><div class="mut">${deadlineLabel(tom,k)}</div></div>
-        <button class="ch ${on?'green':'off-edit'}" style="width:auto;padding:8px 16px;min-width:96px" data-a="mt" data-u="${u}" data-t="${tom}" data-k="${k}">${on?'ON · Tap':'OFF · Tap'}</button></div>`;
-      else h+=mealRowLocked(tom,k,u,mg,on);
-    });
-  }
-  h+=`</div><div class="card"><b>কয়েক দিনের মিল</b><span>From</span><input type="date" id="rg_f" value="${today}" min="${today}"><span>To</span><input type="date" id="rg_t" value="${tom}" min="${today}">${(bf?['b','l','d']:['l','d']).map(k=>`<span>${SN[k]}</span><select id="rg_${k}"><option value="">যেমন আছে</option><option value="0">বন্ধ</option><option value="1">চালু</option></select>`).join('')}<button data-a="rangeSave">Save</button> style="width:100%;padding:8px;font-size:12px">← Back</button>`;
+  h+=`</div><div class="card"><b>কয়েক দিনের মিল</b><label style="display:block">From</label><input type="date" id="rg_f" value="${today}" min="${today}"><label>To</label><input type="date" id="rg_t" value="${tom}" min="${today}">${(bf?['b','l','d']:['l','d']).map(k=>`<label>${SN[k]}</label><select id="rg_${k}"><option value="">যেমন আছে</option><option value="0">বন্ধ</option><option value="1">চালু</option></select>`).join('')}<button data-a="rangeSave">Save</button></div><button class="s" data-a="mealBack" style="width:100%;padding:8px;font-size:12px">← Back</button>`;
   return h;
 }
 function mealDetailsUI(mg,c,u,appr){
@@ -1019,17 +1022,17 @@ function vMess(){
     const emerg=S.po.filter(x=>x.type==='emerg'&&x.to==='all').sort(byAt)[0];
     const gi=globalOffInfo(t0);
     const last7=[];
-    for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=ymd(d);const o=(S.meals.find(x=>x.id===ds+'_'+u))||(globalOffInfo(ds)?{b:0,l:0,d:0}:{b:S.mess?.bf?1:0,l:1,d:1});last7.push({v:(o.l||0)+(o.d||0)+(S.mess?.bf&&o.b?(S.mess.bfw??.5):0),l:ds.slice(8)})}
+    for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=ymd(d);const o=(S.meals.find(x=>x.id===ds+'_'+u))||(globalOffInfo(ds)?{b:0,l:0,d:0}:{b:hasBf(u,ds)?1:0,l:1,d:1});last7.push({v:(o.l||0)+(o.d||0)+(S.mess?.bf&&o.b?(S.mess.bfw??.5):0),l:ds.slice(8)})}
     body=`${frozen?`<div class="frozen-banner">${ic('freeze','sm')} <span>অ্যাকাউন্ট ফ্রোজ করা হয়েছে। শুধু পেমেন্ট করতে পারবেন।</span></div>`:''}
     ${gi?`<div class="ruleban">${ic('meal','xs')} <span>Meal Off: ${esc(gi.reason||'')} (${dm(gi.from)}–${dm(gi.to)})</span></div>`:''}
     ${emerg?`<div class="emerg">${ic('warn','xs')} <span>${esc(emerg.text)}</span></div>`:''}
     ${alerts.length?`<div style="display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory">${alerts.map(x=>`<div style="flex:none;width:82%;max-width:320px;scroll-snap-align:start;background:linear-gradient(135deg,#991B1B,#DC2626);color:#fff;border-radius:16px;padding:12px"><div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;opacity:.85;margin-bottom:6px">${ic('warn','xs')} Emergency</div><div style="font-size:13.5px;white-space:pre-wrap">${esc(x.text)}</div></div>`).join('')}</div>`:''}
     <div class="card bal"><div class="row" style="align-items:flex-start"><div><div class="bal-label">${mb<0?'Due Balance':'Current Balance'}</div><div class="bal-amount ${mb<0?'neg':'pos'}">${fmt(r2(Math.abs(mb)))}</div><div class="bal-sub">${mb<0?'Due · বকেয়া':'Remaining · বাকি'}</div></div><div style="text-align:right;flex:none;opacity:.9"><div class="bal-label" style="font-size:10px">${new Date().toLocaleString('en',{month:'short',year:'numeric'})}</div></div></div>
     <div class="bal-stats"><div><b>${fmt(r2(c.rate))}</b><span>Rate</span></div><div><b>${r2(c.me(u))}</b><span>Meals</span></div><div><b>${fmt(c.bz)}</b><span>Bazar</span></div></div></div>
-    <div class="qa">${q('meals','','meal','rgba(37,99,235,.14)','var(--p)','Meals')}${q('money','bazar','cart','rgba(168,29,128,.14)','#A81D80','Bazar')}${q('money','dp','bal','rgba(190,18,60,.14)','#BE123C','Deposit')}${q('board','msg','chat','rgba(219,39,119,.14)','#DB2777','Messages')}</div>
+    <div class="qa">${q('meals','','meal','rgba(37,99,235,.14)','var(--p)','Meals')}${q('money','bazar','cart','rgba(168,29,128,.14)','#A81D80','Bazar')}${q('money','pay','card','rgba(190,18,60,.14)','#BE123C','Payment')}${q('board','msg','chat','rgba(219,39,119,.14)','#DB2777','Messages')}</div>
     <div class="card"><div class="chart-title"><span>Last 7 days meals</span><span class="bd">${last7.reduce((s,d)=>s+d.v,0).toFixed(1)}</span></div>${barChart(last7,{h:90,pad:10})}</div>
     ${mine.map(r=>`<div class="card"><b>Manager request</b><div class="mut">${reqText(r)}</div><div class="sw"><button class="s" data-a="rdec" data-v="${r.id}" data-o="1">Approve</button><button class="d s" data-a="rdec" data-v="${r.id}">Reject</button></div></div>`).join('')}
-    ${mg&&pend.length?`<div class="card tap nt" data-a="tab" data-v="more"><b>${pend.length} member join request</b></div>`:''}
+    <div class="card"><input id="hs" placeholder="খুঁজুন: report, meal, payment..." autocomplete="off" style="margin:0">${[['meals','off','Meal Off','মিল অফ breakfast'],['money','pay','Payment','টাকা জমা deposit'],['money','bazar','Bazar','বাজার'],['board','','Messages','মেসেজ'],['more','reports','Reports','রিপোর্ট report'],['more','contacts','Contact Info','ফোন খালা member'],['more','theme','Customize App','রং color'],['more','share','Share','কোড link'],['more','apply','Apply','আবেদন'],...(mg?[['more','approve','Approve','অনুমোদন'],['more','month','মাস শুরু / ক্লোজ','month excel'],['more','mealrule','Meal Rule','সময়'],['more','payment','Payment accounts','bkash bank']]:[])].map(([t,v,l,k])=>`<button class="s hsr" data-a="jump" data-t="${t}" data-v="${v}" data-k="${(l+' '+k).toLowerCase()}" style="display:none;width:100%;margin-top:6px">${l}</button>`).join('')}</div>${dueCard(u)}${mg&&pend.length?`<div class="card tap nt" data-a="goAppr"><b>${pend.length} member join request</b></div>`:''}
     ${mg&&pp.length?`<div class="card tap nt" data-a="tab" data-v="money"><b>${pp.length} member requests</b></div>`:''}
     <button class="s" data-a="rep" data-u="${u}" style="width:100%;margin-top:8px">${ic('dl','xs')} My report (PDF)</button>`;
   }
@@ -1061,8 +1064,8 @@ function vMess(){
       const tokens=Array.from(new Set(payList.flatMap(x=>[x.method,x.paidToName,mg?x.name:'',x.date,x.txId]).filter(Boolean)));
       const sugg=q?tokens.filter(t=>String(t).toLowerCase().includes(q)&&String(t).toLowerCase()!==q).slice(0,6):[];
       const rc=r=>`<div class="card"><div class="row" style="align-items:flex-start"><div style="min-width:0"><div class="tx-id">${esc(r.txId||'—')}</div><div style="font-size:19px;font-weight:800;margin-top:6px">${fmt(r.amt)}</div><div class="mut" style="margin-top:4px">${esc(r.method||'—')} · ${dm(r.date)}</div></div><div style="text-align:right"><div class="mut">Paid to</div><b>${esc(r.paidToName||'—')}</b>${mg?`<div class="mut" style="margin-top:4px">By ${esc(r.name||'—')}</div>`:''}</div></div>${r.purpose?`<div class="mut" style="margin-top:6px">${esc(r.purpose)}</div>`:''}</div>`;
-      body=`<div class="seg"><button data-a="mon" data-v="bazar">Bazar</button><button data-a="mon" data-v="dp">Deposit</button><button class="on" data-a="mon" data-v="pay">Payment</button><button data-a="mon" data-v="hist">History</button></div>
-      ${S.payAccs.length?`${sec('card','Pay to')}${S.payAccs.map(p=>`<div class="payacc"><div class="row"><div style="min-width:0"><span class="type-badge">${esc(p.type)}</span><div class="num" style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||'')}">${esc(p.number||'—')}</div><div class="name">${esc(p.accountName||'')}${p.branch?' · '+esc(p.branch):''}</div></div><button class="s" data-a="copyText" data-v="${esc(p.number||'')}" style="flex:none">${ic('copy','xs')}</button></div></div>`).join('')}`:''}
+      body=`<div class="seg"><button data-a="mon" data-v="bazar">Bazar</button><button class="on" data-a="mon" data-v="pay">Payment</button></div>
+      ${isMgr()?'<button class="s" data-a="mon" data-v="dp" style="width:100%;margin-bottom:10px">সদস্যের নগদ টাকা জমা লিখুন</button>':''}${S.payAccs.length?`${sec('card','Pay to')}${S.payAccs.map(p=>`<div class="payacc"><div class="row"><div style="min-width:0"><span class="type-badge">${esc(p.type)}</span><div class="num" style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||'')}">${esc(p.number||'—')}</div><div class="name">${esc(p.accountName||'')}${p.branch?' · '+esc(p.branch):''}${p.note?'<br>'+esc(p.note):''}</div></div><button class="s" data-a="copyText" data-v="${esc(p.number||'')}" style="flex:none">${ic('copy','xs')}</button></div></div>`).join('')}`:''}
       ${!mg?`<div class="card"><b style="font-size:14px">Make Payment</b><div class="mut">পেমেন্ট করে ম্যানেজারকে জানান।</div>
         <label style="display:block;margin-top:8px">Amount</label><input id="pa" inputmode="decimal" placeholder="0">
         <label>Paid to</label><select id="ppt">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
@@ -1078,7 +1081,7 @@ function vMess(){
       ${filtered.length?filtered.map(rc).join(''):`<div class="card mut" style="text-align:center;padding:20px">কোনো পেমেন্ট পাওয়া যায়নি</div>`}`;
     } else if(hist){
       const mb=c.bal(u),p=c.per[u]||{me:0,mc:0,share:0,fine:0,cost:0,paid:0,dep:0,baz:0,op:0};
-      body=`<div class="seg"><button data-a="mon" data-v="bazar">Bazar</button><button data-a="mon" data-v="dp">Deposit</button><button data-a="mon" data-v="pay">Payment</button><button class="on" data-a="mon" data-v="hist">History</button></div>
+      body=`<div class="seg"><button data-a="mon" data-v="bazar">Bazar</button><button data-a="mon" data-v="pay">Payment</button></div>
       <div class="card bal"><div class="bal-label">Your balance</div><div class="bal-amount ${mb<0?'neg':'pos'}">${fmt(r2(Math.abs(mb)))}</div><div class="bal-sub">${mb<0?'Due':'Remaining'}</div></div>
       <div class="card"><div class="chart-title"><span>Breakdown</span></div>
         <div class="moneyrow"><span class="mut">Opening</span><b>${fmt(p.op)}</b></div>
@@ -1102,7 +1105,7 @@ function vMess(){
       } else {
         formHtml=`<div class="card"><b style="font-size:14px">${dp?'I paid money':'I bought bazar'}</b>${S.payAccs.length?`<div style="margin-top:10px;padding:10px;background:var(--tint);border-radius:12px;font-size:12px"><b>Pay to accounts</b><div style="margin-top:4px">${S.payAccs.map(p=>`<div style="cursor:pointer" data-a="copyText" data-v="${esc(p.number||'')}">${esc(p.type)}: <b>${esc(p.number||'')}</b></div>`).join('')}</div></div>`:''}<label style="display:block;margin-top:8px">Amount</label><input id="pa" inputmode="decimal" placeholder="0">${dp?`<label>Paid to</label><select id="ppt">${appr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><label>Purpose</label><select id="ppp"><option value="advance">Advance</option><option value="meal">Meal payment</option><option value="bazar">Bazar</option></select><label>Method</label><select id="pm"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select>`:''}<label>Note</label><input id="pn" maxlength="60"><label>Date</label><input type="date" id="pdt" value="${td()}" min="${S.mk}-01" max="${S.mk}-31"><div class="err" id="err"></div><button data-a="mreq">Send to manager</button></div>`;
       }
-      body=`<div class="seg"><button class="${k==='bazar'?'on':''}" data-a="mon" data-v="bazar">Bazar</button><button class="${dp?'on':''}" data-a="mon" data-v="dp">Deposit</button><button data-a="mon" data-v="pay">Payment</button><button data-a="mon" data-v="hist">History</button></div>
+      body=`<div class="seg"><button class="${k==='bazar'?'on':''}" data-a="mon" data-v="bazar">Bazar</button><button data-a="mon" data-v="pay">Payment</button></div>
       <div class="card bal" style="padding:14px"><div class="row" style="align-items:flex-start;margin-bottom:8px"><div><div class="bal-label">${dp?'Total deposit':'Total bazar'}</div><div class="bal-amount" style="font-size:24px">${fmt(tot)}</div></div><div style="flex:none;opacity:.85;font-size:11px;text-align:right">${allList.length}<br>entries</div></div>${sparkVals.length>1?`<div style="margin-top:6px">${sparkline(sparkVals,'rgba(255,255,255,.9)')}</div>`:''}</div>
       ${!canSeeAll?`<div class="card nt" style="text-align:center"><div class="mut">আপনি শুধু নিজের এন্ট্রিগুলো দেখতে পাবেন।</div>${S.rq.some(r=>r.type==='viewmoney')?`<span class="bd w" style="margin-top:8px;display:inline-block">অপেক্ষমাণ</span>`:`<button class="s" data-a="askmoney" style="margin-top:8px">সবার হিসাব দেখতে আবেদন করুন</button>`}</div>`:''}
       ${inbox.length?`${sec('bell','Pending')}${inbox.map(r=>rc(r,1)).join('')}`:''}
@@ -1127,9 +1130,9 @@ function vMess(){
 function boardUI(c,mg,u,appr){if(S.activeChat)return activeChatView();return chatsListView(c,mg,u,appr)}
 function moreUI(mg,c,u,appr,code){
   if(S.moreSub==='main'){
-    let h=`<div class="card"><input id="msearch" placeholder="Search..." style="margin:0"></div>`;
-    const items=[{t:'contacts',i:'users',l:'Contact Info'},{t:'history',i:'history',l:'History'},{t:'reports',i:'dl',l:'All Reports'},{t:'theme',i:'palette',l:'Customize App'},{t:'share',i:'share',l:'Share'},{t:'apply',i:'apply',l:'Apply'}];
-    if(mg)items.unshift({t:'payment',i:'card',l:'Payment accounts'},{t:'mealrule',i:'clock',l:'Meal Rule'});
+    let h='';
+    const items=[{t:'roster',i:'cart',l:'বাজার রোস্টার'},{t:'contacts',i:'users',l:'Contact Info'},{t:'history',i:'history',l:'History'},{t:'reports',i:'dl',l:'All Reports'},{t:'theme',i:'palette',l:'Customize App'},{t:'share',i:'share',l:'Share'},{t:'apply',i:'apply',l:'Apply'}];
+    if(mg)items.unshift({t:'payment',i:'card',l:'Payment accounts'},{t:'mealrule',i:'clock',l:'Meal Rule'},{t:'month',i:'history',l:'মাস শুরু / ক্লোজ'});
     if(mg)items.unshift({t:'approve',i:'check',l:'Approve'});
     if(mg)items.unshift({t:'mealoffrule',i:'meal',l:'Meal Off Rule'});
     if(mg)items.unshift({t:'emergency',i:'warn',l:'Emergency Notice'});
@@ -1137,6 +1140,7 @@ function moreUI(mg,c,u,appr,code){
     h+=`<div class="card" style="padding:0">${items.map(it=>`<div class="card tap row" data-a="moreGo" data-v="${it.t}" style="margin:0;border-radius:0;box-shadow:none;border:0;border-bottom:1px solid var(--b);padding:14px"><div class="row" style="justify-content:flex-start"><span style="color:var(--pd)">${ic(it.i,'sm')}</span><b style="font-size:14px">${it.l}</b></div><span class="mut">${ic('chev','xs')}</span></div>`).join('')}</div>`;
     h+=`<button class="s" data-a="rep" data-u="${u}" style="width:100%;margin-top:4px">${ic('dl','xs')} My report (PDF)</button>`;
     h+=`<button class="s" data-a="install" style="width:100%;margin-top:8px">Install app</button>`;
+    h+=`<button class="s" data-a="jump" data-t="money" data-v="hist" style="width:100%;margin-top:8px">সবার হিসাব</button>`;
     h+=`<button class="s" data-a="codeDlg" style="width:100%;margin-top:8px">Recovery Code</button>`;
     h+=`<button class="d" data-a="logout" style="margin-top:16px">Logout</button>`;
     return h;
@@ -1206,6 +1210,9 @@ function moreUI(mg,c,u,appr,code){
     h+=em.length?`${sec('info','Active')}`+em.map(x=>`<div class="card al"><div class="row"><b>${esc(x.text)}</b><button class="d s" data-a="emergDel" data-v="${x.id}" style="background:rgba(255,255,255,.2);color:#fff;border-color:#fff">${ic('x','xs')}</button></div><div class="mut" style="color:#fff;opacity:.8">${new Date(tms(x)).toLocaleString()}</div></div>`).join(''):'';
     return h;
   }
+  if(S.moreSub==='roster'){const ap=S.members.filter(x=>x.status==='approved'),T=S.tk.filter(x=>x.kind==='bazar').sort((a,b)=>a.date.localeCompare(b.date)),st=x=>x.status==='done'||S.bz.some(z=>z.uid===x.uid&&z.date===x.date)?['সম্পন্ন','#059669']:x.date<td()?['বাকি','#DC2626']:x.date===td()?['চলছে','#D97706']:['পরে','#64748B'],max=Math.max(1,...ap.map(m=>T.filter(x=>x.uid===m.id).length));
+  return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">Back</button>${mg?`<div class="card"><label>সদস্য</label><select id="ro_u">${ap.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><label>তারিখ</label><input type="date" id="ro_d" value="${tmr()}" min="${td()}"><button data-a="roAdd">রোস্টারে যোগ করুন</button></div>`:''}<div class="card"><b>কার কত দিন</b>${ap.map(m=>{const n=T.filter(x=>x.uid===m.id).length;return `<div style="margin-top:8px">${esc(m.name)}: ${n}<div style="height:8px;border-radius:4px;background:var(--p);width:${n/max*100}%"></div></div>`}).join('')}</div>${T.map(x=>{const [l,c]=st(x);return `<div class="card row"><div><b>${esc(nm(x.uid))}</b><div class="mut">${dm(x.date)}</div></div><b style="color:${c}">${l}</b>${mg?`<button class="d s" data-a="roDel" data-v="${x.id}">মুছুন</button>`:x.uid===S.me.uid&&x.date>td()?`<button class="s" data-a="roSwap" data-t="${x.date}">দিন বদল</button>`:''}</div>`}).join('')}`}
+  if(S.moreSub==='month'&&mg)return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">Back</button><div class="card"><b>চলতি মাস</b><label style="display:block;margin-top:8px">শুরুর তারিখ</label><input type="date" id="mo_f" value="${pFrom()}"><button class="s" data-a="monthStart">শুরুর তারিখ সেভ</button></div><div class="card"><b>মাস ক্লোজ</b><label style="display:block;margin-top:8px">শেষ তারিখ</label><input type="date" id="mo_t" value="${addDay(td(),-1)}" max="${addDay(td(),-1)}"><div class="mut">পরের দিন থেকে নতুন মাস শুরু হবে।</div><button class="d" data-a="monthClose">মাস ক্লোজ করুন</button></div><div class="card"><b>বকেয়া শোধের শেষ তারিখ</b><input type="date" id="mo_due" value="${S.mess?.dueBy||''}"><button class="s" data-a="dueSave">সেভ</button></div><div class="card"><b>একজনের বকেয়ার তারিখ</b><select id="du_u">${S.members.filter(x=>x.status==='approved').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><input type="date" id="du_d"><button class="s" data-a="dueOne">সেভ</button></div><button class="s" data-a="csv" style="width:100%">Excel (CSV) ডাউনলোড</button>`;
   if(S.moreSub==='mealrule'&&mg){const t={...CUT,...(S.mess?.cut||{})};return `<button class="s" data-a="moreGo" data-v="main" style="margin-bottom:10px">Back</button><div class="card"><b>Meal Rule: অফ করার শেষ সময়</b>${[['b','Breakfast'],['l','Lunch'],['d','Dinner']].map(([k,l])=>`<label style="display:block;margin-top:10px">${l}</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select id="mr_p${k}"><option value="1" ${prevOf(k)?'selected':''}>আগের দিন</option><option value="0" ${prevOf(k)?'':'selected'}>ওই দিন</option></select><input type="time" id="mr_t${k}" value="${t[k]}"></div>`).join('')}<button data-a="saveCut">Save</button></div><div class="card"><b>বাজারে অনুমোদন: ${S.mess?.bazarApproval?'লাগবে':'লাগবে না'}</b><button class="s" data-a="bzMode">বদলান</button></div>`}
   if(S.moreSub==='mealoffrule'){
     const r=S.mess?.mealOffRule||{};
@@ -1291,7 +1298,7 @@ const acts={
   async reactWith(d){closeDlg();try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'views',d.v+'_'+S.me.uid),{post:d.v,uid:S.me.uid,reaction:d.e,updatedAt:F.fsM.serverTimestamp()},{merge:true})}catch(e){toast(errText(e),'err')}},
   async copyMsg(d){const x=S.po.find(p=>p.id===d.v);if(!x)return;try{await navigator.clipboard.writeText(x.text||'');closeDlg();toast('কপি হয়েছে','ok')}catch(e){toast('কপি করা যায়নি','err')}},
   async post(d,b){const tx=val('ptx').slice(0,300);if(!tx)return msg('বার্তা লিখুন');const ch=S.activeChat;if(!ch)return;if(!fbReady||!db)return msg('ইন্টারনেট নেই');busy(b,true);msg('');try{const dd=new Date();dd.setDate(dd.getDate()+7);const until=ymd(dd);const fs=F.fsM;if(ch.type==='dm'){const data={text:tx,to:ch.id,type:'msg',poll:false,until,by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp()};if(S.replyTo)data.replyTo=S.replyTo.id;await fs.addDoc(fs.collection(db,'messes',S.cur,'posts'),data)}else if(ch.id==='all'){const data={text:tx,to:'all',type:'msg',poll:false,until,by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp()};if(S.replyTo)data.replyTo=S.replyTo.id;await fs.addDoc(fs.collection(db,'messes',S.cur,'posts'),data)}else{const gid=ch.id,gName=ch.name,gMembers=ch.members;const msgId=Date.now()+'_'+Math.random().toString(36).slice(2,7);const bt=fs.writeBatch(db);const targets=Array.from(new Set([...gMembers,S.me.uid]));targets.forEach(uid=>{const ref=fs.doc(fs.collection(db,'messes',S.cur,'posts'));const data={text:tx,to:uid,type:'msg',poll:false,until,by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp(),gid,gName,gMembers,msgId};if(S.replyTo)data.replyTo=S.replyTo.id;bt.set(ref,data)});await bt.commit()}busy(b,false);S.replyTo=null;const e=$('#ptx');if(e)e.value='';render();setTimeout(()=>{const el=$('#chatMsgs');if(el)el.scrollTop=el.scrollHeight},80)}catch(e){busy(b,false);msg(errText(e))}},
-  popok(d){const key=d.k,p=S.curPop;S.popDone.add(key);if(p&&p.kind==='post'){const v=p.v||{count:0};F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'views',p.x.id+'_'+S.me.uid),{post:p.x.id,uid:S.me.uid,count:(v.count||0)+1,lastDate:td()},{merge:true}).catch(()=>{})}S.curPop=null;popBusy=false;$('#pp').innerHTML='';setTimeout(maybeShowPopups,120)},
+  popok(d){const key=d.k,p=S.curPop;S.popDone.add(key);dismiss('k_'+key);if(p&&p.kind==='post'){const v=p.v||{count:0};F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'views',p.x.id+'_'+S.me.uid),{post:p.x.id,uid:S.me.uid,count:(v.count||0)+1,lastDate:td()},{merge:true}).catch(()=>{})}S.curPop=null;popBusy=false;$('#pp').innerHTML='';setTimeout(maybeShowPopups,120)},
   pdel(d){ask('Delete?','','Delete',async()=>{try{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'posts',d.v));closeDlg();toast('মুছে ফেলা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1)},
   async auth(d,b){
     if(!fbReady||!auth)return msg('Firebase লোড হচ্ছে, একটু পর চেষ্টা করুন');
@@ -1322,6 +1329,7 @@ const acts={
     if(!fbReady||!db)return msg('ইন্টারনেট নেই');
     const code=val('mc').toUpperCase();
     if(!S.pick&&!/^MESS-[A-Z0-9]{4}$/.test(code))return msg('তালিকা থেকে নিন অথবা কোড দিন');
+    if(S.ms.some(x=>x.status==='pending'))return msg('আপনার একটি request অপেক্ষায় আছে');
     busy(b,true);msg('');const fs=F.fsM;
     try{
       let messId,name;
@@ -1345,6 +1353,18 @@ const acts={
   codeDlg(){askInput('Recovery Code','বর্তমান পাসওয়ার্ড দিন','','password','তৈরি করুন',async pw=>{try{await F.authM.reauthenticateWithCredential(auth.currentUser,F.authM.EmailAuthProvider.credential(auth.currentUser.email,pw));await makeCode(pw)}catch(e){toast(errText(e),'err')}})},
   fgDlg(){$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>পাসওয়ার্ড রিসেট</h3><label>Username</label><input id="fg_u" autocapitalize="none"><label>Recovery Code</label><input id="fg_c" autocapitalize="characters"><label>নতুন পাসওয়ার্ড</label><input id="fg_p" type="password"><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="fgSave">Reset</button></div></div></div>`},
   async fgSave(){const un=val('fg_u').toLowerCase().replace(/\s+/g,''),c=val('fg_c').toUpperCase().replace(/\s+/g,''),np=val('fg_p');if(!un||!c||np.length<6)return toast('সব ঘর পূরণ করুন, পাসওয়ার্ড কমপক্ষে ৬ অক্ষর','err');try{const sn=await F.fsM.getDoc(F.fsM.doc(db,'recovery',un));if(!sn.exists())return toast('এই username এর কোনো code নেই','err');const r=sn.data();let old;try{old=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(r.iv)},await rkey(c,un),ub(r.data)))}catch(e){return toast('Recovery Code সঠিক নয়','err')}const x=await F.authM.signInWithEmailAndPassword(auth,mail(un),old);await F.authM.updatePassword(x.user,np);await saveRec(un,c,np);closeDlg();toast('পাসওয়ার্ড বদলেছে','ok')}catch(e){toast(errText(e),'err')}},
+  goAppr(){S.tab='more';S.moreSub='approve';render();scrollTo(0,0)},
+  async monthStart(){const f=val('mo_f');if(!f||f>td())return toast('সঠিক তারিখ দিন','err');try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{period:{from:f},start:f},{merge:true});toast('সেভ হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
+  async monthClose(){const to=val('mo_t'),from=pFrom();if(!to||to<from||to>=td())return toast('আজকের আগের তারিখ দিন','err');if(S.rq.some(r=>['pay','baz','mpay','mbaz'].includes(r.type)))return toast('আগে সব টাকার request approve বা reject করুন','err');S.end=to;const c=calc();S.end=null;const carry={},rows=[];S.members.filter(x=>x.status==='approved').forEach(x=>{const p=c.per?.[x.id]||c.bal(x.id);carry[x.id]=r2(p.bal);rows.push({uid:x.id,name:x.name,meals:r2(p.me),cost:r2(p.cost),paid:r2(p.paid),bal:r2(p.bal)})});try{const n=addDay(to,1);await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{carry,period:{from:n},dueMap:Object.fromEntries(Object.keys(S.mess?.dueMap||{}).map(k=>[k,''])),start:n,dueBy:addDay(td(),2),last:{from,to,rows}},{merge:true});announce(`মাস ক্লোজ হয়েছে: ${dm(from)} থেকে ${dm(to)}। বকেয়া থাকলে ২ দিনের মধ্যে শোধ করুন।`);toast('মাস ক্লোজ হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
+  jump(d){S.tab=d.t;if(d.t==='more')S.moreSub=d.v;if(d.t==='money')S.mon=d.v;if(d.t==='meals')S.mealSub=d.v;render();scrollTo(0,0)},
+  async bfToggle(){const u=S.me.uid,list=[...(S.members.find(x=>x.id===u)?.bfp||[])],open=list.find(p=>!p.t),ok=d=>new Date()<mealDeadline(d,'b');const from=ok(td())?td():ok(tmr())?tmr():addDay(tmr(),1);if(open)open.t=addDay(from,-1);else list.push({f:from,t:''});try{const fs=F.fsM,bt=fs.writeBatch(db);bt.set(fs.doc(db,'messes',S.cur,'members',u),{bfp:list},{merge:true});if(!open)S.meals.filter(m=>m.uid===u&&m.date>=from).forEach(m=>bt.set(fs.doc(db,'messes',S.cur,'meals',m.date+'_'+u),{b:1},{merge:true}));await bt.commit();announce(`${S.me.name}: ${dm(from)} থেকে breakfast ${open?'বন্ধ':'চালু'}`);toast(dm(from)+' থেকে কার্যকর','ok')}catch(e){toast(errText(e),'err')}},
+  async dueSave(){const d=val('mo_due');if(!d)return toast('তারিখ দিন','err');try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{dueBy:d},{merge:true});toast('সেভ হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
+  csv(){const c=calc(),q=v=>'"'+String(v).replace(/"/g,'""').replace(/^[=+@-](?!\d)/,"'$&")+'"';const rows=[['Name','Meals','Cost','Paid','Balance'],...S.members.filter(x=>x.status==='approved').map(x=>{const p=c.per[x.id];return [x.name,r2(p.me),r2(p.cost),r2(p.paid),r2(p.bal)]})];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download=`mess_${pFrom()}_${td()}.csv`;a.click()},
+  lastRep(){const L=S.mess.last,x=L.rows.find(r=>r.uid===S.me.uid),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffName,From,To,Meals,Cost,Paid,Balance\n'+['"'+x.name.replace(/"/g,'""')+'"',L.from,L.to,x.meals,x.cost,x.paid,x.bal].join(',')],{type:'text/csv'}));a.download='mess_'+L.to+'.csv';a.click();dismiss('rep_'+L.to);$('#pp').innerHTML='';popBusy=false},
+  async roAdd(){const u=val('ro_u'),date=val('ro_d');if(!u||!date||date<td())return toast('তারিখ দিন','err');if(S.tk.some(x=>x.kind==='bazar'&&x.date===date&&x.uid===u))return toast('আগেই যোগ করা আছে','err');try{const fs=F.fsM;await fs.addDoc(fs.collection(db,'messes',S.cur,'tasks'),{uid:u,name:nm(u),title:'বাজার',date,kind:'bazar',fine:0,status:'open',by:S.me.name,at:fs.serverTimestamp()});announce(`${nm(u)} এর বাজারের দিন: ${dm(date)}`);toast('যোগ হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
+  roDel(d){ask('মুছবেন?','এই দিনটি রোস্টার থেকে বাদ যাবে।','মুছুন',()=>F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'tasks',d.v)).catch(e=>toast(errText(e),'err')),1)},
+  roSwap(d){askInput('দিন বদলের আবেদন','কোন দিন নিতে চান?','','date','পাঠান',async v=>{if(!v||v<td())return toast('তারিখ দিন','err');if(await newReq({type:'apply',byRole:'member',uid:S.me.uid,name:S.me.name,applyType:'other',applyLabel:'বাজারের দিন বদল',duration:'once',note:dm(d.t)+' → '+dm(v),date:td()}))toast('আবেদন পাঠানো হয়েছে','ok')})},
+  async dueOne(){const u=val('du_u'),d=val('du_d');if(!d)return toast('তারিখ দিন','err');try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{dueMap:{[u]:d}},{merge:true});toast('সেভ হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
   async saveCut(){const cut={},prev={};for(const k of ['b','l','d']){const t=val('mr_t'+k);if(!t)return toast('সময় দিন','err');cut[k]=t;prev[k]=+val('mr_p'+k)}try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{cut,prev},{merge:true});toast('সময় সেভ হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
   async moffApply(d){if(S.rq.some(r=>r.type==='mealoff'&&r.uid===S.me.uid&&r.date===d.t&&r.k===d.k))return toast('আগেই আবেদন করা হয়েছে','err');if(await newReq({type:'mealoff',byRole:'member',uid:S.me.uid,name:S.me.name,date:d.t,k:d.k}))toast('ম্যানেজারের কাছে আবেদন পাঠানো হয়েছে','ok')},
   async addm(d,b){
@@ -1364,6 +1384,7 @@ const acts={
     if(!(amt>0&&amt<10000000))return msg('সঠিক টাকার পরিমাণ লিখুন');
     busy(b,true);msg('');const o={type:dp?'pay':'baz',byRole:'member',uid:S.me.uid,name:S.me.name,amt,date:dt,note:val('pn').slice(0,60)};
     if(dp){o.method=val('pm')||'Cash';const pt=val('ppt');o.paidTo=pt;o.paidToName=S.members.find(y=>y.id===pt)?.name||'';o.purpose=val('ppp')}
+    if(dt<pFrom())return busy(b,false),toast('ক্লোজ করা মাসের তারিখ দেওয়া যাবে না','err');
     if(!dp&&!S.mess?.bazarApproval){try{const fs=F.fsM,bt=fs.writeBatch(db),txId=genTxId(),at=fs.serverTimestamp();bt.set(fs.doc(fs.collection(db,'messes',S.cur,'bazar')),{amt,date:dt,note:o.note,by:S.me.name,at,uid:S.me.uid,name:S.me.name,txId});bt.set(fs.doc(db,'messes',S.cur,'tx',txId),{type:'bazar',amt,fromUid:S.me.uid,fromName:S.me.name,toUid:null,toName:'',date:dt,approvedAt:at,approvedBy:'auto'});await bt.commit();announce(`${S.me.name} বাজার যোগ করেছেন: ${fmt(amt)} (${dm(dt)})`);['pa','pn'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('যোগ হয়েছে','ok')}catch(e){toast(errText(e),'err')}return busy(b,false)}
     const ok=await newReq(o);busy(b,false);if(ok){['pa','pn'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('ম্যানেজারকে জানানো হয়েছে','ok')}
   },
@@ -1398,7 +1419,7 @@ const acts={
   },
   rpx,
   async savecfg(){const w=parseFloat(val('bfw')),st=val('st');if(!(w>0&&w<=1))return toast('ওজন ০.১ থেকে ১ হতে হবে','err');const bills=[0,1,2,3,4].map(i=>({n:val('bn'+i).slice(0,30),a:Math.max(0,parseFloat(val('ba'+i))||0)})).filter(b=>b.n);const cut={b:val('cb')||CUT.b,l:val('cl')||CUT.l,d:val('cd')||CUT.d};try{await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur),{bf:$('#bf').checked,bfw:w,cut,start:st,bills},{merge:true});toast('সংরক্ষিত হয়েছে','ok')}catch(e){toast(errText(e),'err')}},
-  async greq(d,b){const dt=val('gd'),sh=val('gs2'),n=parseInt(val('gn')),mg=isMgr(),u=mg?val('gu'):S.me.uid,x=S.members.find(y=>y.id===u);if(!x)return msg('সদস্য নির্বাচন করুন');if(!dt||dt<td())return msg('তারিখ নির্বাচন করুন');if(!['B','L','D'].includes(sh)||!(n>=1&&n<=20))return msg('১ থেকে ২০ জন অতিথির সংখ্যা দিন');busy(b,true);try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'guests'),{uid:u,name:x.name,date:dt,shift:sh,count:n,status:'pending',byRole:mg?'manager':'member',by:S.me.name,at:F.fsM.serverTimestamp()});busy(b,false);msg('');toast('অনুমোদনের জন্য পাঠানো হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
+  async greq(d,b){const dt=val('gd'),sh=val('gs2'),n=parseInt(val('gn')),mg=isMgr(),u=mg?val('gu'):S.me.uid,x=S.members.find(y=>y.id===u);if(!x)return msg('সদস্য নির্বাচন করুন');if(!dt||dt<td())return msg('তারিখ নির্বাচন করুন');if(!['B','L','D'].includes(sh)||!(n>=1&&n<=20))return msg('১ থেকে ২০ জন অতিথির সংখ্যা দিন');if(!(new Date()<mealDeadline(dt,{B:'b',L:'l',D:'d'}[sh])))return msg('এই বেলার সময় শেষ');busy(b,true);try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'guests'),{uid:u,name:x.name,date:dt,shift:sh,count:n,status:'pending',byRole:mg?'manager':'member',by:S.me.name,at:F.fsM.serverTimestamp()});busy(b,false);msg('');toast('অনুমোদনের জন্য পাঠানো হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
   async gdec(d,b,v){if(!d.o&&!v){const g={...d};return why(t=>acts.gdec(g,b,t))}try{if(d.o){await F.fsM.setDoc(F.fsM.doc(db,'messes',S.cur,'guests',d.v),{status:'approved'},{merge:true});toast('অনুমোদিত','ok')}else{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'guests',d.v));logRej('Guest meal rejected',v,S.gs.find(g=>g.id===d.v)?.uid)}}catch(e){toast(errText(e),'err')}},
   async ob(d){const v=r2(parseFloat(val('ob_'+d.v))),x=S.members.find(y=>y.id===d.v);if(isNaN(v)||!x)return toast('টাকার পরিমাণ লিখুন','err');if(await newReq({type:'open',byRole:'manager',uid:d.v,name:x.name,amt:v}))toast('সদস্যকে পাঠানো হয়েছে','ok')},
   rdec(d){const r=S.rq.find(x=>x.id===d.v);if(!r)return;if(!d.o){why(v=>doRdec(d,v));return}doRdec(d)},
@@ -1440,9 +1461,9 @@ const acts={
   phWa:d=>{window.open('https://wa.me/'+d.p,'_blank');closeDlg()},
   async phCopy(d){try{await navigator.clipboard.writeText(d.p);toast('কপি হয়েছে','ok');closeDlg()}catch(e){toast('কপি করা যায়নি','err')}},
   async copyText(d){try{await navigator.clipboard.writeText(d.v);toast('কপি হয়েছে','ok')}catch(e){toast('কপি করা যায়নি','err')}},
-  payAccDlg(){$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Add payment</h3><label>Type</label><select id="pa_type"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="bank">Bank</option><option value="cash">Cash</option></select><label>Number</label><input id="pa_num" placeholder="01XXXXXXXXX"><label>Account name</label><input id="pa_name"><label>Branch (bank)</label><input id="pa_branch"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="payAccSave">Add</button></div></div></div>`},
-  payAccEdit(d){const p=S.payAccs.find(x=>x.id===d.v);if(!p)return;$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Edit payment</h3><label>Type</label><select id="pa_type"><option value="bkash" ${p.type==='bkash'?'selected':''}>bKash</option><option value="nagad" ${p.type==='nagad'?'selected':''}>Nagad</option><option value="rocket" ${p.type==='rocket'?'selected':''}>Rocket</option><option value="bank" ${p.type==='bank'?'selected':''}>Bank</option><option value="cash" ${p.type==='cash'?'selected':''}>Cash</option></select><label>Number</label><input id="pa_num" value="${esc(p.number||'')}"><label>Account name</label><input id="pa_name" value="${esc(p.accountName||'')}"><label>Branch</label><input id="pa_branch" value="${esc(p.branch||'')}"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="payAccSave" data-v="${d.v}">Save</button></div></div></div>`},
-  async payAccSave(d,b){const type=val('pa_type'),num=val('pa_num'),name=val('pa_name'),branch=val('pa_branch');if(!num||num.length<6)return msg('সঠিক নম্বর লিখুন');if(!name||name.length<2)return msg('অ্যাকাউন্টের নাম লিখুন');busy(b,true);msg('');try{const fs=F.fsM;if(d.v){await fs.setDoc(fs.doc(db,'messes',S.cur,'payAccounts',d.v),{type,number:num,accountNumber:num,accountName:name,branch:type==='bank'?branch:'',updatedBy:S.me.uid,updatedAt:fs.serverTimestamp()},{merge:true});await fs.addDoc(fs.collection(db,'messes',S.cur,'posts'),{text:'Payment accounts updated',type:'payUpdate',to:'all',poll:false,until:ymd(new Date(Date.now()+7*86400000)),by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp()});busy(b,false);closeDlg();toast('আপডেট হয়েছে। সদস্যদের জানানো হয়েছে','ok')}else{await fs.addDoc(fs.collection(db,'messes',S.cur,'payAccounts'),{type,number:num,accountNumber:num,accountName:name,branch:type==='bank'?branch:'',addedBy:S.me.uid,addedAt:fs.serverTimestamp()});busy(b,false);closeDlg();toast('যোগ হয়েছে','ok')}}catch(e){msg(errText(e));busy(b,false)}},
+  payAccDlg(){$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Add payment</h3><label>Type</label><select id="pa_type"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="bank">Bank</option><option value="cash">Cash</option></select><label>Number</label><input id="pa_num" placeholder="01XXXXXXXXX"><label>Account name</label><input id="pa_name"><label>Branch (bank)</label><input id="pa_branch"><label>Note</label><input id="pa_note" maxlength="80" placeholder="যেমন: Personal, send money, cash out charge সহ"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="payAccSave">Add</button></div></div></div>`},
+  payAccEdit(d){const p=S.payAccs.find(x=>x.id===d.v);if(!p)return;$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Edit payment</h3><label>Type</label><select id="pa_type"><option value="bkash" ${p.type==='bkash'?'selected':''}>bKash</option><option value="nagad" ${p.type==='nagad'?'selected':''}>Nagad</option><option value="rocket" ${p.type==='rocket'?'selected':''}>Rocket</option><option value="bank" ${p.type==='bank'?'selected':''}>Bank</option><option value="cash" ${p.type==='cash'?'selected':''}>Cash</option></select><label>Number</label><input id="pa_num" value="${esc(p.number||'')}"><label>Account name</label><input id="pa_name" value="${esc(p.accountName||'')}"><label>Branch</label><input id="pa_branch" value="${esc(p.branch||'')}"><label>Note</label><input id="pa_note" maxlength="80" value="${esc(p.note||'')}"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="payAccSave" data-v="${d.v}">Save</button></div></div></div>`},
+  async payAccSave(d,b){const type=val('pa_type'),num=val('pa_num'),name=val('pa_name'),branch=val('pa_branch');if(!num||num.length<6)return msg('সঠিক নম্বর লিখুন');if(!name||name.length<2)return msg('অ্যাকাউন্টের নাম লিখুন');busy(b,true);msg('');try{const fs=F.fsM;if(d.v){await fs.setDoc(fs.doc(db,'messes',S.cur,'payAccounts',d.v),{type,number:num,accountNumber:num,accountName:name,branch:type==='bank'?branch:'',note:val('pa_note'),updatedBy:S.me.uid,updatedAt:fs.serverTimestamp()},{merge:true});await fs.addDoc(fs.collection(db,'messes',S.cur,'posts'),{text:'Payment accounts updated',type:'payUpdate',to:'all',poll:false,until:ymd(new Date(Date.now()+7*86400000)),by:S.me.name,byUid:S.me.uid,at:fs.serverTimestamp()});busy(b,false);closeDlg();toast('আপডেট হয়েছে। সদস্যদের জানানো হয়েছে','ok')}else{await fs.addDoc(fs.collection(db,'messes',S.cur,'payAccounts'),{type,number:num,accountNumber:num,accountName:name,branch:type==='bank'?branch:'',note:val('pa_note'),addedBy:S.me.uid,addedAt:fs.serverTimestamp()});busy(b,false);closeDlg();toast('যোগ হয়েছে','ok')}}catch(e){msg(errText(e));busy(b,false)}},
   payAccDel(d){ask('Delete?','','Delete',async()=>{try{await F.fsM.deleteDoc(F.fsM.doc(db,'messes',S.cur,'payAccounts',d.v));toast('মুছে ফেলা হয়েছে','ok')}catch(e){toast(errText(e),'err')}},1)},
   staffDlg(){$('#dl').innerHTML=`<div class="ov"><div class="dg"><h3>Add staff</h3><label>Name</label><input id="st_n"><label>Role</label><select id="st_r"><option value="cook">Cook</option><option value="guard">Guard</option><option value="cleaner">Cleaner</option><option value="other">Other</option></select><label>Phone</label><input id="st_p" inputmode="numeric" maxlength="11"><label>Note</label><input id="st_note"><div class="err" id="err"></div><div class="g"><button class="o" data-a="dno">Cancel</button><button data-a="staffSave">Add</button></div></div></div>`},
   async staffSave(d,b){const name=val('st_n'),role=val('st_r'),phone=val('st_p'),note=val('st_note');if(name.length<2)return msg('নাম লিখুন');if(!okPhone(phone))return msg('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');busy(b,true);msg('');try{await F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'staff'),{name,role,phone,note,addedBy:S.me.uid,addedAt:F.fsM.serverTimestamp()});busy(b,false);closeDlg();toast('যোগ হয়েছে','ok')}catch(e){msg(errText(e));busy(b,false)}},
@@ -1459,9 +1480,10 @@ const enc=new TextEncoder(),b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)
 const rkey=async(code,un)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('mm:'+un),iterations:200000},await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 async function saveRec(un,code,pw){const iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await rkey(code,un),enc.encode(pw));await F.fsM.setDoc(F.fsM.doc(db,'recovery',un),{uid:auth.currentUser.uid,iv:b64(iv),data:b64(data)})}
 async function makeCode(pw){try{const un=auth.currentUser.email.split('@')[0],c=[...crypto.getRandomValues(new Uint8Array(12))].map(n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');await saveRec(un,c,pw);$('#dl').innerHTML=`<div class="ov"><div class="dg" style="text-align:center"><h3>আপনার Recovery Code</h3><h2 style="letter-spacing:2px">${c}</h2><p>স্ক্রিনশট নিয়ে রাখুন। পাসওয়ার্ড ভুলে গেলে এই কোড লাগবে। এটি আর দেখানো হবে না।</p><button data-a="dno">রেখেছি</button></div></div>`}catch(e){toast(errText(e),'err')}}
+document.addEventListener('input',e=>{if(e.target.id!=='hs')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.hsr').forEach(b=>b.style.display=q&&b.dataset.k.includes(q)?'block':'none')});
 const why=cb=>askInput('Reject reason','কারণ ছাড়া বাতিল করা যাবে না','কারণ লিখুন','text','Reject',v=>{if(!v||v.trim().length<2)return toast('কারণ লিখুন','err');cb(v.trim())});
 function logRej(summary,reason,uid){toast('বাতিল করা হয়েছে','ok');F.fsM.addDoc(F.fsM.collection(db,'messes',S.cur,'history'),{type:'reject',summary,reason,who:S.me.name,uid:uid||'',at:F.fsM.serverTimestamp()}).catch(()=>{})}
-const CONFIRM=new Set('rangeSave bzMode mreq addm moffApply applySubmit appr rdec mt gdec payAccSave staffSave addmem saveMorule saveCut emergPost taskadd fineadd greq ob'.split(' '));
+const CONFIRM=new Set('monthClose monthStart rangeSave bzMode mreq addm moffApply applySubmit appr rdec mt gdec payAccSave staffSave addmem saveMorule saveCut emergPost taskadd fineadd greq ob'.split(' '));
 function review(d,b){
   const box=b.closest('.dg,.card');let rows=[];
   if(d.a==='mt')rows=[[nm(d.u),`${dm(d.t)} ${SN[d.k]} → ${cur(d.u,d.t)[d.k]?'OFF':'ON'}`]];
@@ -1474,7 +1496,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='cfOk'){const f=S.cfRun;S.cfRun=null;cf.innerHTML='';f?.();return scheduleRender()}
   if(!CONFIRM.has(a)||(a==='rdec'&&!d.o)||(a==='gdec'&&!d.o))return acts[a]?.(d,b);
   const data={...d};S.cfRun=()=>acts[a]?.(data,b);
-  cf.innerHTML=`<div class="ov" style="z-index:200"><div class="dg"><h3>আপনি কি নিশ্চিত?</h3>${review(d,b)}<div class="g"><button class="o" data-a="cfNo">ঠিক করব</button><button data-a="cfOk">OK</button></div></div></div>`});
+  cf.innerHTML=`<div class="ov" style="z-index:200"><div class="dg"><h3>আপনি কি নিশ্চিত?</h3>${review(d,b)}<div class="g"><button class="o" data-a="cfNo">Cancel</button><button data-a="cfOk">OK</button></div></div></div>`});
 document.addEventListener('change',e=>{
   if(e.target.dataset.a==='srch')acts.srch();
   if(e.target.id==='dt'){const v=e.target.value;if(v&&v.slice(0,7)===S.mk){S.date=v;render()}}
@@ -1512,7 +1534,7 @@ function render(){
   const keep={};A.querySelectorAll('input[id],select[id],textarea[id]').forEach(i=>keep[i.id]=i.value);
   const fi=document.activeElement?.id;
   const html=v();if(html===lastHtml)return;lastHtml=html;const key=[S.view,S.tab,S.moreSub,S.mealSub,S.mon].join();A.classList.toggle('noanim',key===lastKey);lastKey=key;
-  A.innerHTML=html;
+  A.innerHTML=html+(S.view==='mess'&&S.tab==='home'?`<button class="fab" data-a="tab" data-v="board" aria-label="Messages">${ic('chat')}</button>`:'');
   for(const k in keep){const e=$('#'+k);if(e&&e.type!=='checkbox'&&keep[k]&&(e.tagName==='SELECT'||e.tagName==='TEXTAREA'||!e.value))e.value=keep[k]}
   if(fi){const e=$('#'+fi);if(e&&e.focus){e.focus();if(e.setSelectionRange&&e.type!=='date'&&e.type!=='color'){try{e.setSelectionRange(e.value.length,e.value.length)}catch(err){}}}}
   if(S.view==='mess'){
